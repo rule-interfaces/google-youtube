@@ -1,7 +1,7 @@
 #if HTTPClient
-    import Google_Youtube
-    import Google_Youtube_HTTP_Client
-    import Google_Youtube_Test_Support
+    import Google_YouTube
+    import Google_YouTube_HTTP_Client
+    import Google_YouTube_Test_Support
     import HTTP
     import HTTP_Client
     import HTTP_Client_Interface

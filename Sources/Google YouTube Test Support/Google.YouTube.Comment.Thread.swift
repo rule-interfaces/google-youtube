@@ -1,4 +1,4 @@
-public import Google_Youtube
+public import Google_YouTube
 
 extension Google.YouTube.Comment.Thread {
     public static func invented(_ number: Cardinal, on video: Google.YouTube.Video.ID) -> Self {

@@ -12,12 +12,12 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Google Youtube", targets: ["Google Youtube"]),
-        .library(name: "Google Youtube HTTP Client", targets: ["Google Youtube HTTP Client"]),
-        .library(name: "Google Youtube Test Support", targets: ["Google Youtube Test Support"]),
+        .library(name: "Google YouTube", targets: ["Google YouTube"]),
+        .library(name: "Google YouTube HTTP Client", targets: ["Google YouTube HTTP Client"]),
+        .library(name: "Google YouTube Test Support", targets: ["Google YouTube Test Support"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "Google Youtube HTTP Client: Google's origins over http-client")
+        .trait(name: "HTTPClient", description: "Google YouTube HTTP Client: Google's origins over http-client")
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/google", branch: "main"),
@@ -44,7 +44,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Google Youtube",
+            name: "Google YouTube",
             dependencies: [
                 .product(name: "Google", package: "google"),
                 .product(name: "Map", package: "map"),
@@ -78,9 +78,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Google Youtube HTTP Client",
+            name: "Google YouTube HTTP Client",
             dependencies: [
-                .target(name: "Google Youtube"),
+                .target(name: "Google YouTube"),
                 .product(name: "HTTP", package: "http-router"),
                 .product(name: "HTTP Client", package: "http-client"),
                 .product(name: "HTTP Client Interface", package: "http-client"),
@@ -89,17 +89,17 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Google Youtube Test Support",
+            name: "Google YouTube Test Support",
             dependencies: [
-                .target(name: "Google Youtube")
+                .target(name: "Google YouTube")
             ]
         ),
         .testTarget(
-            name: "Google Youtube Tests",
+            name: "Google YouTube Tests",
             dependencies: [
-                .target(name: "Google Youtube"),
-                .target(name: "Google Youtube HTTP Client"),
-                .target(name: "Google Youtube Test Support"),
+                .target(name: "Google YouTube"),
+                .target(name: "Google YouTube HTTP Client"),
+                .target(name: "Google YouTube Test Support"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Interface Test Support", package: "interface"),
                 .product(name: "Operation Walk", package: "operation"),

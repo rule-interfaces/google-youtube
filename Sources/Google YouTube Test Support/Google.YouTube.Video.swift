@@ -1,4 +1,4 @@
-public import Google_Youtube
+public import Google_YouTube
 
 extension Google.YouTube.Video {
     public static func invented(_ number: Cardinal) -> Self {

@@ -1,5 +1,5 @@
 #if HTTPClient
-    public import Google_Youtube
+    public import Google_YouTube
     public import HTTP
     public import HTTP_Client
     import IETF_RFC_3986

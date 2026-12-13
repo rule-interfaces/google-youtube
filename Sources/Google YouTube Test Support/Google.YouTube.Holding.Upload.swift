@@ -1,4 +1,4 @@
-public import Google_Youtube
+public import Google_YouTube
 
 extension Google.YouTube.Holding {
     struct Upload: Sendable {

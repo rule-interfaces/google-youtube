@@ -1,4 +1,4 @@
-public import Google_Youtube
+public import Google_YouTube
 
 extension Google.YouTube.Uploads {
     public static func holding(_ held: Google.YouTube.Holding) -> Self {

@@ -1,7 +1,7 @@
 import Byte
 import Cardinal
-import Google_Youtube
-import Google_Youtube_Test_Support
+import Google_YouTube
+import Google_YouTube_Test_Support
 import HTTP
 import HTTP_Router
 import HTTP_Router_Interface
