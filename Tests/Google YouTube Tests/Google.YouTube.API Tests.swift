@@ -130,6 +130,19 @@ extension Google.YouTube.API.Test.Unit {
     }
 
     @Test
+    func `a thumbnail is posted as the picture's bytes for the video`() throws {
+        let call = try Google.YouTube.API.Call.thumbnails(.set(video: "abc", bytes: bytes(4), type: "image/png", access: Test.access))
+        let request = try Google.YouTube.API.router.request(for: call)
+
+        #expect(request.method == .post)
+        #expect(request.target.reference == "/upload/youtube/v3/thumbnails/set?uploadType=media&videoId=abc")
+        #expect(request.headers[.contentType].first?.text == "image/png")
+        #expect(request.headers[.authorization].first?.text == "Bearer access-invented")
+        #expect(request.content == bytes(4))
+        #expect(try Google.YouTube.API.Laws.reads(call))
+    }
+
+    @Test
     func `a page of comments names the video, the key and the page`() throws {
         let call = Google.YouTube.API.Call.comments(.list(.init(videoId: "abc", maxResults: 100, pageToken: "more", key: "k")))
         let request = try Google.YouTube.API.router.request(for: call)
@@ -248,6 +261,21 @@ extension Google.YouTube.API.Test.Integration {
         }
         #expect(video.status?.privacy == .private)
         #expect(video.address.value == "https://youtu.be/\(video.id)")
+    }
+
+    @Test
+    func `a thumbnail is set on a video, and refused for a channel without custom thumbnails`() async throws {
+        let held = Test.holding()
+        let youtube = Google.YouTube.API(sending: Google.YouTube.API.served(.holding(held)))
+        let access = try Test.access
+
+        let set = try await youtube.thumbnails.set(video: Test.video, bytes: bytes(4), type: "image/jpeg", access: access)
+        #expect(set.items.first?.small?.width == 120)
+        #expect(await held.thumbnails[Test.video] == bytes(4))
+        await held.forbid()
+        await #expect(throws: Google.YouTube.Failure.self) {
+            try await youtube.thumbnails.set(video: Test.video, bytes: bytes(4), type: "image/jpeg", access: access)
+        }
     }
 
     @Test

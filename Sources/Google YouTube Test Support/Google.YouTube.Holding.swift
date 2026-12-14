@@ -1,3 +1,4 @@
+public import Byte
 public import Google_YouTube
 
 extension Google.YouTube {
@@ -7,13 +8,17 @@ extension Google.YouTube {
         public internal(set) var videos: [Google.YouTube.Video]
         var threads: [Google.YouTube.Comment.Thread]
         var uploads: [Upload] = []
+        public internal(set) var thumbnails: [Google.YouTube.Video.ID: [Byte]] = [:]
+        public private(set) var custom: Bool
 
         public init(
             channel: Google.YouTube.Channel = .invented,
             refresh: String = "refresh-invented",
             videos: [Google.YouTube.Video] = [],
-            threads: [Google.YouTube.Comment.Thread] = []
+            threads: [Google.YouTube.Comment.Thread] = [],
+            custom: Bool = true
         ) {
+            self.custom = custom
             self.channel = channel
             self.refresh = refresh
             self.videos = videos
@@ -103,5 +108,32 @@ extension Google.YouTube.Holding {
         let count = Int(clamping: query.maxResults ?? 20)
         let rest = threads.filter { $0.snippet.video == query.videoId }.dropFirst(start)
         return Google.YouTube.List(items: Array(rest.prefix(count)), token: rest.count > count ? "\(start + count)" : nil)
+    }
+}
+
+extension Google.YouTube.Holding {
+    func set(_ input: Google.YouTube.Thumbnails.Set.Input) throws(Google.YouTube.Failure) -> Google.YouTube.List<Google.YouTube.Thumbnail.Details> {
+        try authorized(input.access)
+        guard custom else {
+            throw .refused(
+                Google.YouTube.Error(reason: "forbidden", message: "The authenticated user doesn't have permissions for uploading and setting custom thumbnails for the current video."),
+                .forbidden
+            )
+        }
+        guard videos.contains(where: { $0.id == input.video }) else {
+            throw .refused(Google.YouTube.Error(reason: "videoNotFound", message: "The video was not found."), .notFound)
+        }
+        guard input.bytes.count >= 4, input.type == "image/png" || input.type == "image/jpeg" else {
+            throw .refused(Google.YouTube.Error(reason: "invalidImage", message: "The provided image content is invalid."), .badRequest)
+        }
+        thumbnails[input.video] = input.bytes
+        let url = IETF.RFC.`3986`.URI(unchecked: "https://i.ytimg.com/vi/\(input.video)/default.jpg")
+        return Google.YouTube.List(items: [.init(small: .init(url: url, width: 120, height: 90))])
+    }
+}
+
+extension Google.YouTube.Holding {
+    public func forbid() {
+        custom = false
     }
 }

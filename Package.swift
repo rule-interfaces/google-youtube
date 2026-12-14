@@ -91,7 +91,8 @@ let package = Package(
         .target(
             name: "Google YouTube Test Support",
             dependencies: [
-                .target(name: "Google YouTube")
+                .target(name: "Google YouTube"),
+                .product(name: "Byte", package: "byte"),
             ]
         ),
         .testTarget(

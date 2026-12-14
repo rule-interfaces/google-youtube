@@ -7,7 +7,8 @@ extension Google.YouTube.API {
             channels: .holding(channel),
             videos: .holding(channel),
             uploads: .holding(channel),
-            comments: .holding(channel)
+            comments: .holding(channel),
+            thumbnails: .holding(channel)
         )
     }
 

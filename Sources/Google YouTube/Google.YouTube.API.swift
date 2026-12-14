@@ -13,6 +13,7 @@ extension Google.YouTube {
             var videos: Google.YouTube.Videos { get }
             var uploads: Google.YouTube.Uploads { get }
             var comments: Google.YouTube.Comments { get }
+            var thumbnails: Google.YouTube.Thumbnails { get }
         }
     }
 }
