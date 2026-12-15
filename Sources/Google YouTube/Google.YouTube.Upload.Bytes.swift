@@ -19,15 +19,8 @@ extension Google.YouTube.Upload.Bytes: Coding {
 
     public typealias Failure = HTTP.Router.Error
 
-    public typealias Body = Never
-
-    public func parse(_ input: inout HTTP.Router.Request) throws(HTTP.Router.Error) -> [Byte] {
-        let bytes = input.content ?? []
-        input.content = nil
-        return bytes
-    }
-
-    public func serialize(_ output: [Byte], into buffer: inout HTTP.Router.Request) throws(HTTP.Router.Error) {
-        buffer.content = output
+    @Coder.Builder<HTTP.Router.Request, HTTP.Router.Request>
+    public var body: some HTTP.Router.`Protocol`<[Byte]> {
+        HTTP.Body.Bytes()
     }
 }
