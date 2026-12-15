@@ -1,4 +1,5 @@
 #if HTTPClient
+    import Google_Identity_Test_Support
     import Google_YouTube
     import Google_YouTube_HTTP_Client
     import Google_YouTube_Test_Support
@@ -11,7 +12,7 @@
     import Synchronization
     import Testing
 
-    extension Google.YouTube.Credential {
+    extension Google.YouTube.Holding {
         @Suite
         struct Test {
             @Suite
@@ -19,7 +20,7 @@
         }
     }
 
-    extension Google.YouTube.Credential.Test.Integration {
+    extension Google.YouTube.Holding.Test.Integration {
         @Test
         func `the client sends a token call to OAuth's origin and every other call to the Data API's`() async throws {
             let asked = Mutex<[HTTP.Router.Request]>([])

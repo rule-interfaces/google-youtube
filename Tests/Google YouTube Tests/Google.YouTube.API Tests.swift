@@ -1,5 +1,7 @@
 import Byte
 import Cardinal
+import Google_Identity
+import Google_Identity_Test_Support
 import Google_YouTube
 import Google_YouTube_Test_Support
 import HTTP
@@ -170,7 +172,7 @@ extension Google.YouTube.API.Test.Unit {
 
     @Test
     func `the consent address asks for a refresh token and carries the state`() throws {
-        let consent = Google.YouTube.Consent(.invented, redirect: IETF.RFC.`3986`.URI(unchecked: "https://site.example/back"), state: "s 1")
+        let consent = Google.YouTube.consent(.invented, redirect: IETF.RFC.`3986`.URI(unchecked: "https://site.example/back"), state: "s 1")
 
         #expect(
             try consent.address.value
@@ -237,7 +239,7 @@ extension Google.YouTube.API.Test.Integration {
         #expect(try await youtube.channels.mine(access: access).items == [.invented])
         #expect(try await youtube.videos.retrieve(id: Test.video, access: access).items == [.invented(1)])
         #expect(try await youtube.videos.update(.public(Test.video), access: access).status?.privacy == .public)
-        await #expect(throws: Google.YouTube.Failure.refused(.init(reason: "invalid_grant", message: "Token has been expired or revoked."), .badRequest)) {
+        await #expect(throws: Google.Identity.Failure.refused(.init(reason: "invalid_grant", message: "Token has been expired or revoked."), .badRequest)) {
             try await youtube.tokens.create(.refresh("gone", credential: .invented))
         }
         await #expect(throws: Google.YouTube.Failure.refused(.init(reason: "videoNotFound", message: "The video was not found."), .notFound)) {

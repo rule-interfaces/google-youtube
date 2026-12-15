@@ -2,13 +2,14 @@ public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Interface
 public import IETF_RFC_3986
+public import Google_Identity
 public import Interface
 
 extension Google.YouTube {
     @Interface
     @frozen public struct API: API.Interface, Sendable {
         public protocol Interface {
-            var tokens: Google.YouTube.Tokens { get }
+            var tokens: Google.Identity.Tokens { get }
             var channels: Google.YouTube.Channels { get }
             var videos: Google.YouTube.Videos { get }
             var uploads: Google.YouTube.Uploads { get }

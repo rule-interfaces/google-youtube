@@ -1,6 +1,7 @@
 @_exported public import Cardinal
 @_exported public import Form_IETF_RFC_3986
 @_exported public import Google
+@_exported public import Google_Identity
 @_exported public import HTTP
 @_exported public import HTTP_Router
 @_exported public import HTTP_Router_Interface

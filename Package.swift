@@ -21,6 +21,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/google", branch: "main"),
+        .package(url: "https://github.com/rule-interfaces/google-identity", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/map", branch: "main"),
         .package(url: "https://github.com/rule-codes/operation", branch: "main", traits: [.defaults, "Walk"]),
@@ -48,6 +49,7 @@ let package = Package(
             name: "Google YouTube",
             dependencies: [
                 .product(name: "Google", package: "google"),
+                .product(name: "Google Identity", package: "google-identity"),
                 .product(name: "Map", package: "map"),
                 .product(name: "Operation", package: "operation"),
                 .product(name: "Interface", package: "interface"),
@@ -93,6 +95,7 @@ let package = Package(
             name: "Google YouTube Test Support",
             dependencies: [
                 .target(name: "Google YouTube"),
+                .product(name: "Google Identity Test Support", package: "google-identity"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),
@@ -100,6 +103,8 @@ let package = Package(
             name: "Google YouTube Tests",
             dependencies: [
                 .target(name: "Google YouTube"),
+                .product(name: "Google Identity", package: "google-identity"),
+                .product(name: "Google Identity Test Support", package: "google-identity"),
                 .target(name: "Google YouTube HTTP Client"),
                 .target(name: "Google YouTube Test Support"),
                 .product(name: "Interface", package: "interface"),
