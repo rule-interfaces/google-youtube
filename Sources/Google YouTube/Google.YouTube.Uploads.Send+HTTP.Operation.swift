@@ -8,7 +8,7 @@ extension Google.YouTube.Uploads.Send: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .put
         HTTP.Target.Value().map(to: Google.YouTube.Upload.init(address:), from: \.address)
-        HTTP.Header.Field<Google.YouTube.Upload.Range>(Google.YouTube.Upload.Range.field)
+        HTTP.Header.Field<HTTP.Router.Request, Google.YouTube.Upload.Range>(Google.YouTube.Upload.Range.field)
         Google.YouTube.Upload.Bytes()
     }
 }

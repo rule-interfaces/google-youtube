@@ -11,8 +11,8 @@ extension Google.YouTube.Uploads.Start: HTTP.Operation {
         Google.YouTube.query("uploadType", "resumable")
         Google.YouTube.query("part", "snippet,status")
         HTTP.Body.json(Google.YouTube.Video.Details.self)
-        HTTP.Header.Field<Int>(Google.YouTube.Upload.length)
-        HTTP.Header.Field<String>(Google.YouTube.Upload.type)
+        HTTP.Header.Field<HTTP.Router.Request, Int>(Google.YouTube.Upload.length)
+        HTTP.Header.Field<HTTP.Router.Request, String>(Google.YouTube.Upload.type)
         HTTP.Bearer()
     }
 }
