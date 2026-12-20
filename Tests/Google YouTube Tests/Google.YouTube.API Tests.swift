@@ -229,7 +229,7 @@ extension Google.YouTube.API.Test.Unit {
 extension Google.YouTube.API.Test.Integration {
     typealias Test = Google.YouTube.API.Test
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `the root built over the served fake answers each call as the implementation does`() async throws {
         let held = Test.holding()
         let youtube = Google.YouTube.API(sending: Google.YouTube.API.served(.holding(held)))
@@ -247,7 +247,7 @@ extension Google.YouTube.API.Test.Integration {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `an upload goes in parts and ends with the video`() async throws {
         let held = Test.holding()
         let youtube = Google.YouTube.API(sending: Google.YouTube.API.served(.holding(held)))
@@ -265,7 +265,7 @@ extension Google.YouTube.API.Test.Integration {
         #expect(video.address.value == "https://youtu.be/\(video.id)")
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a thumbnail is set on a video, and refused for a channel without custom thumbnails`() async throws {
         let held = Test.holding()
         let youtube = Google.YouTube.API(sending: Google.YouTube.API.served(.holding(held)))
@@ -280,7 +280,7 @@ extension Google.YouTube.API.Test.Integration {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a call sent through the answer equals the implementation called directly`() async throws {
         let youtube = Google.YouTube.API.holding(Test.holding())
         let videos = Interface.Path<Google.YouTube.API, Google.YouTube.API>.root.appending(Google.YouTube.API.Structure.videos.self)
@@ -291,7 +291,7 @@ extension Google.YouTube.API.Test.Integration {
         #expect(await Google.YouTube.API.Laws.answers(Google.YouTube.Comments.List.self, .init(.init(videoId: Test.video, maxResults: 2, key: "key-invented")), at: comments, as: youtube))
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `the walk over the pages of comments reads every thread`() async throws {
         let youtube = Google.YouTube.API(sending: Google.YouTube.API.served(.holding(Test.holding())))
         let limit = try #require(Operation.Walk.Limit(pages: 10, items: 100))
@@ -304,7 +304,7 @@ extension Google.YouTube.API.Test.Integration {
         #expect(threads == ([1, 2, 3, 4, 5] as [Cardinal]).map { Google.YouTube.Comment.Thread.invented($0, on: Test.video) })
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `the recording double of the root records each call as the root's call`() async throws {
         let recording = Interface.Recording<Google.YouTube.API.Call>()
         let youtube = Google.YouTube.API(answering: Interface.Recorded(Google.YouTube.API.holding(Test.holding()), in: recording))
