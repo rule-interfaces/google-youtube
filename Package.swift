@@ -48,6 +48,7 @@ let package = Package(
         .target(
             name: "Google YouTube",
             dependencies: [
+                .product(name: "Byte", package: "byte"),
                 .product(name: "Google", package: "google"),
                 .product(name: "Google Identity", package: "google-identity"),
                 .product(name: "Map", package: "map"),
@@ -96,7 +97,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Google YouTube"),
                 .product(name: "Google Identity Test Support", package: "google-identity"),
-                .product(name: "Byte", package: "byte"),
             ]
         ),
         .testTarget(

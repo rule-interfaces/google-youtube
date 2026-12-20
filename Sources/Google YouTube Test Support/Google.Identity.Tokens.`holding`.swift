@@ -1,4 +1,3 @@
-public import Google_Identity
 internal import Google_Identity_Test_Support
 public import Google_YouTube
 
