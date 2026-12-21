@@ -23,6 +23,7 @@
     extension Google.YouTube.Holding.Test.Integration {
         @Test(.timeLimit(.minutes(1)))
         func `the client sends a token call to OAuth's origin and every other call to the Data API's`() async throws {
+            // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
             let held = Google.YouTube.Holding(videos: [.invented(1)])
             let fake = Google.YouTube.API.served(.holding(held))
