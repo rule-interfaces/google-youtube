@@ -1,22 +1,133 @@
 # google-youtube
 
-Use this package when a program talks to YouTube's Data API and you want each call as one typed value. The product `Google YouTube` holds `Google.YouTube.API`, the root of YouTube's interfaces: `tokens` (`Google.YouTube.Tokens`, with `create`), `channels` (`mine`), `videos` (`retrieve` and `update`), `uploads` (`start` and `send`, the upload in parts) and `comments` (`list`, the pages of a video's comment threads). A call anywhere is one value, such as `.videos(.update(.public(id), access: bearer))`, and `Google.YouTube.API.router` prints it as a request and reads the request back. Build the client with `Google.YouTube.API(over: Google.YouTube.client(over: transport))` from the product `Google YouTube HTTP Client` with the trait `HTTPClient`. The type is spelled `YouTube`, the brand's own spelling, and the products and modules take it too. The consent page is a value, not a call: `Google.YouTube.Consent(credential, redirect:, state:).address`. Values have no `.API` level in their type paths: `Google.YouTube.Video`, `Google.YouTube.Token`, `Google.YouTube.Comment.Thread`, `Google.YouTube.Failure`. `Google YouTube Test Support` holds invented values, an implementation that holds a channel in memory, the served fake and the laws as functions. The namespace `Google` comes from the package google. The package follows stripe, the reference for a vendor's API.
+Upload a video to YouTube over an HTTP client: consent, an access token, a resumable upload in parts, and making the video public.
 
-## What is written, and what follows
+Class: composition.
 
-- Per operation, the requirement in the `@Interface` protocol and one typed route, `static var route: HTTP.Route<Input>`, as an extension of the operation's symbol (`Google.YouTube.Videos.Retrieve`): a method, a fixed path, the query pairs the route fixes (`part=status`), and one part per parameter in the order of the parameters.
-- Per type, its coders by the macros `@Coded` of json and `@Form` of form. An identifier is a `RawRepresentable` string, which gives it both coders.
-- Once for the vendor, `Google.YouTube.Failure` as an `HTTP.Failure`, and `Google.YouTube.client(over:)`, which resolves each call against Google's origin for it.
-- Every other thing follows: each operation's reply from its output's JSON coder, the router of every call (`extension Google.YouTube.API: HTTP.Interface {}`), the client from a send function or a transport, `HTTP.answer(request, with: implementation)` for a server or a fake, the walk over the pages of comments and the test doubles of interface.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-interfaces/google-youtube", branch: "main")`
+- `.product(name: "Google YouTube", package: "google-youtube")`
+- `.product(name: "Google YouTube HTTP Client", package: "google-youtube")`
+- `.product(name: "Google YouTube Test Support", package: "google-youtube")`
+
+## Products
+
+- `Google YouTube` (library)
+- `Google YouTube HTTP Client` (library)
+- `Google YouTube Test Support` (library)
+
+## Traits
+
+- `HTTPClient`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Google_YouTube
+
+- `Google.YouTube` (enum)
+- `Google.YouTube.API` (struct)
+- `Google.YouTube.API.Interface` (protocol)
+- `Google.YouTube.Channel` (struct)
+- `Google.YouTube.Channel.Snippet` (struct)
+- `Google.YouTube.Channels` (struct)
+- `Google.YouTube.Channels.Interface` (protocol)
+- `Google.YouTube.Comment` (struct)
+- `Google.YouTube.Comment.Author` (struct)
+- `Google.YouTube.Comment.Channel` (enum)
+- `Google.YouTube.Comment.Page` (typealias)
+- `Google.YouTube.Comment.Query` (struct)
+- `Google.YouTube.Comment.Snippet` (struct)
+- `Google.YouTube.Comment.Thread` (struct)
+- `Google.YouTube.Comment.Thread.Replies` (struct)
+- `Google.YouTube.Comment.Thread.Snippet` (struct)
+- `Google.YouTube.Comments` (struct)
+- `Google.YouTube.Comments.Interface` (protocol)
+- `Google.YouTube.Error` (struct)
+- `Google.YouTube.Failure` (enum)
+- `Google.YouTube.Failure.Refusal` (struct)
+- `Google.YouTube.Failure.Refusal.Body` (typealias)
+- `Google.YouTube.Failure.Refusal.Buffer` (typealias)
+- `Google.YouTube.Failure.Refusal.Failure` (typealias)
+- `Google.YouTube.Failure.Refusal.Input` (typealias)
+- `Google.YouTube.Failure.Refusal.Output` (typealias)
+- `Google.YouTube.List` (struct)
+- `Google.YouTube.Thumbnail` (struct)
+- `Google.YouTube.Thumbnail.Details` (struct)
+- `Google.YouTube.Thumbnails` (struct)
+- `Google.YouTube.Thumbnails.Interface` (protocol)
+- `Google.YouTube.Upload` (struct)
+- `Google.YouTube.Upload.Bytes` (struct)
+- `Google.YouTube.Upload.Bytes.Buffer` (typealias)
+- `Google.YouTube.Upload.Bytes.Failure` (typealias)
+- `Google.YouTube.Upload.Bytes.Input` (typealias)
+- `Google.YouTube.Upload.Bytes.Output` (typealias)
+- `Google.YouTube.Upload.Progress` (enum)
+- `Google.YouTube.Upload.Progress.Reply` (struct)
+- `Google.YouTube.Upload.Progress.Reply.Body` (typealias)
+- `Google.YouTube.Upload.Progress.Reply.Buffer` (typealias)
+- `Google.YouTube.Upload.Progress.Reply.Failure` (typealias)
+- `Google.YouTube.Upload.Progress.Reply.Input` (typealias)
+- `Google.YouTube.Upload.Progress.Reply.Output` (typealias)
+- `Google.YouTube.Upload.Range` (enum)
+- `Google.YouTube.Upload.Reply` (struct)
+- `Google.YouTube.Upload.Reply.Body` (typealias)
+- `Google.YouTube.Upload.Reply.Buffer` (typealias)
+- `Google.YouTube.Upload.Reply.Failure` (typealias)
+- `Google.YouTube.Upload.Reply.Input` (typealias)
+- `Google.YouTube.Upload.Reply.Output` (typealias)
+- `Google.YouTube.Uploads` (struct)
+- `Google.YouTube.Uploads.Interface` (protocol)
+- `Google.YouTube.Video` (struct)
+- `Google.YouTube.Video.Details` (struct)
+- `Google.YouTube.Video.ID` (struct)
+- `Google.YouTube.Video.Snippet` (struct)
+- `Google.YouTube.Video.Status` (struct)
+- `Google.YouTube.Video.Status.Privacy` (enum)
+- `Google.YouTube.Video.Status.Upload` (enum)
+- `Google.YouTube.Videos` (struct)
+- `Google.YouTube.Videos.Interface` (protocol)
+
+### Google_YouTube_Test_Support
+
+- `Google.YouTube.API.Laws` (enum)
+- `Google.YouTube.Holding` (class)
+
+## Operations
+
+### `Google.YouTube.Channels`
+
+- `mine(access:)`: `GET /`
+
+### `Google.YouTube.Comments`
+
+- `list(_:)`: `GET /`
+
+### `Google.YouTube.Thumbnails`
+
+- `set(video:bytes:type:access:)`: `POST /`
+
+### `Google.YouTube.Uploads`
+
+- `start(_:size:type:access:)`: `POST /`
+- `send(_:range:bytes:)`: `PUT /`
+
+### `Google.YouTube.Videos`
+
+- `retrieve(id:access:)`: `GET /`
+- `update(_:access:)`: `PUT /`
 
 ## Laws
 
-- `Google.YouTube.API.router` prints `tokens.create` as `POST /token` with the grant as an `application/x-www-form-urlencoded` body (`grant_type`, then `code` and `redirect_uri` or `refresh_token`, then `client_id` and `client_secret`); `channels.mine` as `GET /youtube/v3/channels?part=snippet&mine=true`; `videos.retrieve` as `GET /youtube/v3/videos?part=status&id=<id>`; `videos.update` as `PUT /youtube/v3/videos?part=status` with the video as JSON; `uploads.start` as `POST /upload/youtube/v3/videos?uploadType=resumable&part=snippet,status` with the details as JSON and the size and type in `X-Upload-Content-Length` and `X-Upload-Content-Type`; `uploads.send` as `PUT` to the upload's address with `Content-Range` and the part's bytes; and `comments.list` as `GET /youtube/v3/commentThreads?part=snippet,replies&order=relevance&textFormat=plainText` followed by the query (`videoId`, `maxResults`, `pageToken`, `key`). A call with an access token carries it as `Authorization: Bearer`. It reads each such request back as the same call. Each route has a test of its printed request.
-- A response with a status from 400 to 599 is `Google.YouTube.Failure.refused` (for `tokens.create`, `Google.Identity.Failure.refused`) with the status and Google's words, read from either of its errors: OAuth's `{"error": "<reason>", "error_description": "<message>"}` or the Data API's `{"error": {"message", "errors": [{"reason"}]}}`, which is the form an answer writes. A refusal whose body is neither is `unreadable`. Any other response is the operation's output, read with its JSON coder; one the coder cannot read is `unreadable`. A send that throws is `unreachable`.
-- `uploads.start` answers with the `Location` of the upload as `Google.YouTube.Upload`. `uploads.send` answers a 308 as `.received(n)`, where `n` is one past the last byte of its `Range` field (`bytes=0-<last>`) and 0 without one, and a success as `.done(video)`. A range of `.status(size:)` and no bytes asks how far the upload is. Every part but the last is a multiple of `Google.YouTube.Upload.step` bytes.
-- `Google.YouTube.Video.public(id)` is the change `videos.update` takes to make a video public: its status `public`, not made for kids, embeddable. `Google.YouTube.Video.Details(title:description:)` starts a private video.
-- `Google.YouTube.Comment.Page` is an `Interface.Page`: after a page with a token (`nextPageToken`), the next page is the same query with that token. `comments.walk(Google.YouTube.Comments.List.self, from: query, limit:)` reads the threads of every page in order. A thread's `comments` are its comment and its replies, without those that have no text, and `channel(of:)` says whether the video's channel wrote one.
-- `Google.YouTube.consent(credential, redirect:, state:)` is the consent of google-identity with YouTube's scope, offline access and the consent prompt; its `address` is `https://accounts.google.com/o/oauth2/v2/auth` with the client id, the redirect, `response_type=code`, the scope `Google.YouTube.scope`, `access_type=offline`, `prompt=consent`, `include_granted_scopes=false` and the state, as a form.
-- `Google.YouTube.client(over:)` resolves `/token` against `https://oauth2.googleapis.com` and every other path against `https://www.googleapis.com`, and sends a call to an address Google returned, such as an upload's, there as it is.
-- `Google.YouTube.Video.id(in:)` is the id of the video an address shows (`youtu.be/<id>`, `youtube.com/watch?v=<id>`, `/shorts/<id>`, `/live/<id>`), and nil for any other address.
-- In `Google YouTube Test Support`, `Google.YouTube.API.served(_:)` is a function from a request to a response that answers with an implementation, `Google.YouTube.API.holding(_:)` holds a `Google.YouTube.Holding` in memory, and `Google.YouTube.API.Laws.reads(_:)` and `Google.YouTube.API.Laws.answers(_:_:at:as:)` call http-router's laws with the root.
+- `Google.YouTube.API.Laws.answers(_:_:at:as:)`
+- `Google.YouTube.API.Laws.reads(_:)`
