@@ -48,3 +48,6 @@ extension Google.YouTube.Upload.Reply: Coding {
         buffer.headers.append(HTTP.Field(name: .location, value: .init(unchecked: output.address.value)))
     }
 }
+
+extension Google.YouTube.Upload.Reply: Swift.Equatable {}
+extension Google.YouTube.Upload.Reply: Swift.Hashable {}

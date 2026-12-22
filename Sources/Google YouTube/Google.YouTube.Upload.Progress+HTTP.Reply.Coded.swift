@@ -72,3 +72,6 @@ extension Google.YouTube.Upload.Progress.Reply: Coding {
         }
     }
 }
+
+extension Google.YouTube.Upload.Progress.Reply: Swift.Equatable {}
+extension Google.YouTube.Upload.Progress.Reply: Swift.Hashable {}

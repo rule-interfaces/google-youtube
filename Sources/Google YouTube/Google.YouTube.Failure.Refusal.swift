@@ -67,3 +67,6 @@ extension Google.YouTube.Failure.Refusal: Coding {
         buffer.content = text.map(Byte.init(bitPattern:))
     }
 }
+
+extension Google.YouTube.Failure.Refusal: Swift.Equatable {}
+extension Google.YouTube.Failure.Refusal: Swift.Hashable {}
