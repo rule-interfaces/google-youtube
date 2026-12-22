@@ -8,8 +8,8 @@ extension Google.YouTube.Uploads.Start: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .post
         "upload/youtube/v3/videos"
-        Google.YouTube.query("uploadType", "resumable")
-        Google.YouTube.query("part", "snippet,status")
+        HTTP.Query.Pair("uploadType", "resumable")
+        HTTP.Query.Pair("part", "snippet,status")
         HTTP.Body.json(Google.YouTube.Video.Details.self)
         HTTP.Header.Field<HTTP.Router.Request, Int>(Google.YouTube.Upload.length)
         HTTP.Header.Field<HTTP.Router.Request, String>(Google.YouTube.Upload.type)

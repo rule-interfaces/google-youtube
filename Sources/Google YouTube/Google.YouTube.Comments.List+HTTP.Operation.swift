@@ -9,9 +9,9 @@ extension Google.YouTube.Comments.List: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "youtube/v3/commentThreads"
-        Google.YouTube.query("part", "snippet,replies")
-        Google.YouTube.query("order", "relevance")
-        Google.YouTube.query("textFormat", "plainText")
+        HTTP.Query.Pair("part", "snippet,replies")
+        HTTP.Query.Pair("order", "relevance")
+        HTTP.Query.Pair("textFormat", "plainText")
         HTTP.Query.form(Google.YouTube.Comment.Query.self)
     }
 }

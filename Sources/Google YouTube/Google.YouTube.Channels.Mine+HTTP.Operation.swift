@@ -8,8 +8,8 @@ extension Google.YouTube.Channels.Mine: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "youtube/v3/channels"
-        Google.YouTube.query("part", "snippet")
-        Google.YouTube.query("mine", "true")
+        HTTP.Query.Pair("part", "snippet")
+        HTTP.Query.Pair("mine", "true")
         HTTP.Bearer()
     }
 }

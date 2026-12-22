@@ -31,7 +31,7 @@ extension Google.YouTube.Video {
     public static func id(in address: IETF.RFC.`3986`.URI) -> ID? {
         guard var host = address.host?.registeredNameValue?.lowercased() else { return nil }
         if host.hasPrefix("www.") { host.removeFirst(4) }
-        let parts = (address.path?.segments ?? []).filter { !$0.isEmpty }
+        let parts = (address.path?.segments ?? []).lazy.filter { !$0.isEmpty }
         let id: String?
         switch host {
         case "youtu.be":

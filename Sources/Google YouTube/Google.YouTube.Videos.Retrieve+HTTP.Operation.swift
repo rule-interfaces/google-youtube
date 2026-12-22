@@ -8,7 +8,7 @@ extension Google.YouTube.Videos.Retrieve: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "youtube/v3/videos"
-        Google.YouTube.query("part", "status")
+        HTTP.Query.Pair("part", "status")
         HTTP.Query.Field<Google.YouTube.Video.ID>("id")
         HTTP.Bearer()
     }

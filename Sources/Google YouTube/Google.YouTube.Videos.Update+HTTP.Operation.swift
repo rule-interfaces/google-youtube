@@ -8,7 +8,7 @@ extension Google.YouTube.Videos.Update: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .put
         "youtube/v3/videos"
-        Google.YouTube.query("part", "status")
+        HTTP.Query.Pair("part", "status")
         HTTP.Body.json(Google.YouTube.Video.self)
         HTTP.Bearer()
     }
