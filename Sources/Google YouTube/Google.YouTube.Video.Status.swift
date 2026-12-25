@@ -1,35 +1,21 @@
 import Coder_Macros
 public import JSON
 public import JSON_Macros
+import Product_Macro
 
 extension Google.YouTube.Video {
+    @Memberwise
     @Coded(nulls: .omitted)
     public struct Status: JSON.Coded, Sendable, Hashable {
         @Named("uploadStatus")
-        public var upload: Upload?
+        public var upload: Upload? = nil
         @Named("privacyStatus")
-        public var privacy: Privacy?
+        public var privacy: Privacy? = nil
         @Named("rejectionReason")
-        public var rejection: String?
+        public var rejection: String? = nil
         @Named("failureReason")
-        public var failure: String?
+        public var failure: String? = nil
         public var selfDeclaredMadeForKids: Bool?
         public var embeddable: Bool?
-
-        public init(
-            upload: Upload? = nil,
-            privacy: Privacy? = nil,
-            rejection: String? = nil,
-            failure: String? = nil,
-            selfDeclaredMadeForKids: Bool? = nil,
-            embeddable: Bool? = nil
-        ) {
-            self.upload = upload
-            self.privacy = privacy
-            self.rejection = rejection
-            self.failure = failure
-            self.selfDeclaredMadeForKids = selfDeclaredMadeForKids
-            self.embeddable = embeddable
-        }
     }
 }
