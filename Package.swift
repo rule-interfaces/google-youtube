@@ -21,7 +21,7 @@ let package = Package(
         .trait(name: "Generator", description: "Google YouTube Generator: writes Sources/Google YouTube/Generated from the pinned description"),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/google", branch: "main"),
+        .package(url: "https://github.com/rule-codes/google-publications", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/google-discovery",
             branch: "main",
@@ -58,7 +58,7 @@ let package = Package(
             name: "Google YouTube",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
-                .product(name: "Google", package: "google"),
+                .product(name: "Google", package: "google-publications"),
                 .product(name: "Google Identity", package: "google-identity"),
                 .product(name: "Operation", package: "operation"),
                 .product(name: "Interface", package: "interface"),
