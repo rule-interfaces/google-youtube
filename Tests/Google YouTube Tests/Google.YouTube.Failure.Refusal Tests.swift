@@ -22,14 +22,14 @@ extension Google.YouTube.Failure.Refusal {
 extension Google.YouTube.Failure.Refusal.Test.Unit {
     @Test
     func `a thread with no replies has only its comment`() {
-        let comment = Google.YouTube.Comment(id: "c", snippet: .init(text: "Hi", author: "Sam"))
-        let thread = Google.YouTube.Comment.Thread(snippet: .init(channel: nil, video: nil, comment: comment))
+        let comment = Google.YouTube.Comment(snippet: .init(textOriginal: "Hi", authorDisplayName: "Sam"), id: "c")
+        let thread = Google.YouTube.CommentThread(snippet: .init(topLevelComment: comment))
         #expect(thread.comments == [comment])
     }
 
     @Test
     func `a thumbnail is at most 50 MiB and an upload is sent in steps of 256 KiB`() {
-        #expect(Google.YouTube.Thumbnails.largest == 52_428_800)
+        #expect(Google.YouTube.API.Thumbnails.Set.Upload.largest == 52_428_800)
         #expect(Google.YouTube.Upload.step == 262_144)
     }
 

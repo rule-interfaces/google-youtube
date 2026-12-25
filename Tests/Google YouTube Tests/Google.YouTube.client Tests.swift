@@ -2,6 +2,7 @@
     import Google_Identity_Test_Support
     import Google_YouTube
     import Google_YouTube_HTTP_Client
+    import Google_Identity
     import Google_YouTube_Test_Support
     import HTTP
     import HTTP_Client
@@ -26,18 +27,28 @@
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
             let held = Google.YouTube.Holding(videos: [.invented(1)])
-            let fake = Google.YouTube.API.served(.holding(held))
+            let api = Google.YouTube.API.served(.holding(held))
+            let identity = Google.Identity.Tokens.holding(held)
+            let session = Google.YouTube.Uploads.holding(held)
+            let fake: @Sendable (HTTP.Router.Request) async -> HTTP.Router.Response = { request in
+                let reference = request.target.reference ?? ""
+                if reference.hasSuffix("/token") { return await HTTP.answer(request, with: identity) }
+                if reference.contains("uploadType=resumable") { return await HTTP.answer(request, with: session) }
+                return await api(request)
+            }
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
                 return await fake(request)
             }
-            let youtube = Google.YouTube.API(over: Google.YouTube.client(over: network))
+            let tokens = Google.Identity.Tokens(over: Google.YouTube.client(over: network))
+            let access = try #require(try await tokens.create(.refresh(held.refresh, credential: .invented)).bearer)
+            let youtube = Google.YouTube.API(over: Google.YouTube.client(over: network, access: access))
+            #expect(try await youtube.videos.get(.init(part: ["status"], id: ["video-1"])).items == [.invented(1)])
+            let uploads = Google.YouTube.Uploads(over: Google.YouTube.client(over: network))
+            let upload = try await uploads.start(.init(title: "T", description: "D"), size: 1, type: "video/mp4", access: access)
+            _ = try await uploads.send(upload, range: .status(size: 1), bytes: [])
 
-            let access = try #require(try await youtube.tokens.create(.refresh(held.refresh, credential: .invented)).bearer)
-            #expect(try await youtube.videos.retrieve(id: "video-1", access: access).items == [.invented(1)])
-            let upload = try await youtube.uploads.start(.init(title: "T", description: "D"), size: 1, type: "video/mp4", access: access)
-            _ = try await youtube.uploads.send(upload, range: .status(size: 1), bytes: [])
-
+            #expect(asked.withLock { $0.map { $0.headers[.authorization].first?.text } }[1] == "Bearer access-invented")
             let targets = asked.withLock { $0.map(\.target.reference) }
             #expect(
                 targets == [

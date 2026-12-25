@@ -33,7 +33,7 @@ extension Google.YouTube.API.Test {
         }
     }
 
-    static let video: Google.YouTube.Video.ID = "video-1"
+    static let video = "video-1"
 
     static func holding() -> Google.YouTube.Holding {
         Google.YouTube.Holding(videos: [.invented(1)], threads: ([1, 2, 3, 4, 5] as [Cardinal]).map { .invented($0, on: video) })
@@ -45,8 +45,8 @@ extension Google.YouTube.API.Test.Unit {
 
     @Test
     func `a token is asked for with the grant as a form`() throws {
-        let call = Google.YouTube.API.Call.tokens(.create(.refresh("kept", credential: .invented)))
-        let request = try Google.YouTube.API.router.request(for: call)
+        let call = Google.Identity.Tokens.Call.create(.refresh("kept", credential: .invented))
+        let request = try Google.Identity.Tokens.router.request(for: call)
 
         #expect(request.method == .post)
         #expect(request.target.reference == "/token")
@@ -57,8 +57,8 @@ extension Google.YouTube.API.Test.Unit {
     @Test
     func `a code is exchanged with the address it was sent back to`() throws {
         let back = IETF.RFC.`3986`.URI(unchecked: "https://site.example/back")
-        let call = Google.YouTube.API.Call.tokens(.create(.code("c 1", redirect: back, credential: .invented)))
-        let request = try Google.YouTube.API.router.request(for: call)
+        let call = Google.Identity.Tokens.Call.create(.code("c 1", redirect: back, credential: .invented))
+        let request = try Google.Identity.Tokens.router.request(for: call)
 
         #expect(
             text(request.content)
@@ -69,19 +69,18 @@ extension Google.YouTube.API.Test.Unit {
     }
 
     @Test
-    func `the account's channel is asked with the bearer`() throws {
-        let call = try Google.YouTube.API.Call.channels(.mine(access: Test.access))
+    func `the account's channel is asked for as mine`() throws {
+        let call = Google.YouTube.API.Call.channels(.get(.init(part: ["snippet"], mine: true)))
         let request = try Google.YouTube.API.router.request(for: call)
 
         #expect(request.method == .get)
         #expect(request.target.reference == "/youtube/v3/channels?part=snippet&mine=true")
-        #expect(request.headers[.authorization].first?.text == "Bearer access-invented")
         #expect(try Google.YouTube.API.Laws.reads(call))
     }
 
     @Test
     func `a video is asked by its id for its status`() throws {
-        let call = try Google.YouTube.API.Call.videos(.retrieve(id: "abc", access: Test.access))
+        let call = Google.YouTube.API.Call.videos(.get(.init(part: ["status"], id: ["abc"])))
         let request = try Google.YouTube.API.router.request(for: call)
 
         #expect(request.target.reference == "/youtube/v3/videos?part=status&id=abc")
@@ -89,28 +88,34 @@ extension Google.YouTube.API.Test.Unit {
     }
 
     @Test
-    func `making a video public puts its status`() throws {
-        let call = try Google.YouTube.API.Call.videos(.update(.public("abc"), access: Test.access))
+    func `making a video public replaces its whole status`() throws {
+        let call = Google.YouTube.API.Call.videos(.replace(.init(part: ["status"]), .public("abc")))
         let request = try Google.YouTube.API.router.request(for: call)
 
         #expect(request.method == .put)
         #expect(request.target.reference == "/youtube/v3/videos?part=status")
-        #expect(text(request.content) == #"{"id":"abc","status":{"privacyStatus":"public","selfDeclaredMadeForKids":false,"embeddable":true}}"#)
+        let body = text(request.content)
+        #expect(body.contains(#""id":"abc""#))
+        #expect(body.contains(#""privacyStatus":"public""#))
+        #expect(body.contains(#""selfDeclaredMadeForKids":false"#))
+        #expect(body.contains(#""embeddable":true"#))
         #expect(try Google.YouTube.API.Laws.reads(call))
     }
 
     @Test
     func `an upload starts private with its size and type`() throws {
-        let call = try Google.YouTube.API.Call.uploads(.start(.init(title: "T", description: "D"), size: 5, type: "video/mp4", access: Test.access))
-        let request = try Google.YouTube.API.router.request(for: call)
+        let call = try Google.YouTube.Uploads.Call.start(.init(title: "T", description: "D"), size: 5, type: "video/mp4", access: Test.access)
+        let request = try Google.YouTube.Uploads.router.request(for: call)
 
         #expect(request.method == .post)
         #expect(request.target.reference == "/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status")
-        #expect(
-            text(request.content)
-                == #"{"snippet":{"title":"T","description":"D","categoryId":"27"},"#
-                + #""status":{"privacyStatus":"private","selfDeclaredMadeForKids":false,"embeddable":true}}"#
-        )
+        let body = text(request.content)
+        #expect(body.contains(#""title":"T""#))
+        #expect(body.contains(#""description":"D""#))
+        #expect(body.contains(#""categoryId":"27""#))
+        #expect(body.contains(#""privacyStatus":"private""#))
+        #expect(body.contains(#""selfDeclaredMadeForKids":false"#))
+        #expect(body.contains(#""embeddable":true"#))
         #expect(request.headers[Google.YouTube.Upload.length].first?.text == "5")
         #expect(request.headers[Google.YouTube.Upload.type].first?.text == "video/mp4")
         #expect(request.headers[.authorization].first?.text == "Bearer access-invented")
@@ -120,54 +125,53 @@ extension Google.YouTube.API.Test.Unit {
     @Test
     func `a part is put at the upload's address with its range`() throws {
         let upload = Google.YouTube.Upload(address: IETF.RFC.`3986`.URI(unchecked: "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=7"))
-        let call = Google.YouTube.API.Call.uploads(.send(upload, range: .init(3, count: 2, of: 5), bytes: bytes(2)))
-        let request = try Google.YouTube.API.router.request(for: call)
+        let call = Google.YouTube.Uploads.Call.send(upload, range: .init(3, count: 2, of: 5), bytes: bytes(2))
+        let request = try Google.YouTube.Uploads.router.request(for: call)
 
         #expect(request.method == .put)
         #expect(request.target.reference == "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=7")
         #expect(request.headers[Google.YouTube.Upload.Range.field].first?.text == "bytes 3-4/5")
         #expect(request.content == bytes(2))
         #expect(try Google.YouTube.API.Laws.reads(call))
-        #expect(try Google.YouTube.API.Laws.reads(.uploads(.send(upload, range: .status(size: 5), bytes: []))))
+        #expect(try Google.YouTube.API.Laws.reads(.send(upload, range: .status(size: 5), bytes: [])))
     }
 
     @Test
-    func `a thumbnail is posted as the picture's bytes for the video`() throws {
-        let call = try Google.YouTube.API.Call.thumbnails(.set(video: "abc", bytes: bytes(4), type: "image/png", access: Test.access))
+    func `a thumbnail is posted as bytes to the upload address for the video`() throws {
+        let call = Google.YouTube.API.Call.thumbnails(.set(.upload(.create(.init(videoId: "abc", uploadType: "media"), bytes(4)))))
         let request = try Google.YouTube.API.router.request(for: call)
 
         #expect(request.method == .post)
-        #expect(request.target.reference == "/upload/youtube/v3/thumbnails/set?uploadType=media&videoId=abc")
-        #expect(request.headers[.contentType].first?.text == "image/png")
-        #expect(request.headers[.authorization].first?.text == "Bearer access-invented")
+        #expect(request.target.reference == "/upload/youtube/v3/thumbnails/set?videoId=abc&uploadType=media")
+        #expect(request.headers[.contentType].first?.text == "application/octet-stream")
         #expect(request.content == bytes(4))
         #expect(try Google.YouTube.API.Laws.reads(call))
     }
 
     @Test
-    func `a page of comments names the video, the key and the page`() throws {
-        let call = Google.YouTube.API.Call.comments(.list(.init(videoId: "abc", maxResults: 100, pageToken: "more", key: "k")))
+    func `a page of comments names the video and the page`() throws {
+        let call = Google.YouTube.API.Call.commentThreads(.get(.init(part: ["snippet", "replies"], videoId: "abc", pageToken: "more", maxResults: 100, textFormat: .plainText, order: .relevance)))
         let request = try Google.YouTube.API.router.request(for: call)
 
         #expect(
             request.target.reference
-                == "/youtube/v3/commentThreads?part=snippet,replies&order=relevance&textFormat=plainText"
-                + "&videoId=abc&maxResults=100&pageToken=more&key=k"
+                == "/youtube/v3/commentThreads?part=snippet&part=replies&videoId=abc&pageToken=more&maxResults=100&textFormat=plainText&order=relevance"
         )
         #expect(try Google.YouTube.API.Laws.reads(call))
     }
 
     @Test
     func `a call's address resolves its reference against the origin that serves it`() throws {
-        let comments = Google.YouTube.API.Call.comments(.list(.init(videoId: "abc", key: "k")))
-        let token = Google.YouTube.API.Call.tokens(.create(.refresh("kept", credential: .invented)))
+        let comments = Google.YouTube.API.Call.commentThreads(.get(.init(part: ["snippet"], videoId: "abc")))
 
-        #expect(
-            try Google.YouTube.API.address(of: comments).value
-                == "https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&order=relevance"
-                + "&textFormat=plainText&videoId=abc&key=k"
-        )
-        #expect(try Google.YouTube.API.address(of: token).value == "https://oauth2.googleapis.com/token")
+        #expect(try Google.YouTube.API.address(of: comments).value == "https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId=abc")
+        #expect(Google.YouTube.origin(serving: "/token").value == "https://oauth2.googleapis.com")
+    }
+
+    @Test
+    func `a count is a string in the description, as YouTube writes it`() throws {
+        let statistics = try Google.YouTube.VideoStatistics.coder.parse(json: .object([("viewCount", .string("18446744073709551615"))]))
+        #expect(statistics.viewCount == "18446744073709551615")
     }
 
     @Test
@@ -209,7 +213,7 @@ extension Google.YouTube.API.Test.Unit {
         ("https://www.youtube.com/live/abc", "abc"),
     ])
     func `a video's id is found in each form of its address`(address: String, id: String) throws {
-        #expect(Google.YouTube.Video.id(in: try IETF.RFC.`3986`.URI(address)) == Google.YouTube.Video.ID(id))
+        #expect(Google.YouTube.Video.id(in: try IETF.RFC.`3986`.URI(address)) == id)
     }
 
     @Test
@@ -219,7 +223,7 @@ extension Google.YouTube.API.Test.Unit {
 
     @Test
     func `a thread gives its comment and replies, and which the channel wrote`() {
-        let thread = Google.YouTube.Comment.Thread.invented(1, on: "abc")
+        let thread = Google.YouTube.CommentThread.invented(1, on: "abc")
 
         #expect(thread.comments.map(\.id) == ["thread-1", "thread-1.reply"])
         #expect(thread.comments.map(thread.channel(of:)) == [.other, .owner])
@@ -229,79 +233,86 @@ extension Google.YouTube.API.Test.Unit {
 extension Google.YouTube.API.Test.Integration {
     typealias Test = Google.YouTube.API.Test
 
+    static func api(_ held: Google.YouTube.Holding) -> Google.YouTube.API {
+        Google.YouTube.API(sending: Google.YouTube.API.served(.holding(held)))
+    }
+
     @Test(.timeLimit(.minutes(1)))
     func `the root built over the served fake answers each call as the implementation does`() async throws {
-        let held = Test.holding()
-        let youtube = Google.YouTube.API(sending: Google.YouTube.API.served(.holding(held)))
+        let youtube = Self.api(Test.holding())
 
-        let token = try await youtube.tokens.create(.refresh(held.refresh, credential: .invented))
-        let access = try #require(token.bearer)
-        #expect(try await youtube.channels.mine(access: access).items == [.invented])
-        #expect(try await youtube.videos.retrieve(id: Test.video, access: access).items == [.invented(1)])
-        #expect(try await youtube.videos.update(.public(Test.video), access: access).status?.privacy == .public)
-        await #expect(throws: Google.Identity.Failure.refused(.init(reason: "invalid_grant", message: "Token has been expired or revoked."), .badRequest)) {
-            try await youtube.tokens.create(.refresh("gone", credential: .invented))
-        }
+        #expect(try await youtube.channels.get(.init(part: ["snippet"], mine: true)).items == [.invented])
+        #expect(try await youtube.videos.get(.init(part: ["status"], id: [Test.video])).items == [.invented(1)])
+        #expect(try await youtube.videos.replace(.init(part: ["status"]), .public(Test.video)).status?.privacyStatus == .public)
         await #expect(throws: Google.YouTube.Failure.refused(.init(reason: "videoNotFound", message: "The video was not found."), .notFound)) {
-            try await youtube.videos.update(.public("gone"), access: access)
+            try await youtube.videos.replace(.init(part: ["status"]), .public("gone"))
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `a token is refused as Google refuses it`() async throws {
+        let held = Test.holding()
+        let tokens = Google.Identity.Tokens.holding(held)
+
+        _ = try #require(try await tokens.create(.refresh(held.refresh, credential: .invented)).bearer)
+        await #expect(throws: Google.Identity.Failure.refused(.init(reason: "invalid_grant", message: "Token has been expired or revoked."), .badRequest)) {
+            try await tokens.create(.refresh("gone", credential: .invented))
         }
     }
 
     @Test(.timeLimit(.minutes(1)))
     func `an upload goes in parts and ends with the video`() async throws {
-        let held = Test.holding()
-        let youtube = Google.YouTube.API(sending: Google.YouTube.API.served(.holding(held)))
+        let uploads = Google.YouTube.Uploads.holding(Test.holding())
 
-        let upload = try await youtube.uploads.start(.init(title: "T", description: "D"), size: 5, type: "video/mp4", access: Test.access)
-        #expect(try await youtube.uploads.send(upload, range: .status(size: 5), bytes: []) == .received(0))
-        #expect(try await youtube.uploads.send(upload, range: .init(0, count: 3, of: 5), bytes: bytes(3)) == .received(3))
-        #expect(try await youtube.uploads.send(upload, range: .status(size: 5), bytes: []) == .received(3))
-        let done = try await youtube.uploads.send(upload, range: .init(3, count: 2, of: 5), bytes: bytes(2, from: 3))
+        let upload = try await uploads.start(.init(title: "T", description: "D"), size: 5, type: "video/mp4", access: Test.access)
+        #expect(try await uploads.send(upload, range: .status(size: 5), bytes: []) == .received(0))
+        #expect(try await uploads.send(upload, range: .init(0, count: 3, of: 5), bytes: bytes(3)) == .received(3))
+        #expect(try await uploads.send(upload, range: .status(size: 5), bytes: []) == .received(3))
+        let done = try await uploads.send(upload, range: .init(3, count: 2, of: 5), bytes: bytes(2, from: 3))
         guard case .done(let video) = done else {
             Issue.record("the last part gave \(done)")
             return
         }
-        #expect(video.status?.privacy == .private)
-        #expect(video.address.value == "https://youtu.be/\(video.id)")
+        let id = try #require(video.id)
+        #expect(video.status?.privacyStatus == .private)
+        #expect(Google.YouTube.Video.address(of: id).value == "https://youtu.be/\(id)")
     }
 
     @Test(.timeLimit(.minutes(1)))
     func `a thumbnail is set on a video, and refused for a channel without custom thumbnails`() async throws {
         let held = Test.holding()
-        let youtube = Google.YouTube.API(sending: Google.YouTube.API.served(.holding(held)))
-        let access = try Test.access
+        let youtube = Self.api(held)
+        let query = Google.YouTube.API.Thumbnails.Set.Upload.Request.CreateQuery(videoId: Test.video, uploadType: "media")
 
-        let set = try await youtube.thumbnails.set(video: Test.video, bytes: bytes(4), type: "image/jpeg", access: access)
-        #expect(set.items.first?.small?.width == 120)
+        let set = try await youtube.thumbnails.set.upload.create(query, bytes(4))
+        #expect(set.items?.first?.default?.width == 120)
         #expect(await held.thumbnails[Test.video] == bytes(4))
         await held.forbid()
         await #expect(throws: Google.YouTube.Failure.self) {
-            try await youtube.thumbnails.set(video: Test.video, bytes: bytes(4), type: "image/jpeg", access: access)
+            try await youtube.thumbnails.set.upload.create(query, bytes(4))
         }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `the walk over the pages of comments reads every thread`() async throws {
+        let youtube = Self.api(Test.holding())
+        let limit = try #require(Operation.Walk.Limit(pages: 10, items: 100))
+        let threads = try await Google.YouTube.API.CommentThreads.Get.walk(
+            on: youtube.commentThreads,
+            from: .init(part: ["snippet"], videoId: Test.video, maxResults: 2),
+            limit: limit
+        )
+
+        #expect(threads == ([1, 2, 3, 4, 5] as [Cardinal]).map { Google.YouTube.CommentThread.invented($0, on: Test.video) })
     }
 
     @Test(.timeLimit(.minutes(1)))
     func `a call sent through the answer equals the implementation called directly`() async throws {
         let youtube = Google.YouTube.API.holding(Test.holding())
         let videos = Interface.Path<Google.YouTube.API, Google.YouTube.API>.root.appending(Google.YouTube.API.Structure.videos.self)
-        let comments = Interface.Path<Google.YouTube.API, Google.YouTube.API>.root.appending(Google.YouTube.API.Structure.comments.self)
 
-        #expect(try await Google.YouTube.API.Laws.answers(Google.YouTube.Videos.Retrieve.self, .init(id: Test.video, access: Test.access), at: videos, as: youtube))
-        #expect(try await Google.YouTube.API.Laws.answers(Google.YouTube.Videos.Update.self, .init(.public("gone"), access: Test.access), at: videos, as: youtube))
-        #expect(await Google.YouTube.API.Laws.answers(Google.YouTube.Comments.List.self, .init(.init(videoId: Test.video, maxResults: 2, key: "key-invented")), at: comments, as: youtube))
-    }
-
-    @Test(.timeLimit(.minutes(1)))
-    func `the walk over the pages of comments reads every thread`() async throws {
-        let youtube = Google.YouTube.API(sending: Google.YouTube.API.served(.holding(Test.holding())))
-        let limit = try #require(Operation.Walk.Limit(pages: 10, items: 100))
-        let threads = try await Google.YouTube.Comments.List.walk(
-            on: youtube.comments,
-            from: .init(videoId: Test.video, maxResults: 2, key: "key-invented"),
-            limit: limit
-        )
-
-        #expect(threads == ([1, 2, 3, 4, 5] as [Cardinal]).map { Google.YouTube.Comment.Thread.invented($0, on: Test.video) })
+        #expect(await Google.YouTube.API.Laws.answers(Google.YouTube.API.Videos.Get.self, .init(.init(part: ["status"], id: [Test.video])), at: videos, as: youtube))
+        #expect(await Google.YouTube.API.Laws.answers(Google.YouTube.API.Videos.Replace.self, .init(.init(part: ["status"]), .public("gone")), at: videos, as: youtube))
     }
 
     @Test(.timeLimit(.minutes(1)))
@@ -309,8 +320,8 @@ extension Google.YouTube.API.Test.Integration {
         let recording = Interface.Recording<Google.YouTube.API.Call>()
         let youtube = Google.YouTube.API(answering: Interface.Recorded(Google.YouTube.API.holding(Test.holding()), in: recording))
 
-        _ = try await youtube.videos.retrieve(id: Test.video, access: Test.access)
+        _ = try await youtube.videos.get(.init(part: ["status"], id: [Test.video]))
 
-        #expect(try recording.calls == [.videos(.retrieve(id: Test.video, access: Test.access))])
+        #expect(recording.calls == [.videos(.get(.init(part: ["status"], id: [Test.video])))])
     }
 }

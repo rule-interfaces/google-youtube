@@ -1,4 +1,9 @@
+public import Google_Identity
 public import Google_YouTube
+public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Interface
+public import Interface
 
 extension Google.YouTube.API {
     @frozen
@@ -8,6 +13,14 @@ extension Google.YouTube.API {
 extension Google.YouTube.API.Laws {
     public static func reads(_ call: Google.YouTube.API.Call) throws(HTTP.Router.Error) -> Bool {
         try HTTP.Law.reads(call, with: Google.YouTube.API.router)
+    }
+
+    public static func reads(_ call: Google.YouTube.Uploads.Call) throws(HTTP.Router.Error) -> Bool {
+        try HTTP.Law.reads(call, with: Google.YouTube.Uploads.router)
+    }
+
+    public static func reads(_ call: Google.Identity.Tokens.Call) throws(HTTP.Router.Error) -> Bool {
+        try HTTP.Law.reads(call, with: Google.Identity.Tokens.router)
     }
 
     public static func answers<Head: HTTP.Answered>(

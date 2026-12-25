@@ -5,16 +5,16 @@ extension Google.YouTube {
         nonisolated public let channel: Google.YouTube.Channel
         nonisolated public let refresh: String
         public internal(set) var videos: [Google.YouTube.Video]
-        var threads: [Google.YouTube.Comment.Thread]
+        var threads: [Google.YouTube.CommentThread]
         var uploads: [Upload] = []
-        public internal(set) var thumbnails: [Google.YouTube.Video.ID: [Byte]] = [:]
+        public internal(set) var thumbnails: [String: [Byte]] = [:]
         public private(set) var custom: Bool
 
         public init(
             channel: Google.YouTube.Channel = .invented,
             refresh: String = "refresh-invented",
             videos: [Google.YouTube.Video] = [],
-            threads: [Google.YouTube.Comment.Thread] = [],
+            threads: [Google.YouTube.CommentThread] = [],
             custom: Bool = true
         ) {
             self.custom = custom
@@ -41,20 +41,18 @@ extension Google.YouTube.Holding {
 }
 
 extension Google.YouTube.Holding {
-    func retrieve(_ input: Google.YouTube.Videos.Retrieve.Input) throws(Google.YouTube.Failure) -> Google.YouTube.List<Google.YouTube.Video> {
-        try authorized(input.access)
-        return Google.YouTube.List(items: videos.filter { $0.id == input.id })
+    func videos(_ query: Google.YouTube.API.Videos.Request.GetQuery) -> Google.YouTube.VideoListResponse {
+        .init(items: videos.filter { video in query.id?.contains { $0 == video.id } ?? false })
     }
 
-    func update(_ input: Google.YouTube.Videos.Update.Input) throws(Google.YouTube.Failure) -> Google.YouTube.Video {
-        try authorized(input.access)
-        guard let index = videos.firstIndex(where: { $0.id == input.video.id }) else {
+    func replace(_ request: Google.YouTube.API.Videos.Request.Replace) throws(Google.YouTube.Failure) -> Google.YouTube.Video {
+        guard let index = videos.firstIndex(where: { $0.id == request.id }) else {
             throw .refused(Google.YouTube.Error(reason: "videoNotFound", message: "The video was not found."), .notFound)
         }
         var status = videos[index].status ?? .init()
-        status.privacy = input.video.status?.privacy ?? status.privacy
-        status.selfDeclaredMadeForKids = input.video.status?.selfDeclaredMadeForKids ?? status.selfDeclaredMadeForKids
-        status.embeddable = input.video.status?.embeddable ?? status.embeddable
+        status.privacyStatus = request.status?.privacyStatus ?? status.privacyStatus
+        status.selfDeclaredMadeForKids = request.status?.selfDeclaredMadeForKids ?? status.selfDeclaredMadeForKids
+        status.embeddable = request.status?.embeddable ?? status.embeddable
         videos[index].status = status
         return videos[index]
     }
@@ -85,9 +83,9 @@ extension Google.YouTube.Holding {
         }
         if upload.received == upload.size {
             let video = Google.YouTube.Video(
-                id: Google.YouTube.Video.ID("video-\(index + 1)"),
-                snippet: upload.details.snippet,
-                status: .init(upload: .uploaded, privacy: upload.details.status.privacy)
+                status: .init(privacyStatus: upload.details.status?.privacyStatus, uploadStatus: .uploaded),
+                id: "video-\(index + 1)",
+                snippet: upload.details.snippet
             )
             upload.video = video
             videos.append(video)
@@ -98,36 +96,34 @@ extension Google.YouTube.Holding {
 }
 
 extension Google.YouTube.Holding {
-    func list(_ input: Google.YouTube.Comments.List.Input) throws(Google.YouTube.Failure) -> Google.YouTube.List<Google.YouTube.Comment.Thread> {
-        let query = input.query
-        guard query.key == "key-invented" else {
-            throw .refused(Google.YouTube.Error(reason: "badRequest", message: "API key not valid."), .badRequest)
-        }
+    func page(_ query: Google.YouTube.API.CommentThreads.Request.GetQuery) -> Google.YouTube.CommentThreadListResponse {
         let start = query.pageToken.flatMap(Int.init) ?? 0
-        let count = Int(clamping: query.maxResults ?? 20)
-        let rest = threads.filter { $0.snippet.video == query.videoId }.dropFirst(start)
-        return Google.YouTube.List(items: Array(rest.prefix(count)), token: rest.count > count ? "\(start + count)" : nil)
+        let count = query.maxResults.map(Int.init(clamping:)) ?? 20
+        let rest = threads.filter { $0.snippet?.videoId == query.videoId }.dropFirst(start)
+        return .init(items: Array(rest.prefix(count)), nextPageToken: rest.count > count ? "\(start + count)" : nil)
     }
 }
 
 extension Google.YouTube.Holding {
-    func set(_ input: Google.YouTube.Thumbnails.Set.Input) throws(Google.YouTube.Failure) -> Google.YouTube.List<Google.YouTube.Thumbnail.Details> {
-        try authorized(input.access)
+    func thumbnail(
+        _ query: Google.YouTube.API.Thumbnails.Set.Upload.Request.CreateQuery,
+        _ bytes: [Byte]
+    ) throws(Google.YouTube.Failure) -> Google.YouTube.ThumbnailSetResponse {
         guard custom else {
             throw .refused(
                 Google.YouTube.Error(reason: "forbidden", message: "The authenticated user doesn't have permissions for uploading and setting custom thumbnails for the current video."),
                 .forbidden
             )
         }
-        guard videos.contains(where: { $0.id == input.video }) else {
+        guard videos.contains(where: { $0.id == query.videoId }) else {
             throw .refused(Google.YouTube.Error(reason: "videoNotFound", message: "The video was not found."), .notFound)
         }
-        guard input.bytes.count >= 4, input.type == "image/png" || input.type == "image/jpeg" else {
+        guard bytes.count >= 4 else {
             throw .refused(Google.YouTube.Error(reason: "invalidImage", message: "The provided image content is invalid."), .badRequest)
         }
-        thumbnails[input.video] = input.bytes
-        let url = IETF.RFC.`3986`.URI(unchecked: "https://i.ytimg.com/vi/\(input.video)/default.jpg")
-        return Google.YouTube.List(items: [.init(small: .init(url: url, width: 120, height: 90))])
+        thumbnails[query.videoId] = bytes
+        let url = "https://i.ytimg.com/vi/\(query.videoId)/default.jpg"
+        return .init(items: [.init(default: .init(url: url, height: 90, width: 120))])
     }
 }
 

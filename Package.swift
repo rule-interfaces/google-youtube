@@ -17,10 +17,21 @@ let package = Package(
         .library(name: "Google YouTube Test Support", targets: ["Google YouTube Test Support"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "Google YouTube HTTP Client: Google's origins over http-client")
+        .trait(name: "HTTPClient", description: "Google YouTube HTTP Client: Google's origins over http-client"),
+        .trait(name: "Generator", description: "Google YouTube Generator: writes Sources/Google YouTube/Generated from the pinned description"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/google", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/google-discovery",
+            branch: "main",
+            traits: [.trait(name: "Command", condition: .when(traits: ["Generator"]))]
+        ),
+        .package(
+            url: "https://github.com/rule-codes/openapi",
+            branch: "main",
+            traits: [.trait(name: "Command", condition: .when(traits: ["Generator"]))]
+        ),
         .package(url: "https://github.com/rule-interfaces/google-identity", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/operation", branch: "main", traits: [.defaults, "Walk"]),
@@ -31,18 +42,16 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Interface", condition: .when(traits: ["HTTPClient"]))]
         ),
-        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_3339", "IETF_RFC_3986", "IETF_RFC_5646", "Macros"]),
-        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros", "IETF_RFC_3986"]),
+        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros"]),
+        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros"]),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax", "Map"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-6750", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
-        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -62,22 +71,16 @@ let package = Package(
                 .product(name: "HTTP Router Reply", package: "http-router"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
-                .product(name: "JSON IETF RFC 3339", package: "json"),
-                .product(name: "JSON IETF RFC 3986", package: "json"),
-                .product(name: "JSON IETF RFC 5646", package: "json"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
-                .product(name: "Form IETF RFC 3986", package: "form"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
-                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(
@@ -87,6 +90,7 @@ let package = Package(
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "IETF RFC 6750", package: "ietf-rfc-6750", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["HTTPClient"])),
             ]
         ),
@@ -94,7 +98,20 @@ let package = Package(
             name: "Google YouTube Test Support",
             dependencies: [
                 .target(name: "Google YouTube"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Google Identity", package: "google-identity"),
                 .product(name: "Google Identity Test Support", package: "google-identity"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Router", package: "http-router"),
+                .product(name: "HTTP Router Interface", package: "http-router"),
+                .product(name: "Interface", package: "interface"),
+            ]
+        ),
+        .executableTarget(
+            name: "Google YouTube Generator",
+            dependencies: [
+                .product(name: "Google Discovery Command", package: "google-discovery", condition: .when(traits: ["Generator"])),
+                .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"])),
             ]
         ),
         .testTarget(
@@ -115,6 +132,7 @@ let package = Package(
                 .product(name: "HTTP Client Interface", package: "http-client"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Coder", package: "coder"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),

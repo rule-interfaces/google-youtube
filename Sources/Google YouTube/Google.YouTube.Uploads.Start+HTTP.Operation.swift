@@ -10,7 +10,7 @@ extension Google.YouTube.Uploads.Start: HTTP.Operation {
         "upload/youtube/v3/videos"
         HTTP.Query.Pair("uploadType", "resumable")
         HTTP.Query.Pair("part", "snippet,status")
-        HTTP.Body.json(Google.YouTube.Video.Details.self)
+        HTTP.Body.json(Google.YouTube.API.Videos.Request.Create.self)
         HTTP.Header.Field<HTTP.Router.Request, Int>(Google.YouTube.Upload.length)
         HTTP.Header.Field<HTTP.Router.Request, String>(Google.YouTube.Upload.type)
         HTTP.Bearer()

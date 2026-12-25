@@ -9,7 +9,7 @@ extension Google.YouTube {
     @frozen public struct Uploads: Uploads.Interface, Sendable {
         public protocol Interface {
             func start(
-                _ video: Google.YouTube.Video.Details,
+                _ video: Google.YouTube.API.Videos.Request.Create,
                 size: Int,
                 type: String,
                 access: IETF.RFC.`6750`.Bearer
