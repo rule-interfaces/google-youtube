@@ -83,9 +83,9 @@ extension Google.YouTube.Holding {
         }
         if upload.received == upload.size {
             let video = Google.YouTube.Video(
-                status: .init(privacyStatus: upload.details.status?.privacyStatus, uploadStatus: .uploaded),
                 id: "video-\(index + 1)",
-                snippet: upload.details.snippet
+                snippet: upload.details.snippet,
+                status: .init(privacyStatus: upload.details.status?.privacyStatus, uploadStatus: .uploaded)
             )
             upload.video = video
             videos.append(video)
@@ -123,7 +123,7 @@ extension Google.YouTube.Holding {
         }
         thumbnails[query.videoId] = bytes
         let url = "https://i.ytimg.com/vi/\(query.videoId)/default.jpg"
-        return .init(items: [.init(default: .init(url: url, height: 90, width: 120))])
+        return .init(items: [.init(default: .init(height: 90, url: url, width: 120))])
     }
 }
 

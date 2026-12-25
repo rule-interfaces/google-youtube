@@ -8,25 +8,25 @@ extension Google.YouTube.CommentThread {
             id: id,
             replies: .init(comments: [
                 .init(
+                    id: id + ".reply",
                     snippet: .init(
-                        textOriginal: "Thanks",
                         authorChannelId: .init(value: Google.YouTube.Channel.invented.id),
                         authorDisplayName: "Lantern",
-                        parentId: id
-                    ),
-                    id: id + ".reply"
+                        parentId: id,
+                        textOriginal: "Thanks"
+                    )
                 )
             ]),
             snippet: .init(
                 channelId: Google.YouTube.Channel.invented.id,
                 topLevelComment: .init(
+                    id: id,
                     snippet: .init(
-                        textOriginal: "Comment \(number)",
-                        likeCount: Int64(clamping: Int(clamping: number)),
                         authorChannelId: .init(value: "UC-sam"),
-                        authorDisplayName: "Sam"
-                    ),
-                    id: id
+                        authorDisplayName: "Sam",
+                        likeCount: Int64(clamping: Int(clamping: number)),
+                        textOriginal: "Comment \(number)"
+                    )
                 ),
                 videoId: video
             )

@@ -1,1 +1,1 @@
-{"namespace": "Google.YouTube", "root": "/youtube/v3"}
+{"namespace": "Google.YouTube", "module": "Google YouTube", "oneModule": true, "root": "/youtube/v3"}

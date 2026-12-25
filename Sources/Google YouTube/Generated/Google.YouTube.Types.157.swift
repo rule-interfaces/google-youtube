@@ -1,0 +1,74 @@
+import Coder_Macros
+public import JSON
+public import JSON_Macros
+
+extension Google.YouTube {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct VideoFileDetailsVideoStream: Hashable, Sendable, JSON.Coded {
+        @Named("aspectRatio")
+        public var aspectRatio: Double?
+        @Named("bitrateBps")
+        public var bitrateBps: String?
+        public var codec: String?
+        @Named("frameRateFps")
+        public var frameRateFps: Double?
+        @Named("heightPixels")
+        public var heightPixels: Int64?
+        public var rotation: Google.YouTube.VideoFileDetailsVideoStream.Rotation?
+        public var vendor: String?
+        @Named("widthPixels")
+        public var widthPixels: Int64?
+
+        public init(
+            aspectRatio: Double? = nil,
+            bitrateBps: String? = nil,
+            codec: String? = nil,
+            frameRateFps: Double? = nil,
+            heightPixels: Int64? = nil,
+            rotation: Google.YouTube.VideoFileDetailsVideoStream.Rotation? = nil,
+            vendor: String? = nil,
+            widthPixels: Int64? = nil
+        ) {
+            self.aspectRatio = aspectRatio
+            self.bitrateBps = bitrateBps
+            self.codec = codec
+            self.frameRateFps = frameRateFps
+            self.heightPixels = heightPixels
+            self.rotation = rotation
+            self.vendor = vendor
+            self.widthPixels = widthPixels
+        }
+    }
+}
+
+extension Google.YouTube.VideoFileDetailsVideoStream {
+    public enum Rotation: Hashable, Sendable, JSON.Coded, RawRepresentable {
+        case none
+        case clockwise
+        case upsideDown
+        case counterClockwise
+        case other
+        case otherValue(String)
+        public init(rawValue: String) {
+            self =
+                switch rawValue {
+                case "none": .none
+                case "clockwise": .clockwise
+                case "upsideDown": .upsideDown
+                case "counterClockwise": .counterClockwise
+                case "other": .other
+                default: .otherValue(rawValue)
+                }
+        }
+        public var rawValue: String {
+            switch self {
+            case .none: "none"
+            case .clockwise: "clockwise"
+            case .upsideDown: "upsideDown"
+            case .counterClockwise: "counterClockwise"
+            case .other: "other"
+            case .otherValue(let value): value
+            }
+        }
+    }
+}

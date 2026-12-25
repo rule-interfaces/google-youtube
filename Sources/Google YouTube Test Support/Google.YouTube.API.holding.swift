@@ -12,10 +12,10 @@
                 create: { input throws(Google.YouTube.Failure) in try await rest.videos.create(input) },
                 replace: { input throws(Google.YouTube.Failure) in try await held.replace(input.request) },
                 delete: { input throws(Google.YouTube.Failure) in try await rest.videos.delete(input) },
-                rate: rest.videos.rate,
-                reportAbuse: rest.videos.reportAbuse,
+                getRating: rest.videos.getRating,
                 upload: rest.videos.upload,
-                getRating: rest.videos.getRating
+                rate: rest.videos.rate,
+                reportAbuse: rest.videos.reportAbuse
             )
             api.channels = .init(
                 get: { _ throws(Google.YouTube.Failure) in .init(items: [held.channel]) },

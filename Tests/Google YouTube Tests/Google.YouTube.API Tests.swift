@@ -138,11 +138,11 @@ extension Google.YouTube.API.Test.Unit {
 
     @Test
     func `a thumbnail is posted as bytes to the upload address for the video`() throws {
-        let call = Google.YouTube.API.Call.thumbnails(.set(.upload(.create(.init(videoId: "abc", uploadType: "media"), bytes(4)))))
+        let call = Google.YouTube.API.Call.thumbnails(.set(.upload(.create(.init(videoId: "abc"), bytes(4)))))
         let request = try Google.YouTube.API.router.request(for: call)
 
         #expect(request.method == .post)
-        #expect(request.target.reference == "/upload/youtube/v3/thumbnails/set?videoId=abc&uploadType=media")
+        #expect(request.target.reference == "/upload/youtube/v3/thumbnails/set?uploadType=media&videoId=abc")
         #expect(request.headers[.contentType].first?.text == "application/octet-stream")
         #expect(request.content == bytes(4))
         #expect(try Google.YouTube.API.Laws.reads(call))
@@ -150,12 +150,12 @@ extension Google.YouTube.API.Test.Unit {
 
     @Test
     func `a page of comments names the video and the page`() throws {
-        let call = Google.YouTube.API.Call.commentThreads(.get(.init(part: ["snippet", "replies"], videoId: "abc", pageToken: "more", maxResults: 100, textFormat: .plainText, order: .relevance)))
+        let call = Google.YouTube.API.Call.commentThreads(.get(.init(part: ["snippet", "replies"], maxResults: 100, order: .relevance, pageToken: "more", textFormat: .plainText, videoId: "abc")))
         let request = try Google.YouTube.API.router.request(for: call)
 
         #expect(
             request.target.reference
-                == "/youtube/v3/commentThreads?part=snippet&part=replies&videoId=abc&pageToken=more&maxResults=100&textFormat=plainText&order=relevance"
+                == "/youtube/v3/commentThreads?part=snippet&part=replies&maxResults=100&order=relevance&pageToken=more&textFormat=plainText&videoId=abc"
         )
         #expect(try Google.YouTube.API.Laws.reads(call))
     }
@@ -282,7 +282,7 @@ extension Google.YouTube.API.Test.Integration {
     func `a thumbnail is set on a video, and refused for a channel without custom thumbnails`() async throws {
         let held = Test.holding()
         let youtube = Self.api(held)
-        let query = Google.YouTube.API.Thumbnails.Set.Upload.Request.CreateQuery(videoId: Test.video, uploadType: "media")
+        let query = Google.YouTube.API.Thumbnails.Set.Upload.Request.CreateQuery(videoId: Test.video)
 
         let set = try await youtube.thumbnails.set.upload.create(query, bytes(4))
         #expect(set.items?.first?.default?.width == 120)
@@ -299,7 +299,7 @@ extension Google.YouTube.API.Test.Integration {
         let limit = try #require(Operation.Walk.Limit(pages: 10, items: 100))
         let threads = try await Google.YouTube.API.CommentThreads.Get.walk(
             on: youtube.commentThreads,
-            from: .init(part: ["snippet"], videoId: Test.video, maxResults: 2),
+            from: .init(part: ["snippet"], maxResults: 2, videoId: Test.video),
             limit: limit
         )
 

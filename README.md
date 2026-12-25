@@ -6,6 +6,15 @@ Class: composition.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
 
+## Source
+
+The contracts and types in `Sources/Google YouTube/Generated` are written by [rule-codes/openapi](https://github.com/rule-codes/openapi) from `Tests/Fixtures/openapi.json`, which [rule-codes/google-discovery](https://github.com/rule-codes/google-discovery) makes from Google's own discovery document. That document, `Tests/Fixtures/discovery.json`, is `discoveries/youtube.v3.json` of [discovery-artifact-manager](https://github.com/googleapis/discovery-artifact-manager/blob/74974bffca749de796f2156a42beba36873053a6/discoveries/youtube.v3.json) at commit `74974bf`, fetched on 25 December 2026, unchanged. The file keeps its own licence, Apache 2.0 (`Tests/Fixtures/LICENSE`); the AGPL and the commercial licence cover only what we add. To write the files again:
+
+```
+swift run --traits Generator "Google YouTube Generator" generate
+rule codes lint --fix --changed --rule "compound identifier"
+```
+
 ## Install
 
 - `.package(url: "https://github.com/rule-interfaces/google-youtube", branch: "main")`
