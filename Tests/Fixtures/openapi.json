@@ -181,7 +181,8 @@
               "https://www.googleapis.com/auth/youtube.readonly"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       }
     },
     "/youtube/v3/captions": {
@@ -261,7 +262,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       },
       "put": {
         "description": "Updates a caption track. You can change the track's draft status, upload a new caption file for the track, or both. When uploading a replacement caption file, the file must include timing information and conform to these constraints: * **Maximum file size:** 20 MiB (files over 20 MiB up to the 100 MiB upload endpoint limit fail with `503 backendError`; files over 100 MiB fail with `413 uploadTooLarge`) * **Accepted media MIME types:** `text/xml`, `application/octet-stream`, `*/*` In the `Caption` request body, specify `id` to identify the track. Only `snippet.isDraft` is writable; other `snippet` properties are ignored, and omitting `snippet.isDraft` preserves its existing value. Uploading a replacement file for an automatic speech recognition (`ASR`) track fails with `403 forbidden`. For method-specific error responses, see [captions.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.update). For code examples, see [captions.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.update).",
@@ -537,7 +539,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": false
       }
     },
     "/upload/youtube/v3/captions": {
@@ -983,7 +986,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       },
       "put": {
         "description": "Updates a channel section. In the request body, provide a `channelSection` resource. You must specify `id` and `snippet.type`. Depending on `snippet.type`, you must also specify `contentDetails.playlists` (for `singlePlaylist` or `multiplePlaylists`) or `contentDetails.channels` (for `multipleChannels`), and you should specify `snippet.title` (for `multiplePlaylists` or `multipleChannels`). You can set values for `snippet.type`, `snippet.title`, `snippet.position`, `contentDetails.playlists`, and `contentDetails.channels`. Omitting `snippet.title` clears the section's existing title. Omitting `contentDetails.playlists` or `contentDetails.channels` doesn't preserve existing values, so you must still provide them when required by `snippet.type`. Omitting `snippet.position` preserves the section's existing position. For method-specific error responses, see [channelSections.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelSections_youtube.channelSections.update). For code examples, see [channelSections.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channelSections.update).",
@@ -1321,7 +1325,8 @@
               "https://www.googleapis.com/auth/youtubepartner-channel-audit"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       },
       "put": {
         "description": "Modifies a channel's metadata, including `brandingSettings`, `localizations`, and `status`. Requires OAuth 2.0 authorization. **Request body properties:** Include `id` in the request body to identify the channel being updated, along with any writable properties for the parts listed in the `part` parameter: * `id` (required) * `brandingSettings.channel.country` * `brandingSettings.channel.defaultLanguage` * `brandingSettings.channel.description` * `brandingSettings.channel.keywords` * `brandingSettings.channel.trackingAnalyticsAccountId` * `brandingSettings.channel.unsubscribedTrailer` * `localizations.(key).title` * `localizations.(key).description` * `status.selfDeclaredMadeForKids` When `part` includes `brandingSettings`, the API overwrites all existing values for writable `brandingSettings.channel` properties. Omitting a writable property clears its existing value, except omitting `brandingSettings.channel.defaultLanguage` sets the default language to `\"en\"`. The API ignores values supplied for `brandingSettings.channel.title`. It ignores `brandingSettings.image` only when accompanied by `brandingSettings.channel` properties; a `part=brandingSettings` request with only `brandingSettings.image` returns an HTTP 400 error. Use [`channelBanners.insert`](https://developers.google.com/youtube/data/reference/rest/v3/channelBanners/insert) to update the channel banner directly. See the [channels.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channels_youtube.channels.update) reference for error messages this method returns. For code examples, see [channels.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channels.update).",
@@ -1531,7 +1536,8 @@
               "https://www.googleapis.com/auth/youtube.force-ssl"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       },
       "post": {
         "description": "Creates a new top-level comment. To add a reply to an existing comment, use the [`comments.insert`](https://developers.google.com/youtube/data/reference/rest/v3/comments/insert) method instead. To add a comment to a post, set the `snippet.postId` property. Comments on posts are in a pilot phase with access limited to select launch partners (approved Google Cloud projects). Broader public API access is planned for General Availability in 2027. In the request body, specify `snippet.topLevelComment.snippet.textOriginal` (1 to 10,000 characters after trimming whitespace) and either `snippet.videoId` (for a video comment) or `snippet.postId` (for a post comment, approved projects only). For method-specific error responses, see [commentThreads.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#commentThreads_youtube.commentThreads.insert). For code examples, see [commentThreads.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=commentThreads.insert).",
@@ -1670,7 +1676,8 @@
               "https://www.googleapis.com/auth/youtube.force-ssl"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       },
       "put": {
         "description": "Modifies a comment. Comments on posts are in a pilot phase with access limited to select launch partners (approved Google Cloud projects). Broader public API access is planned for General Availability in 2027. Provide a `comment` resource in the request body with `id` (required), and set `snippet.textOriginal`, `snippet.viewerRating` (`like` or `dislike`), or both. Setting only `snippet.viewerRating` to `none` isn't supported. Editing the text of a GIF comment isn't allowed. For error details, see [comments.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.update). For code examples, see [comments.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.update).",
@@ -1942,7 +1949,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       }
     },
     "/youtube/v3/i18nRegions": {
@@ -2005,7 +2013,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       }
     },
     "/youtube/v3/liveBroadcasts/bind": {
@@ -2216,7 +2225,8 @@
               "https://www.googleapis.com/auth/youtube.readonly"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       },
       "put": {
         "description": "Updates a broadcast. In the `LiveBroadcast` request body, specify `id` to identify the broadcast. Other property behavior depends on the `part` parameter: * `snippet`: Requires `snippet.scheduledStartTime`; omitted `title`, `description`, `categoryId`, and `scheduledEndTime` values preserve their existing values. * `status`: Omitting `status.privacyStatus` preserves its existing value. You can't modify `status.selfDeclaredMadeForKids` in an update. * `contentDetails`: Requires `monitorStream.enableMonitorStream` (and `monitorStream.broadcastStreamDelayMs` when `enableMonitorStream` is `true`). Omitting `enableClosedCaptions` and `closedCaptionsType` disables captions before testing; once `testing` or `live` starts, omitting them fails if captions are enabled on the broadcast and succeeds if captions are already disabled. `360` broadcasts must resend `projection: \"360\"` after testing starts. Omitted `enableEmbed`, `enableDvr`, `recordFromStart`, `enableAutoStart`, `enableAutoStop`, `latencyPreference`, and `availabilityConfig` values preserve their existing values. * `monetizationDetails`: Available for YouTube Partner Program (YPP) channels; requires `adsMonetizationStatus` (and `cuepointSchedule` with `enabled` when `adsMonetizationStatus` is `on`), except for pause-only updates specifying only `cuepointSchedule.pauseAdsUntil`. For method-specific error responses, see [liveBroadcasts.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.update). For code examples, see [liveBroadcasts.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.update).",
@@ -2749,7 +2759,8 @@
               "https://www.googleapis.com/auth/youtube.readonly"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       },
       "post": {
         "description": "Adds a text message or a poll to a live chat. Provide a `liveChatMessage` resource in the request body with these required properties: * `snippet.liveChatId`: The live chat ID for the target broadcast. * `snippet.type`: Either `textMessageEvent` or `pollEvent`. * For `textMessageEvent`, include `snippet.textMessageDetails.messageText`. * For `pollEvent` (requires channel owner or content manager authorization, with at most one active poll per chat), include `snippet.pollDetails.metadata` with: * `questionText`: Poll question text (up to 100 characters). * `options`: Between 2 and 4 items displayed in the order listed, each setting `optionText` (up to 35 characters). Do not set `tally` or `snippet.pollDetails.status`. For method-specific error responses, see [liveChatMessages.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.insert). For code examples, see [liveChatMessages.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatMessages.insert).",
@@ -2963,7 +2974,8 @@
               "https://www.googleapis.com/auth/youtube.readonly"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       },
       "post": {
         "description": "Adds a standard moderator to a live chat. The moderator role applies to all live chats on the channel that owns the live chat. Requests must be authorized by the owner of the live chat's channel or a user with channel-level comment management permissions (such as a YouTube Studio Manager or Editor). In the request body, provide a `liveChatModerator` resource with values for the following required properties: * `snippet.liveChatId` * `snippet.moderatorDetails.channelId` Adding a user who is already a standard or managing moderator succeeds without changing their role and returns the moderator resource. For method-specific error responses, see [liveChatModerators.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatModerators_youtube.liveChatModerators.insert). For code examples, see [liveChatModerators.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatModerators.insert).",
@@ -3151,7 +3163,8 @@
               "https://www.googleapis.com/auth/youtube.readonly"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       },
       "put": {
         "description": "Updates a video stream. If the properties that you want to change can't be updated, create a new stream with the desired settings. Specify the following properties in the `LiveStream` request body: * **Required:** `id` and `snippet.title` (`snippet` must be included in the `part` query parameter). * **Writable properties:** `snippet.title` and `snippet.description`. Omitting `snippet.description` clears its existing value. Both `cdn` and `contentDetails` are optional in the request body. If you include either object (with its corresponding part in `part`), its properties must match the existing stream because `cdn.frameRate`, `cdn.ingestionType`, `cdn.resolution`, and `contentDetails.isReusable` can't be changed after creation. If you include `contentDetails` for a non-reusable stream, explicitly set `contentDetails.isReusable` to `false` because it defaults to `true`. For method-specific error responses, see [liveStreams.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveStreams_youtube.liveStreams.update). For code examples, see [liveStreams.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveStreams.update).",
@@ -3424,7 +3437,8 @@
               "https://www.googleapis.com/auth/youtube.channel-memberships.creator"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       }
     },
     "/youtube/v3/membershipsLevels": {
@@ -3463,7 +3477,8 @@
               "https://www.googleapis.com/auth/youtube.channel-memberships.creator"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       }
     },
     "/youtube/v3/playlistImages": {
@@ -3560,7 +3575,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       },
       "put": {
         "description": "Updates the thumbnail image for an existing playlist. This method requires a media upload to the upload URI (`/upload/youtube/v3/playlistImages`); metadata-only requests fail. Uploaded images must conform to these constraints: * **Maximum file size:** 50 MiB * **Accepted aspect ratio:** 1:1 (square), within 5% tolerance * **Accepted media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream` (decoded image must be JPEG or PNG) In the `PlaylistImage` request body, specify `id` (the playlist image ID returned by `playlistImages.list` or `playlistImages.insert`). Do not specify `snippet` (fails with `400 snippetNotAllowed`) and do not pass a `part` query parameter (fails with `400 unexpectedPart`). The image must already exist on the playlist, or the request fails with `404 playlistImageNotFound`; call `playlistImages.insert` to add a new image. The playlist's channel must be eligible for custom thumbnails, or the request fails with `403 forbidden`. For method-specific error responses, see [playlistImages.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.update).",
@@ -4020,7 +4036,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       },
       "put": {
         "description": "Modifies a playlist item. For example, you can update the item's position in the playlist or its `contentDetails.note`. In the `PlaylistItem` request body, specify values for `id`, `snippet.playlistId`, and `snippet.resourceId` (with `kind` set to `youtube#video` and `videoId` set to the video ID). You can set `snippet.position` (for manually sorted playlists) and `contentDetails.note` (up to 280 characters, when `contentDetails` is included in `part`). If the playlist uses manual sorting and the request omits `snippet.position`, the item moves to position `0`. If `part` includes `contentDetails` and the request omits `contentDetails.note`, any existing note is cleared. All other request body fields (including deprecated `contentDetails.startAt` and `contentDetails.endAt`) are ignored. For method-specific error responses, see [playlistItems.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistItems_youtube.playlistItems.update). For code examples, see [playlistItems.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlistItems.update).",
@@ -4320,7 +4337,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       },
       "put": {
         "description": "Modifies a playlist. For example, you can change a playlist's title, description, or privacy status. In the `Playlist` request body, specify `id` and `snippet.title` (required). You can also set `snippet.description`, `snippet.defaultLanguage`, `status.privacyStatus`, `status.podcastStatus` (enabling requires a square playlist image), and `localizations` (requires `snippet.defaultLanguage` and `localizations` in `part`). Every resource part included in the request body must also be listed in the `part` parameter. Omitting `snippet.description`, `snippet.defaultLanguage`, or `localizations` clears their existing values (including when `localizations` is omitted from `part`). Omitting `status.privacyStatus` or `status.podcastStatus` preserves their existing values. Only standard user playlists (`PL` prefix) and legacy favorites playlists (`FL` prefix) can be updated; other playlist types fail with `400 playlistOperationUnsupported`. For method-specific error responses, see [playlists.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlists_youtube.playlists.update). For code examples, see [playlists.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlists.update).",
@@ -4882,7 +4900,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       }
     },
     "/youtube/v3/subscriptions": {
@@ -5038,7 +5057,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       },
       "post": {
         "description": "Adds a subscription for the authenticated user's channel. In the `Subscription` request body, `snippet.resourceId.channelId` is required to identify the channel to subscribe to (omitting it or passing an invalid channel ID returns `404 publisherNotFound`), and `part` must include `snippet`. If specified, `snippet.channelId` must match the authenticated user's channel ID. The authenticated user must have a verified email address. YouTube doesn't persist `contentDetails.activityType`; new subscriptions always include all public activity. For method-specific error responses, see [subscriptions.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#subscriptions_youtube.subscriptions.insert). For code examples, see [subscriptions.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=subscriptions.insert).",
@@ -5209,7 +5229,8 @@
               "https://www.googleapis.com/auth/youtube.readonly"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       }
     },
     "/youtube/v3/tests": {
@@ -5332,7 +5353,8 @@
               }
             }
           }
-        }
+        },
+        "x-lists": true
       },
       "put": {
         "description": "Updates an existing resource.",
@@ -5684,7 +5706,8 @@
               "https://www.googleapis.com/auth/youtube.readonly"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       }
     },
     "/youtube/v3/videoCategories": {
@@ -5766,7 +5789,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       }
     },
     "/youtube/v3/videoTrainability": {
@@ -5816,7 +5840,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": false
       }
     },
     "/youtube/v3/videos:batchGetStats": {
@@ -5888,7 +5913,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": false
       }
     },
     "/youtube/v3/videos": {
@@ -6061,7 +6087,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": true
       },
       "put": {
         "description": "Updates a video's metadata. In the `Video` request body, `id` is required, and every part included in the body must also appear in the `part` query parameter. When `part` includes `snippet` and `snippet` is updated, both `snippet.title` and `snippet.categoryId` are required. Updating `snippet.title` is blocked while a Title Test & Compare experiment is active. Writable parts are `brandPartner`, `localizations`, `paidProductPlacementDetails`, `recordingDetails`, `snippet`, and `status`. Within those parts, fields marked `Output only.` on the [`Video`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video) resource can't be set. When updating a part, omitted properties such as `snippet.description` and `snippet.tags` are cleared, `snippet.defaultAudioLanguage` resets to `\"en-US\"`, `status.embeddable` and `status.publicStatsViewable` reset to `false`, `status.license` resets to `youtube`, and including `brandPartner` in `part` with an empty or omitted `brandPartner` object removes an existing brand partner link. Omitting `status.privacyStatus`, `status.selfDeclaredMadeForKids`, `status.containsSyntheticMedia`, `snippet.defaultLanguage`, or `recordingDetails.recordingDate` preserves the existing value, except that updating `status` on forced-private or members-only videos requires sending the current `status.privacyStatus` value to avoid a `403 forbiddenPrivacySetting` error. For method-specific error responses, see [videos.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.update). For code examples, see [videos.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.update).",
@@ -6336,7 +6363,8 @@
               "https://www.googleapis.com/auth/youtubepartner"
             ]
           }
-        ]
+        ],
+        "x-lists": false
       }
     },
     "/upload/youtube/v3/videos": {
@@ -6842,7 +6870,8 @@
               "https://www.googleapis.com/auth/youtube.readonly"
             ]
           }
-        ]
+        ],
+        "x-lists": false
       }
     }
   },
@@ -10016,7 +10045,10 @@
             "description": "Required. The temporal position within a video where the watermark image displays."
           }
         },
-        "description": "A `watermark` resource (`InvideoBranding`) identifies an image that displays during playbacks of a channel's videos, along with the timing details that control when and how long it appears and an optional target channel that it links to."
+        "description": "A `watermark` resource (`InvideoBranding`) identifies an image that displays during playbacks of a channel's videos, along with the timing details that control when and how long it appears and an optional target channel that it links to.",
+        "required": [
+          "timing"
+        ]
       },
       "InvideoPosition": {
         "type": "object",
@@ -12807,7 +12839,11 @@
             "type": "string",
             "description": "Required. The ID that YouTube uses to uniquely identify the video being reported for containing abusive content."
           }
-        }
+        },
+        "required": [
+          "reasonId",
+          "videoId"
+        ]
       },
       "VideoAbuseReportReason": {
         "type": "object",

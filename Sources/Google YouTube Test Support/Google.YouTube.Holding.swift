@@ -41,7 +41,7 @@ extension Google.YouTube.Holding {
 }
 
 extension Google.YouTube.Holding {
-    func videos(_ query: Google.YouTube.API.Videos.Request.GetQuery) -> Google.YouTube.VideoListResponse {
+    func videos(_ query: Google.YouTube.API.Videos.Request.ListQuery) -> Google.YouTube.VideoListResponse {
         let ids = Set(query.id ?? [])
         return .init(items: videos.filter { video in video.id.map(ids.contains) ?? false })
     }
@@ -97,7 +97,7 @@ extension Google.YouTube.Holding {
 }
 
 extension Google.YouTube.Holding {
-    func page(_ query: Google.YouTube.API.CommentThreads.Request.GetQuery) -> Google.YouTube.CommentThreadListResponse {
+    func page(_ query: Google.YouTube.API.CommentThreads.Request.ListQuery) -> Google.YouTube.CommentThreadListResponse {
         let start = query.pageToken.flatMap(Int.init) ?? 0
         let count = query.maxResults.map(Int.init(clamping:)) ?? 20
         let rest = threads.filter { $0.snippet?.videoId == query.videoId }.dropFirst(start)

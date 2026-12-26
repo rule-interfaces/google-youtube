@@ -22,6 +22,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/google-publications", branch: "main"),
+        .package(url: "https://github.com/rule-codes/google-protocol-buffers", branch: "main", traits: ["JSON"]),
         .package(
             url: "https://github.com/rule-codes/google-discovery",
             branch: "main",
@@ -44,11 +45,12 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Interface", condition: .when(traits: ["HTTPClient"]))]
         ),
-        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_4648", "Macros"]),
-        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros", "IETF_RFC_4648"]),
+        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_3339", "IETF_RFC_4648", "Macros"]),
+        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros", "IETF_RFC_3339", "IETF_RFC_4648"]),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax", "Map"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
@@ -58,8 +60,28 @@ let package = Package(
     ],
     targets: [
         .target(
+            name: "Google YouTube Types",
+            dependencies: [
+                .product(name: "Coder", package: "coder"),
+                .product(name: "Coder Macros", package: "coder"),
+                .product(name: "Google", package: "google-publications"),
+                .product(name: "Google Protocol Buffers", package: "google-protocol-buffers"),
+                .product(name: "Google Protocol Buffers JSON", package: "google-protocol-buffers"),
+                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
+                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
+                .product(name: "JSON", package: "json"),
+                .product(name: "JSON IETF RFC 3339", package: "json"),
+                .product(name: "JSON IETF RFC 4648", package: "json"),
+                .product(name: "JSON Macros", package: "json"),
+            ]
+        ),
+        .target(
             name: "Google YouTube",
             dependencies: [
+                .target(name: "Google YouTube Types"),
+                .product(name: "Form IETF RFC 3339", package: "form"),
+                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
+                .product(name: "JSON IETF RFC 3339", package: "json"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Google", package: "google-publications"),
                 .product(name: "Google Identity", package: "google-identity"),
@@ -105,7 +127,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Google YouTube"),
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Google Identity", package: "google-identity"),
                 .product(name: "Google Identity Test Support", package: "google-identity"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),

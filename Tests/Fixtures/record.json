@@ -14,35 +14,35 @@
     "DELETE /youtube/v3/subscriptions": "subscriptions.delete",
     "DELETE /youtube/v3/thirdPartyLinks": "thirdPartyLinks.delete",
     "DELETE /youtube/v3/videos": "videos.delete",
-    "GET /youtube/v3/activities": "activities.get",
-    "GET /youtube/v3/captions": "captions.get",
+    "GET /youtube/v3/activities": "activities.list",
+    "GET /youtube/v3/captions": "captions.list",
     "GET /youtube/v3/captions/{id}": "captions(_:).get",
-    "GET /youtube/v3/channelSections": "channelSections.get",
-    "GET /youtube/v3/channels": "channels.get",
-    "GET /youtube/v3/commentThreads": "commentThreads.get",
-    "GET /youtube/v3/comments": "comments.get",
-    "GET /youtube/v3/i18nLanguages": "i18nLanguages.get",
-    "GET /youtube/v3/i18nRegions": "i18nRegions.get",
-    "GET /youtube/v3/liveBroadcasts": "liveBroadcasts.get",
-    "GET /youtube/v3/liveChat/messages": "liveChat.messages.get",
+    "GET /youtube/v3/channelSections": "channelSections.list",
+    "GET /youtube/v3/channels": "channels.list",
+    "GET /youtube/v3/commentThreads": "commentThreads.list",
+    "GET /youtube/v3/comments": "comments.list",
+    "GET /youtube/v3/i18nLanguages": "i18nLanguages.list",
+    "GET /youtube/v3/i18nRegions": "i18nRegions.list",
+    "GET /youtube/v3/liveBroadcasts": "liveBroadcasts.list",
+    "GET /youtube/v3/liveChat/messages": "liveChat.messages.list",
     "GET /youtube/v3/liveChat/messages/stream": "liveChat.messages.stream.get",
-    "GET /youtube/v3/liveChat/moderators": "liveChat.moderators.get",
-    "GET /youtube/v3/liveStreams": "liveStreams.get",
-    "GET /youtube/v3/members": "members.get",
-    "GET /youtube/v3/membershipsLevels": "membershipsLevels.get",
-    "GET /youtube/v3/playlistImages": "playlistImages.get",
-    "GET /youtube/v3/playlistItems": "playlistItems.get",
-    "GET /youtube/v3/playlists": "playlists.get",
-    "GET /youtube/v3/search": "search.get",
-    "GET /youtube/v3/subscriptions": "subscriptions.get",
-    "GET /youtube/v3/superChatEvents": "superChatEvents.get",
-    "GET /youtube/v3/thirdPartyLinks": "thirdPartyLinks.get",
-    "GET /youtube/v3/videoAbuseReportReasons": "videoAbuseReportReasons.get",
-    "GET /youtube/v3/videoCategories": "videoCategories.get",
+    "GET /youtube/v3/liveChat/moderators": "liveChat.moderators.list",
+    "GET /youtube/v3/liveStreams": "liveStreams.list",
+    "GET /youtube/v3/members": "members.list",
+    "GET /youtube/v3/membershipsLevels": "membershipsLevels.list",
+    "GET /youtube/v3/playlistImages": "playlistImages.list",
+    "GET /youtube/v3/playlistItems": "playlistItems.list",
+    "GET /youtube/v3/playlists": "playlists.list",
+    "GET /youtube/v3/search": "search.list",
+    "GET /youtube/v3/subscriptions": "subscriptions.list",
+    "GET /youtube/v3/superChatEvents": "superChatEvents.list",
+    "GET /youtube/v3/thirdPartyLinks": "thirdPartyLinks.list",
+    "GET /youtube/v3/videoAbuseReportReasons": "videoAbuseReportReasons.list",
+    "GET /youtube/v3/videoCategories": "videoCategories.list",
     "GET /youtube/v3/videoTrainability": "videoTrainability.get",
-    "GET /youtube/v3/videos": "videos.get",
+    "GET /youtube/v3/videos": "videos.list",
     "GET /youtube/v3/videos/getRating": "videos.getRating.get",
-    "GET /youtube/v3/videos:batchGetStats": "videosBatchGetStats.get",
+    "GET /youtube/v3/videos:batchGetStats": "videos.batchGetStats",
     "POST /upload/youtube/v3/captions": "captions.upload.create",
     "POST /upload/youtube/v3/channelBanners/insert": "channelBanners.insert.upload.create",
     "POST /upload/youtube/v3/playlistImages": "playlistImages.upload.create",
@@ -92,15 +92,1373 @@
     "PUT /youtube/v3/thirdPartyLinks": "thirdPartyLinks.replace",
     "PUT /youtube/v3/videos": "videos.replace"
   },
+  "cases": {
+    "Google.YouTube.API.CommentThreads.Request.ListQuery.ModerationStatus": {
+      "heldForReview": "heldForReview",
+      "likelySpam": "likelySpam",
+      "published": "published",
+      "rejected": "rejected"
+    },
+    "Google.YouTube.API.CommentThreads.Request.ListQuery.Order": {
+      "orderUnspecified": "orderUnspecified",
+      "relevance": "relevance",
+      "time": "time"
+    },
+    "Google.YouTube.API.CommentThreads.Request.ListQuery.TextFormat": {
+      "html": "html",
+      "plainText": "plainText",
+      "textFormatUnspecified": "textFormatUnspecified"
+    },
+    "Google.YouTube.API.Comments.Request.ListQuery.TextFormat": {
+      "html": "html",
+      "plainText": "plainText",
+      "textFormatUnspecified": "textFormatUnspecified"
+    },
+    "Google.YouTube.API.Comments.SetModerationStatus.Request.CreateQuery.ModerationStatus": {
+      "heldForReview": "heldForReview",
+      "likelySpam": "likelySpam",
+      "published": "published",
+      "rejected": "rejected"
+    },
+    "Google.YouTube.API.LiveBroadcasts.Cuepoint.Request.Create.CueType": {
+      "cueTypeAd": "cueTypeAd",
+      "cueTypeUnspecified": "cueTypeUnspecified"
+    },
+    "Google.YouTube.API.LiveBroadcasts.Request.ListQuery.BroadcastStatus": {
+      "active": "active",
+      "all": "all",
+      "broadcastStatusFilterUnspecified": "broadcastStatusFilterUnspecified",
+      "completed": "completed",
+      "upcoming": "upcoming"
+    },
+    "Google.YouTube.API.LiveBroadcasts.Request.ListQuery.BroadcastType": {
+      "all": "all",
+      "broadcastTypeFilterUnspecified": "broadcastTypeFilterUnspecified",
+      "event": "event",
+      "persistent": "persistent"
+    },
+    "Google.YouTube.API.LiveBroadcasts.Transition.Request.CreateQuery.BroadcastStatus": {
+      "complete": "complete",
+      "live": "live",
+      "statusUnspecified": "statusUnspecified",
+      "testing": "testing"
+    },
+    "Google.YouTube.API.LiveChat.Messages.Transition.Request.CreateQuery.Status": {
+      "closed": "closed",
+      "statusUnspecified": "statusUnspecified"
+    },
+    "Google.YouTube.API.Members.Request.ListQuery.Mode": {
+      "all_current": "allCurrent",
+      "listMembersModeUnknown": "listMembersModeUnknown",
+      "updates": "updates"
+    },
+    "Google.YouTube.API.Search.Request.ListQuery.ChannelType": {
+      "any": "any",
+      "channelTypeUnspecified": "channelTypeUnspecified",
+      "show": "show"
+    },
+    "Google.YouTube.API.Search.Request.ListQuery.EventType": {
+      "completed": "completed",
+      "live": "live",
+      "none": "none",
+      "upcoming": "upcoming"
+    },
+    "Google.YouTube.API.Search.Request.ListQuery.Order": {
+      "date": "date",
+      "rating": "rating",
+      "relevance": "relevance",
+      "searchSortUnspecified": "searchSortUnspecified",
+      "title": "title",
+      "videoCount": "videoCount",
+      "viewCount": "viewCount"
+    },
+    "Google.YouTube.API.Search.Request.ListQuery.SafeSearch": {
+      "moderate": "moderate",
+      "none": "none",
+      "safeSearchSettingUnspecified": "safeSearchSettingUnspecified",
+      "strict": "strict"
+    },
+    "Google.YouTube.API.Search.Request.ListQuery.VideoCaption": {
+      "any": "any",
+      "closedCaption": "closedCaption",
+      "none": "none",
+      "videoCaptionUnspecified": "videoCaptionUnspecified"
+    },
+    "Google.YouTube.API.Search.Request.ListQuery.VideoDefinition": {
+      "any": "any",
+      "high": "high",
+      "standard": "standard"
+    },
+    "Google.YouTube.API.Search.Request.ListQuery.VideoDimension": {
+      "2d": "_2D",
+      "3d": "_3D",
+      "any": "any"
+    },
+    "Google.YouTube.API.Search.Request.ListQuery.VideoDuration": {
+      "any": "any",
+      "long": "long",
+      "medium": "medium",
+      "short": "short",
+      "videoDurationUnspecified": "videoDurationUnspecified"
+    },
+    "Google.YouTube.API.Search.Request.ListQuery.VideoEmbeddable": {
+      "any": "any",
+      "true": "true",
+      "videoEmbeddableUnspecified": "videoEmbeddableUnspecified"
+    },
+    "Google.YouTube.API.Search.Request.ListQuery.VideoLicense": {
+      "any": "any",
+      "creativeCommon": "creativeCommon",
+      "youtube": "youtube"
+    },
+    "Google.YouTube.API.Search.Request.ListQuery.VideoPaidProductPlacement": {
+      "any": "any",
+      "true": "true",
+      "videoPaidProductPlacementUnspecified": "videoPaidProductPlacementUnspecified"
+    },
+    "Google.YouTube.API.Search.Request.ListQuery.VideoSyndicated": {
+      "any": "any",
+      "true": "true",
+      "videoSyndicatedUnspecified": "videoSyndicatedUnspecified"
+    },
+    "Google.YouTube.API.Search.Request.ListQuery.VideoType": {
+      "any": "any",
+      "episode": "episode",
+      "movie": "movie",
+      "videoTypeUnspecified": "videoTypeUnspecified"
+    },
+    "Google.YouTube.API.Subscriptions.Request.ListQuery.Order": {
+      "alphabetical": "alphabetical",
+      "relevance": "relevance",
+      "subscriptionOrderUnspecified": "subscriptionOrderUnspecified",
+      "unread": "unread"
+    },
+    "Google.YouTube.API.ThirdPartyLinks.Request.DeleteQuery.TypeValue": {
+      "channelToAffiliateProgramLink": "channelToAffiliateProgramLink",
+      "channelToStoreLink": "channelToStoreLink",
+      "linkUnspecified": "linkUnspecified"
+    },
+    "Google.YouTube.API.ThirdPartyLinks.Request.ListQuery.TypeValue": {
+      "channelToAffiliateProgramLink": "channelToAffiliateProgramLink",
+      "channelToStoreLink": "channelToStoreLink",
+      "linkUnspecified": "linkUnspecified"
+    },
+    "Google.YouTube.API.Videos.Rate.Request.CreateQuery.Rating": {
+      "dislike": "dislike",
+      "like": "like",
+      "none": "none"
+    },
+    "Google.YouTube.API.Videos.Request.ListQuery.Chart": {
+      "chartUnspecified": "chartUnspecified",
+      "mostPopular": "mostPopular"
+    },
+    "Google.YouTube.API.Videos.Request.ListQuery.MyRating": {
+      "dislike": "dislike",
+      "like": "like",
+      "none": "none"
+    },
+    "Google.YouTube.ActivityContentDetailsPromotedItem.CtaType": {
+      "ctaTypeUnspecified": "ctaTypeUnspecified",
+      "visitAdvertiserSite": "visitAdvertiserSite"
+    },
+    "Google.YouTube.ActivityContentDetailsRecommendation.Reason": {
+      "reasonUnspecified": "reasonUnspecified",
+      "videoWatched": "videoWatched"
+    },
+    "Google.YouTube.ActivityContentDetailsSocial.TypeValue": {
+      "facebook": "facebook",
+      "googlePlus": "googlePlus",
+      "twitter": "twitter",
+      "unspecified": "unspecified"
+    },
+    "Google.YouTube.ActivitySnippet.TypeValue": {
+      "bulletin": "bulletin",
+      "channelItem": "channelItem",
+      "comment": "comment",
+      "playlistItem": "playlistItem",
+      "promotedItem": "promotedItem",
+      "recommendation": "recommendation",
+      "social": "social",
+      "subscription": "subscription",
+      "typeUnspecified": "typeUnspecified",
+      "upload": "upload"
+    },
+    "Google.YouTube.CaptionSnippet.AudioTrackType": {
+      "commentary": "commentary",
+      "descriptive": "descriptive",
+      "primary": "primary",
+      "unknown": "unknown"
+    },
+    "Google.YouTube.CaptionSnippet.FailureReason": {
+      "processingFailed": "processingFailed",
+      "unknownFormat": "unknownFormat",
+      "unsupportedFormat": "unsupportedFormat"
+    },
+    "Google.YouTube.CaptionSnippet.Status": {
+      "failed": "failed",
+      "serving": "serving",
+      "syncing": "syncing"
+    },
+    "Google.YouTube.CaptionSnippet.TrackKind": {
+      "ASR": "asr",
+      "forced": "forced",
+      "standard": "standard"
+    },
+    "Google.YouTube.CdnSettings.FrameRate": {
+      "30fps": "_30Fps",
+      "60fps": "_60Fps",
+      "variable": "variable"
+    },
+    "Google.YouTube.CdnSettings.IngestionType": {
+      "dash": "dash",
+      "hls": "hls",
+      "rtmp": "rtmp",
+      "webrtc": "webrtc"
+    },
+    "Google.YouTube.CdnSettings.Resolution": {
+      "1080p": "_1080P",
+      "1440p": "_1440P",
+      "2160p": "_2160P",
+      "240p": "_240P",
+      "360p": "_360P",
+      "480p": "_480P",
+      "720p": "_720P",
+      "variable": "variable"
+    },
+    "Google.YouTube.ChannelConversionPing.Context": {
+      "cview": "cview",
+      "subscribe": "subscribe",
+      "unsubscribe": "unsubscribe"
+    },
+    "Google.YouTube.ChannelSectionSnippet.Style": {
+      "channelsectionStyleUnspecified": "channelsectionStyleUnspecified",
+      "horizontalRow": "horizontalRow",
+      "verticalList": "verticalList"
+    },
+    "Google.YouTube.ChannelSectionSnippet.TypeValue": {
+      "allPlaylists": "allPlaylists",
+      "channelsectionTypeUndefined": "channelsectionTypeUndefined",
+      "completedEvents": "completedEvents",
+      "likedPlaylists": "likedPlaylists",
+      "likes": "likes",
+      "liveEvents": "liveEvents",
+      "multipleChannels": "multipleChannels",
+      "multiplePlaylists": "multiplePlaylists",
+      "popularUploads": "popularUploads",
+      "postedPlaylists": "postedPlaylists",
+      "postedVideos": "postedVideos",
+      "recentActivity": "recentActivity",
+      "recentPosts": "recentPosts",
+      "recentUploads": "recentUploads",
+      "singlePlaylist": "singlePlaylist",
+      "subscriptions": "subscriptions",
+      "upcomingEvents": "upcomingEvents"
+    },
+    "Google.YouTube.ChannelStatus.LongUploadsStatus": {
+      "allowed": "allowed",
+      "disallowed": "disallowed",
+      "eligible": "eligible",
+      "longUploadsUnspecified": "longUploadsUnspecified"
+    },
+    "Google.YouTube.ChannelStatus.PrivacyStatus": {
+      "private": "private",
+      "public": "public",
+      "unlisted": "unlisted"
+    },
+    "Google.YouTube.ChannelToAffiliateProgramLinkDetails.ProgramStatus": {
+      "active": "active",
+      "affiliateProgramStatusUnspecified": "affiliateProgramStatusUnspecified",
+      "inactive": "inactive"
+    },
+    "Google.YouTube.ChannelToStoreLinkDetailsBillingDetails.BillingStatus": {
+      "billingStatusActive": "billingStatusActive",
+      "billingStatusInactive": "billingStatusInactive",
+      "billingStatusPending": "billingStatusPending",
+      "billingStatusUnspecified": "billingStatusUnspecified"
+    },
+    "Google.YouTube.ChannelToStoreLinkDetailsMerchantAffiliateProgramDetails.Status": {
+      "merchantAffiliateProgramStatusActive": "merchantAffiliateProgramStatusActive",
+      "merchantAffiliateProgramStatusEligible": "merchantAffiliateProgramStatusEligible",
+      "merchantAffiliateProgramStatusPaused": "merchantAffiliateProgramStatusPaused",
+      "merchantAffiliateProgramStatusUnspecified": "merchantAffiliateProgramStatusUnspecified"
+    },
+    "Google.YouTube.CommentSnippet.ModerationStatus": {
+      "heldForReview": "heldForReview",
+      "likelySpam": "likelySpam",
+      "published": "published",
+      "rejected": "rejected"
+    },
+    "Google.YouTube.CommentSnippet.ViewerRating": {
+      "dislike": "dislike",
+      "like": "like",
+      "none": "none"
+    },
+    "Google.YouTube.ContentRating.AcbRating": {
+      "acbC": "acbC",
+      "acbE": "acbE",
+      "acbG": "acbG",
+      "acbM": "acbM",
+      "acbMa15plus": "acbMa15plus",
+      "acbP": "acbP",
+      "acbPg": "acbPg",
+      "acbR18plus": "acbR18plus",
+      "acbUnrated": "acbUnrated",
+      "acbUnspecified": "acbUnspecified"
+    },
+    "Google.YouTube.ContentRating.AgcomRating": {
+      "agcomT": "agcomT",
+      "agcomUnrated": "agcomUnrated",
+      "agcomUnspecified": "agcomUnspecified",
+      "agcomVm14": "agcomVm14",
+      "agcomVm18": "agcomVm18"
+    },
+    "Google.YouTube.ContentRating.AnatelRating": {
+      "anatelA": "anatelA",
+      "anatelF": "anatelF",
+      "anatelI": "anatelI",
+      "anatelI10": "anatelI10",
+      "anatelI12": "anatelI12",
+      "anatelI7": "anatelI7",
+      "anatelR": "anatelR",
+      "anatelUnrated": "anatelUnrated",
+      "anatelUnspecified": "anatelUnspecified"
+    },
+    "Google.YouTube.ContentRating.BbfcRating": {
+      "bbfc12": "bbfc12",
+      "bbfc12a": "bbfc12a",
+      "bbfc15": "bbfc15",
+      "bbfc18": "bbfc18",
+      "bbfcPg": "bbfcPg",
+      "bbfcR18": "bbfcR18",
+      "bbfcU": "bbfcU",
+      "bbfcUnrated": "bbfcUnrated",
+      "bbfcUnspecified": "bbfcUnspecified"
+    },
+    "Google.YouTube.ContentRating.BfvcRating": {
+      "bfvc13": "bfvc13",
+      "bfvc15": "bfvc15",
+      "bfvc18": "bfvc18",
+      "bfvc20": "bfvc20",
+      "bfvcB": "bfvcB",
+      "bfvcE": "bfvcE",
+      "bfvcG": "bfvcG",
+      "bfvcUnrated": "bfvcUnrated",
+      "bfvcUnspecified": "bfvcUnspecified"
+    },
+    "Google.YouTube.ContentRating.BmukkRating": {
+      "bmukk10": "bmukk10",
+      "bmukk12": "bmukk12",
+      "bmukk14": "bmukk14",
+      "bmukk16": "bmukk16",
+      "bmukk6": "bmukk6",
+      "bmukk8": "bmukk8",
+      "bmukkAa": "bmukkAa",
+      "bmukkUnrated": "bmukkUnrated",
+      "bmukkUnspecified": "bmukkUnspecified"
+    },
+    "Google.YouTube.ContentRating.CatvRating": {
+      "catv14plus": "catv14plus",
+      "catv18plus": "catv18plus",
+      "catvC": "catvC",
+      "catvC8": "catvC8",
+      "catvE": "catvE",
+      "catvG": "catvG",
+      "catvPg": "catvPg",
+      "catvUnrated": "catvUnrated",
+      "catvUnspecified": "catvUnspecified"
+    },
+    "Google.YouTube.ContentRating.CatvfrRating": {
+      "catvfr13plus": "catvfr13plus",
+      "catvfr16plus": "catvfr16plus",
+      "catvfr18plus": "catvfr18plus",
+      "catvfr8plus": "catvfr8plus",
+      "catvfrE": "catvfrE",
+      "catvfrG": "catvfrG",
+      "catvfrUnrated": "catvfrUnrated",
+      "catvfrUnspecified": "catvfrUnspecified"
+    },
+    "Google.YouTube.ContentRating.CbfcRating": {
+      "cbfcA": "cbfcA",
+      "cbfcS": "cbfcS",
+      "cbfcU": "cbfcU",
+      "cbfcUA": "cbfcUa",
+      "cbfcUA13plus": "cbfcUa13plus",
+      "cbfcUA16plus": "cbfcUa16plus",
+      "cbfcUA7plus": "cbfcUa7plus",
+      "cbfcUnrated": "cbfcUnrated",
+      "cbfcUnspecified": "cbfcUnspecified"
+    },
+    "Google.YouTube.ContentRating.CccRating": {
+      "ccc14": "ccc14",
+      "ccc18": "ccc18",
+      "ccc18s": "ccc18s",
+      "ccc18v": "ccc18v",
+      "ccc6": "ccc6",
+      "cccTe": "cccTe",
+      "cccUnrated": "cccUnrated",
+      "cccUnspecified": "cccUnspecified"
+    },
+    "Google.YouTube.ContentRating.CceRating": {
+      "cceM12": "cceM12",
+      "cceM14": "cceM14",
+      "cceM16": "cceM16",
+      "cceM18": "cceM18",
+      "cceM4": "cceM4",
+      "cceM6": "cceM6",
+      "cceUnrated": "cceUnrated",
+      "cceUnspecified": "cceUnspecified"
+    },
+    "Google.YouTube.ContentRating.ChfilmRating": {
+      "chfilm0": "chfilm0",
+      "chfilm12": "chfilm12",
+      "chfilm16": "chfilm16",
+      "chfilm18": "chfilm18",
+      "chfilm6": "chfilm6",
+      "chfilmUnrated": "chfilmUnrated",
+      "chfilmUnspecified": "chfilmUnspecified"
+    },
+    "Google.YouTube.ContentRating.ChvrsRating": {
+      "chvrs14a": "chvrs14a",
+      "chvrs18a": "chvrs18a",
+      "chvrsE": "chvrsE",
+      "chvrsG": "chvrsG",
+      "chvrsPg": "chvrsPg",
+      "chvrsR": "chvrsR",
+      "chvrsUnrated": "chvrsUnrated",
+      "chvrsUnspecified": "chvrsUnspecified"
+    },
+    "Google.YouTube.ContentRating.CicfRating": {
+      "cicfE": "cicfE",
+      "cicfKntEna": "cicfKntEna",
+      "cicfKtEa": "cicfKtEa",
+      "cicfUnrated": "cicfUnrated",
+      "cicfUnspecified": "cicfUnspecified"
+    },
+    "Google.YouTube.ContentRating.CnaRating": {
+      "cna12": "cna12",
+      "cna15": "cna15",
+      "cna18": "cna18",
+      "cna18plus": "cna18plus",
+      "cnaAp": "cnaAp",
+      "cnaUnrated": "cnaUnrated",
+      "cnaUnspecified": "cnaUnspecified"
+    },
+    "Google.YouTube.ContentRating.CncRating": {
+      "cnc10": "cnc10",
+      "cnc12": "cnc12",
+      "cnc16": "cnc16",
+      "cnc18": "cnc18",
+      "cncE": "cncE",
+      "cncInterdiction": "cncInterdiction",
+      "cncT": "cncT",
+      "cncUnrated": "cncUnrated",
+      "cncUnspecified": "cncUnspecified"
+    },
+    "Google.YouTube.ContentRating.CsaRating": {
+      "csa10": "csa10",
+      "csa12": "csa12",
+      "csa16": "csa16",
+      "csa18": "csa18",
+      "csaInterdiction": "csaInterdiction",
+      "csaT": "csaT",
+      "csaUnrated": "csaUnrated",
+      "csaUnspecified": "csaUnspecified"
+    },
+    "Google.YouTube.ContentRating.CscfRating": {
+      "cscf12": "cscf12",
+      "cscf16": "cscf16",
+      "cscf18": "cscf18",
+      "cscf6": "cscf6",
+      "cscf9": "cscf9",
+      "cscfA": "cscfA",
+      "cscfAl": "cscfAl",
+      "cscfUnrated": "cscfUnrated",
+      "cscfUnspecified": "cscfUnspecified"
+    },
+    "Google.YouTube.ContentRating.CzfilmRating": {
+      "czfilm12": "czfilm12",
+      "czfilm14": "czfilm14",
+      "czfilm18": "czfilm18",
+      "czfilmU": "czfilmU",
+      "czfilmUnrated": "czfilmUnrated",
+      "czfilmUnspecified": "czfilmUnspecified"
+    },
+    "Google.YouTube.ContentRating.DjctqRating": {
+      "djctq10": "djctq10",
+      "djctq1012": "djctq1012",
+      "djctq1014": "djctq1014",
+      "djctq1016": "djctq1016",
+      "djctq1018": "djctq1018",
+      "djctq12": "djctq12",
+      "djctq1214": "djctq1214",
+      "djctq1216": "djctq1216",
+      "djctq1218": "djctq1218",
+      "djctq14": "djctq14",
+      "djctq1416": "djctq1416",
+      "djctq1418": "djctq1418",
+      "djctq16": "djctq16",
+      "djctq1618": "djctq1618",
+      "djctq18": "djctq18",
+      "djctqEr": "djctqEr",
+      "djctqL": "djctqL",
+      "djctqL10": "djctqL10",
+      "djctqL12": "djctqL12",
+      "djctqL14": "djctqL14",
+      "djctqL16": "djctqL16",
+      "djctqL18": "djctqL18",
+      "djctqUnrated": "djctqUnrated",
+      "djctqUnspecified": "djctqUnspecified"
+    },
+    "Google.YouTube.ContentRating.DjctqRatingReasons": {
+      "djctqCriminalActs": "djctqCriminalActs",
+      "djctqDrugs": "djctqDrugs",
+      "djctqExplicitSex": "djctqExplicitSex",
+      "djctqExtremeViolence": "djctqExtremeViolence",
+      "djctqFantasyViolence": "djctqFantasyViolence",
+      "djctqFear": "djctqFear",
+      "djctqIllegalDrugs": "djctqIllegalDrugs",
+      "djctqImpactingContent": "djctqImpactingContent",
+      "djctqInappropriateLanguage": "djctqInappropriateLanguage",
+      "djctqLegalDrugs": "djctqLegalDrugs",
+      "djctqMedicalProcedures": "djctqMedicalProcedures",
+      "djctqNudity": "djctqNudity",
+      "djctqRatingReasonUnspecified": "djctqRatingReasonUnspecified",
+      "djctqSensitiveTopics": "djctqSensitiveTopics",
+      "djctqSex": "djctqSex",
+      "djctqSexualContent": "djctqSexualContent",
+      "djctqViolence": "djctqViolence"
+    },
+    "Google.YouTube.ContentRating.EcbmctRating": {
+      "ecbmct13a": "ecbmct13a",
+      "ecbmct13plus": "ecbmct13plus",
+      "ecbmct15a": "ecbmct15a",
+      "ecbmct15plus": "ecbmct15plus",
+      "ecbmct18plus": "ecbmct18plus",
+      "ecbmct7a": "ecbmct7a",
+      "ecbmct7plus": "ecbmct7plus",
+      "ecbmctG": "ecbmctG",
+      "ecbmctUnrated": "ecbmctUnrated",
+      "ecbmctUnspecified": "ecbmctUnspecified"
+    },
+    "Google.YouTube.ContentRating.EefilmRating": {
+      "eefilmK12": "eefilmK12",
+      "eefilmK14": "eefilmK14",
+      "eefilmK16": "eefilmK16",
+      "eefilmK6": "eefilmK6",
+      "eefilmL": "eefilmL",
+      "eefilmMs12": "eefilmMs12",
+      "eefilmMs6": "eefilmMs6",
+      "eefilmPere": "eefilmPere",
+      "eefilmUnrated": "eefilmUnrated",
+      "eefilmUnspecified": "eefilmUnspecified"
+    },
+    "Google.YouTube.ContentRating.EgfilmRating": {
+      "egfilm18": "egfilm18",
+      "egfilmBn": "egfilmBn",
+      "egfilmGn": "egfilmGn",
+      "egfilmUnrated": "egfilmUnrated",
+      "egfilmUnspecified": "egfilmUnspecified"
+    },
+    "Google.YouTube.ContentRating.EirinRating": {
+      "eirinG": "eirinG",
+      "eirinPg12": "eirinPg12",
+      "eirinR15plus": "eirinR15plus",
+      "eirinR18plus": "eirinR18plus",
+      "eirinUnrated": "eirinUnrated",
+      "eirinUnspecified": "eirinUnspecified"
+    },
+    "Google.YouTube.ContentRating.FcbmRating": {
+      "fcbm18": "fcbm18",
+      "fcbm18pa": "fcbm18pa",
+      "fcbm18pl": "fcbm18pl",
+      "fcbm18sg": "fcbm18sg",
+      "fcbm18sx": "fcbm18sx",
+      "fcbmP13": "fcbmP13",
+      "fcbmPg13": "fcbmPg13",
+      "fcbmU": "fcbmU",
+      "fcbmUnrated": "fcbmUnrated",
+      "fcbmUnspecified": "fcbmUnspecified"
+    },
+    "Google.YouTube.ContentRating.FcoRating": {
+      "fcoI": "fcoI",
+      "fcoIi": "fcoIi",
+      "fcoIia": "fcoIia",
+      "fcoIib": "fcoIib",
+      "fcoIii": "fcoIii",
+      "fcoUnrated": "fcoUnrated",
+      "fcoUnspecified": "fcoUnspecified"
+    },
+    "Google.YouTube.ContentRating.FmocRating": {
+      "fmoc10": "fmoc10",
+      "fmoc12": "fmoc12",
+      "fmoc16": "fmoc16",
+      "fmoc18": "fmoc18",
+      "fmocE": "fmocE",
+      "fmocU": "fmocU",
+      "fmocUnrated": "fmocUnrated",
+      "fmocUnspecified": "fmocUnspecified"
+    },
+    "Google.YouTube.ContentRating.FpbRating": {
+      "fpb10": "fpb10",
+      "fpb1012Pg": "fpb1012Pg",
+      "fpb13": "fpb13",
+      "fpb16": "fpb16",
+      "fpb18": "fpb18",
+      "fpb79Pg": "fpb79Pg",
+      "fpbA": "fpbA",
+      "fpbPg": "fpbPg",
+      "fpbUnrated": "fpbUnrated",
+      "fpbUnspecified": "fpbUnspecified",
+      "fpbX18": "fpbX18",
+      "fpbXx": "fpbXx"
+    },
+    "Google.YouTube.ContentRating.FpbRatingReasons": {
+      "fpbBlasphemy": "fpbBlasphemy",
+      "fpbCriminalTechniques": "fpbCriminalTechniques",
+      "fpbDrugs": "fpbDrugs",
+      "fpbHorror": "fpbHorror",
+      "fpbImitativeActsTechniques": "fpbImitativeActsTechniques",
+      "fpbLanguage": "fpbLanguage",
+      "fpbNudity": "fpbNudity",
+      "fpbPrejudice": "fpbPrejudice",
+      "fpbRatingReasonUnspecified": "fpbRatingReasonUnspecified",
+      "fpbSex": "fpbSex",
+      "fpbSexualViolence": "fpbSexualViolence",
+      "fpbViolence": "fpbViolence"
+    },
+    "Google.YouTube.ContentRating.FskRating": {
+      "fsk0": "fsk0",
+      "fsk12": "fsk12",
+      "fsk16": "fsk16",
+      "fsk18": "fsk18",
+      "fsk6": "fsk6",
+      "fskUnrated": "fskUnrated",
+      "fskUnspecified": "fskUnspecified"
+    },
+    "Google.YouTube.ContentRating.GrfilmRating": {
+      "grfilmE": "grfilmE",
+      "grfilmK": "grfilmK",
+      "grfilmK12": "grfilmK12",
+      "grfilmK13": "grfilmK13",
+      "grfilmK15": "grfilmK15",
+      "grfilmK17": "grfilmK17",
+      "grfilmK18": "grfilmK18",
+      "grfilmUnrated": "grfilmUnrated",
+      "grfilmUnspecified": "grfilmUnspecified"
+    },
+    "Google.YouTube.ContentRating.IcaaRating": {
+      "icaa12": "icaa12",
+      "icaa13": "icaa13",
+      "icaa16": "icaa16",
+      "icaa18": "icaa18",
+      "icaa7": "icaa7",
+      "icaaApta": "icaaApta",
+      "icaaUnrated": "icaaUnrated",
+      "icaaUnspecified": "icaaUnspecified",
+      "icaaX": "icaaX"
+    },
+    "Google.YouTube.ContentRating.IfcoRating": {
+      "ifco12": "ifco12",
+      "ifco12a": "ifco12a",
+      "ifco15": "ifco15",
+      "ifco15a": "ifco15a",
+      "ifco16": "ifco16",
+      "ifco18": "ifco18",
+      "ifcoG": "ifcoG",
+      "ifcoPg": "ifcoPg",
+      "ifcoUnrated": "ifcoUnrated",
+      "ifcoUnspecified": "ifcoUnspecified"
+    },
+    "Google.YouTube.ContentRating.IlfilmRating": {
+      "ilfilm12": "ilfilm12",
+      "ilfilm14": "ilfilm14",
+      "ilfilm16": "ilfilm16",
+      "ilfilm18": "ilfilm18",
+      "ilfilmAa": "ilfilmAa",
+      "ilfilmUnrated": "ilfilmUnrated",
+      "ilfilmUnspecified": "ilfilmUnspecified"
+    },
+    "Google.YouTube.ContentRating.IncaaRating": {
+      "incaaAtp": "incaaAtp",
+      "incaaC": "incaaC",
+      "incaaSam13": "incaaSam13",
+      "incaaSam16": "incaaSam16",
+      "incaaSam18": "incaaSam18",
+      "incaaUnrated": "incaaUnrated",
+      "incaaUnspecified": "incaaUnspecified"
+    },
+    "Google.YouTube.ContentRating.KfcbRating": {
+      "kfcb16plus": "kfcb16plus",
+      "kfcbG": "kfcbG",
+      "kfcbPg": "kfcbPg",
+      "kfcbR": "kfcbR",
+      "kfcbUnrated": "kfcbUnrated",
+      "kfcbUnspecified": "kfcbUnspecified"
+    },
+    "Google.YouTube.ContentRating.KijkwijzerRating": {
+      "kijkwijzer12": "kijkwijzer12",
+      "kijkwijzer16": "kijkwijzer16",
+      "kijkwijzer18": "kijkwijzer18",
+      "kijkwijzer6": "kijkwijzer6",
+      "kijkwijzer9": "kijkwijzer9",
+      "kijkwijzerAl": "kijkwijzerAl",
+      "kijkwijzerUnrated": "kijkwijzerUnrated",
+      "kijkwijzerUnspecified": "kijkwijzerUnspecified"
+    },
+    "Google.YouTube.ContentRating.KmrbRating": {
+      "kmrb12plus": "kmrb12plus",
+      "kmrb15plus": "kmrb15plus",
+      "kmrbAll": "kmrbAll",
+      "kmrbR": "kmrbR",
+      "kmrbTeenr": "kmrbTeenr",
+      "kmrbUnrated": "kmrbUnrated",
+      "kmrbUnspecified": "kmrbUnspecified"
+    },
+    "Google.YouTube.ContentRating.LsfRating": {
+      "lsf13": "lsf13",
+      "lsf17": "lsf17",
+      "lsf21": "lsf21",
+      "lsfA": "lsfA",
+      "lsfBo": "lsfBo",
+      "lsfD": "lsfD",
+      "lsfR": "lsfR",
+      "lsfSu": "lsfSu",
+      "lsfUnrated": "lsfUnrated",
+      "lsfUnspecified": "lsfUnspecified"
+    },
+    "Google.YouTube.ContentRating.MccaaRating": {
+      "mccaa12": "mccaa12",
+      "mccaa12a": "mccaa12a",
+      "mccaa14": "mccaa14",
+      "mccaa15": "mccaa15",
+      "mccaa16": "mccaa16",
+      "mccaa18": "mccaa18",
+      "mccaaPg": "mccaaPg",
+      "mccaaU": "mccaaU",
+      "mccaaUnrated": "mccaaUnrated",
+      "mccaaUnspecified": "mccaaUnspecified"
+    },
+    "Google.YouTube.ContentRating.MccypRating": {
+      "mccyp11": "mccyp11",
+      "mccyp15": "mccyp15",
+      "mccyp7": "mccyp7",
+      "mccypA": "mccypA",
+      "mccypUnrated": "mccypUnrated",
+      "mccypUnspecified": "mccypUnspecified"
+    },
+    "Google.YouTube.ContentRating.McstRating": {
+      "mcst0": "mcst0",
+      "mcst16plus": "mcst16plus",
+      "mcstC13": "mcstC13",
+      "mcstC16": "mcstC16",
+      "mcstC18": "mcstC18",
+      "mcstGPg": "mcstGpg",
+      "mcstP": "mcstP",
+      "mcstUnrated": "mcstUnrated",
+      "mcstUnspecified": "mcstUnspecified"
+    },
+    "Google.YouTube.ContentRating.MdaRating": {
+      "mdaG": "mdaG",
+      "mdaM18": "mdaM18",
+      "mdaNc16": "mdaNc16",
+      "mdaPg": "mdaPg",
+      "mdaPg13": "mdaPg13",
+      "mdaR21": "mdaR21",
+      "mdaUnrated": "mdaUnrated",
+      "mdaUnspecified": "mdaUnspecified"
+    },
+    "Google.YouTube.ContentRating.MedietilsynetRating": {
+      "medietilsynet11": "medietilsynet11",
+      "medietilsynet12": "medietilsynet12",
+      "medietilsynet15": "medietilsynet15",
+      "medietilsynet18": "medietilsynet18",
+      "medietilsynet6": "medietilsynet6",
+      "medietilsynet7": "medietilsynet7",
+      "medietilsynet9": "medietilsynet9",
+      "medietilsynetA": "medietilsynetA",
+      "medietilsynetUnrated": "medietilsynetUnrated",
+      "medietilsynetUnspecified": "medietilsynetUnspecified"
+    },
+    "Google.YouTube.ContentRating.MekuRating": {
+      "meku12": "meku12",
+      "meku16": "meku16",
+      "meku18": "meku18",
+      "meku7": "meku7",
+      "mekuS": "mekuS",
+      "mekuUnrated": "mekuUnrated",
+      "mekuUnspecified": "mekuUnspecified"
+    },
+    "Google.YouTube.ContentRating.MenaMpaaRating": {
+      "menaMpaaG": "menaMpaaG",
+      "menaMpaaPg": "menaMpaaPg",
+      "menaMpaaPg13": "menaMpaaPg13",
+      "menaMpaaR": "menaMpaaR",
+      "menaMpaaUnrated": "menaMpaaUnrated",
+      "menaMpaaUnspecified": "menaMpaaUnspecified"
+    },
+    "Google.YouTube.ContentRating.MibacRating": {
+      "mibacT": "mibacT",
+      "mibacUnrated": "mibacUnrated",
+      "mibacUnspecified": "mibacUnspecified",
+      "mibacVap": "mibacVap",
+      "mibacVm12": "mibacVm12",
+      "mibacVm14": "mibacVm14",
+      "mibacVm16": "mibacVm16",
+      "mibacVm18": "mibacVm18",
+      "mibacVm6": "mibacVm6"
+    },
+    "Google.YouTube.ContentRating.MocRating": {
+      "moc12": "moc12",
+      "moc15": "moc15",
+      "moc18": "moc18",
+      "moc7": "moc7",
+      "mocBanned": "mocBanned",
+      "mocE": "mocE",
+      "mocT": "mocT",
+      "mocUnrated": "mocUnrated",
+      "mocUnspecified": "mocUnspecified",
+      "mocX": "mocX"
+    },
+    "Google.YouTube.ContentRating.MoctwRating": {
+      "moctwG": "moctwG",
+      "moctwP": "moctwP",
+      "moctwPg": "moctwPg",
+      "moctwR": "moctwR",
+      "moctwR12": "moctwR12",
+      "moctwR15": "moctwR15",
+      "moctwUnrated": "moctwUnrated",
+      "moctwUnspecified": "moctwUnspecified"
+    },
+    "Google.YouTube.ContentRating.MpaaRating": {
+      "mpaaG": "mpaaG",
+      "mpaaNc17": "mpaaNc17",
+      "mpaaPg": "mpaaPg",
+      "mpaaPg13": "mpaaPg13",
+      "mpaaR": "mpaaR",
+      "mpaaUnrated": "mpaaUnrated",
+      "mpaaUnspecified": "mpaaUnspecified",
+      "mpaaX": "mpaaX"
+    },
+    "Google.YouTube.ContentRating.MpaatRating": {
+      "mpaatGb": "mpaatGb",
+      "mpaatRb": "mpaatRb",
+      "mpaatUnspecified": "mpaatUnspecified"
+    },
+    "Google.YouTube.ContentRating.MtrcbRating": {
+      "mtrcbG": "mtrcbG",
+      "mtrcbPg": "mtrcbPg",
+      "mtrcbR13": "mtrcbR13",
+      "mtrcbR16": "mtrcbR16",
+      "mtrcbR18": "mtrcbR18",
+      "mtrcbUnrated": "mtrcbUnrated",
+      "mtrcbUnspecified": "mtrcbUnspecified",
+      "mtrcbX": "mtrcbX"
+    },
+    "Google.YouTube.ContentRating.NbcRating": {
+      "nbc12plus": "nbc12plus",
+      "nbc15plus": "nbc15plus",
+      "nbc18plus": "nbc18plus",
+      "nbc18plusr": "nbc18plusr",
+      "nbcG": "nbcG",
+      "nbcPg": "nbcPg",
+      "nbcPu": "nbcPu",
+      "nbcUnrated": "nbcUnrated",
+      "nbcUnspecified": "nbcUnspecified"
+    },
+    "Google.YouTube.ContentRating.NbcplRating": {
+      "nbcpl18plus": "nbcpl18plus",
+      "nbcplI": "nbcplI",
+      "nbcplIi": "nbcplIi",
+      "nbcplIii": "nbcplIii",
+      "nbcplIv": "nbcplIv",
+      "nbcplUnrated": "nbcplUnrated",
+      "nbcplUnspecified": "nbcplUnspecified"
+    },
+    "Google.YouTube.ContentRating.NfrcRating": {
+      "nfrcA": "nfrcA",
+      "nfrcB": "nfrcB",
+      "nfrcC": "nfrcC",
+      "nfrcD": "nfrcD",
+      "nfrcUnrated": "nfrcUnrated",
+      "nfrcUnspecified": "nfrcUnspecified",
+      "nfrcX": "nfrcX"
+    },
+    "Google.YouTube.ContentRating.NfvcbRating": {
+      "nfvcb12": "nfvcb12",
+      "nfvcb12a": "nfvcb12a",
+      "nfvcb15": "nfvcb15",
+      "nfvcb18": "nfvcb18",
+      "nfvcbG": "nfvcbG",
+      "nfvcbPg": "nfvcbPg",
+      "nfvcbRe": "nfvcbRe",
+      "nfvcbUnrated": "nfvcbUnrated",
+      "nfvcbUnspecified": "nfvcbUnspecified"
+    },
+    "Google.YouTube.ContentRating.NkclvRating": {
+      "nkclv12plus": "nkclv12plus",
+      "nkclv16plus": "nkclv16plus",
+      "nkclv18plus": "nkclv18plus",
+      "nkclv7plus": "nkclv7plus",
+      "nkclvU": "nkclvU",
+      "nkclvUnrated": "nkclvUnrated",
+      "nkclvUnspecified": "nkclvUnspecified"
+    },
+    "Google.YouTube.ContentRating.NmcRating": {
+      "nmc15plus": "nmc15plus",
+      "nmc18plus": "nmc18plus",
+      "nmc18tc": "nmc18tc",
+      "nmcG": "nmcG",
+      "nmcPg": "nmcPg",
+      "nmcPg13": "nmcPg13",
+      "nmcPg15": "nmcPg15",
+      "nmcUnrated": "nmcUnrated",
+      "nmcUnspecified": "nmcUnspecified"
+    },
+    "Google.YouTube.ContentRating.OflcRating": {
+      "oflcG": "oflcG",
+      "oflcM": "oflcM",
+      "oflcPg": "oflcPg",
+      "oflcR13": "oflcR13",
+      "oflcR15": "oflcR15",
+      "oflcR16": "oflcR16",
+      "oflcR18": "oflcR18",
+      "oflcRp13": "oflcRp13",
+      "oflcRp16": "oflcRp16",
+      "oflcRp18": "oflcRp18",
+      "oflcUnrated": "oflcUnrated",
+      "oflcUnspecified": "oflcUnspecified"
+    },
+    "Google.YouTube.ContentRating.PefilmRating": {
+      "pefilm14": "pefilm14",
+      "pefilm18": "pefilm18",
+      "pefilmPg": "pefilmPg",
+      "pefilmPt": "pefilmPt",
+      "pefilmUnrated": "pefilmUnrated",
+      "pefilmUnspecified": "pefilmUnspecified"
+    },
+    "Google.YouTube.ContentRating.RcnofRating": {
+      "rcnofI": "rcnofI",
+      "rcnofIi": "rcnofIi",
+      "rcnofIii": "rcnofIii",
+      "rcnofIv": "rcnofIv",
+      "rcnofUnrated": "rcnofUnrated",
+      "rcnofUnspecified": "rcnofUnspecified",
+      "rcnofV": "rcnofV",
+      "rcnofVi": "rcnofVi"
+    },
+    "Google.YouTube.ContentRating.ResorteviolenciaRating": {
+      "resorteviolenciaA": "resorteviolenciaA",
+      "resorteviolenciaB": "resorteviolenciaB",
+      "resorteviolenciaC": "resorteviolenciaC",
+      "resorteviolenciaD": "resorteviolenciaD",
+      "resorteviolenciaE": "resorteviolenciaE",
+      "resorteviolenciaUnrated": "resorteviolenciaUnrated",
+      "resorteviolenciaUnspecified": "resorteviolenciaUnspecified"
+    },
+    "Google.YouTube.ContentRating.RtcRating": {
+      "rtcA": "rtcA",
+      "rtcAa": "rtcAa",
+      "rtcB": "rtcB",
+      "rtcB15": "rtcB15",
+      "rtcC": "rtcC",
+      "rtcD": "rtcD",
+      "rtcUnrated": "rtcUnrated",
+      "rtcUnspecified": "rtcUnspecified"
+    },
+    "Google.YouTube.ContentRating.RteRating": {
+      "rteCh": "rteCh",
+      "rteGa": "rteGa",
+      "rteMa": "rteMa",
+      "rtePs": "rtePs",
+      "rteUnrated": "rteUnrated",
+      "rteUnspecified": "rteUnspecified"
+    },
+    "Google.YouTube.ContentRating.RussiaRating": {
+      "russia0": "russia0",
+      "russia12": "russia12",
+      "russia16": "russia16",
+      "russia18": "russia18",
+      "russia6": "russia6",
+      "russiaUnrated": "russiaUnrated",
+      "russiaUnspecified": "russiaUnspecified"
+    },
+    "Google.YouTube.ContentRating.SkfilmRating": {
+      "skfilmG": "skfilmG",
+      "skfilmP2": "skfilmP2",
+      "skfilmP5": "skfilmP5",
+      "skfilmP8": "skfilmP8",
+      "skfilmUnrated": "skfilmUnrated",
+      "skfilmUnspecified": "skfilmUnspecified"
+    },
+    "Google.YouTube.ContentRating.SmaisRating": {
+      "smais12": "smais12",
+      "smais14": "smais14",
+      "smais16": "smais16",
+      "smais18": "smais18",
+      "smais7": "smais7",
+      "smaisL": "smaisL",
+      "smaisUnrated": "smaisUnrated",
+      "smaisUnspecified": "smaisUnspecified"
+    },
+    "Google.YouTube.ContentRating.SmsaRating": {
+      "smsa11": "smsa11",
+      "smsa15": "smsa15",
+      "smsa7": "smsa7",
+      "smsaA": "smsaA",
+      "smsaUnrated": "smsaUnrated",
+      "smsaUnspecified": "smsaUnspecified"
+    },
+    "Google.YouTube.ContentRating.TvpgRating": {
+      "pg14": "pg14",
+      "tvpgG": "tvpgG",
+      "tvpgMa": "tvpgMa",
+      "tvpgPg": "tvpgPg",
+      "tvpgUnrated": "tvpgUnrated",
+      "tvpgUnspecified": "tvpgUnspecified",
+      "tvpgY": "tvpgY",
+      "tvpgY7": "tvpgY7",
+      "tvpgY7Fv": "tvpgY7Fv"
+    },
+    "Google.YouTube.ContentRating.YtRating": {
+      "ytAgeRestricted": "ytAgeRestricted",
+      "ytUnspecified": "ytUnspecified"
+    },
+    "Google.YouTube.Cuepoint.CueType": {
+      "cueTypeAd": "cueTypeAd",
+      "cueTypeUnspecified": "cueTypeUnspecified"
+    },
+    "Google.YouTube.CuepointSchedule.ScheduleStrategy": {
+      "concurrent": "concurrent",
+      "nonConcurrent": "nonConcurrent",
+      "scheduleStrategyUnspecified": "scheduleStrategyUnspecified"
+    },
+    "Google.YouTube.InvideoPosition.CornerPosition": {
+      "bottomLeft": "bottomLeft",
+      "bottomRight": "bottomRight",
+      "topLeft": "topLeft",
+      "topRight": "topRight"
+    },
+    "Google.YouTube.InvideoTiming.TypeValue": {
+      "offsetFromEnd": "offsetFromEnd",
+      "offsetFromStart": "offsetFromStart"
+    },
+    "Google.YouTube.LiveBroadcastContentDetails.ClosedCaptionsType": {
+      "closedCaptionsDisabled": "closedCaptionsDisabled",
+      "closedCaptionsEmbedded": "closedCaptionsEmbedded",
+      "closedCaptionsHttpPost": "closedCaptionsHttpPost",
+      "closedCaptionsTypeUnspecified": "closedCaptionsTypeUnspecified"
+    },
+    "Google.YouTube.LiveBroadcastContentDetails.LatencyPreference": {
+      "latencyPreferenceUnspecified": "latencyPreferenceUnspecified",
+      "low": "low",
+      "normal": "normal",
+      "ultraLow": "ultraLow"
+    },
+    "Google.YouTube.LiveBroadcastContentDetails.Projection": {
+      "360": "_360",
+      "mesh": "mesh",
+      "projectionUnspecified": "projectionUnspecified",
+      "rectangular": "rectangular"
+    },
+    "Google.YouTube.LiveBroadcastContentDetails.StereoLayout": {
+      "leftRight": "leftRight",
+      "mono": "mono",
+      "stereoLayoutUnspecified": "stereoLayoutUnspecified",
+      "topBottom": "topBottom"
+    },
+    "Google.YouTube.LiveBroadcastStatus.LifeCycleStatus": {
+      "complete": "complete",
+      "created": "created",
+      "lifeCycleStatusUnspecified": "lifeCycleStatusUnspecified",
+      "live": "live",
+      "liveStarting": "liveStarting",
+      "ready": "ready",
+      "revoked": "revoked",
+      "testStarting": "testStarting",
+      "testing": "testing"
+    },
+    "Google.YouTube.LiveBroadcastStatus.LiveBroadcastPriority": {
+      "high": "high",
+      "liveBroadcastPriorityUnspecified": "liveBroadcastPriorityUnspecified",
+      "low": "low",
+      "normal": "normal"
+    },
+    "Google.YouTube.LiveBroadcastStatus.PrivacyStatus": {
+      "private": "private",
+      "public": "public",
+      "unlisted": "unlisted"
+    },
+    "Google.YouTube.LiveBroadcastStatus.RecordingStatus": {
+      "liveBroadcastRecordingStatusUnspecified": "liveBroadcastRecordingStatusUnspecified",
+      "notRecording": "notRecording",
+      "recorded": "recorded",
+      "recording": "recording"
+    },
+    "Google.YouTube.LiveChatBanSnippet.TypeValue": {
+      "liveChatBanTypeUnspecified": "liveChatBanTypeUnspecified",
+      "permanent": "permanent",
+      "temporary": "temporary"
+    },
+    "Google.YouTube.LiveChatMessageSnippet.TypeValue": {
+      "chatEndedEvent": "chatEndedEvent",
+      "fanFundingEvent": "fanFundingEvent",
+      "giftEvent": "giftEvent",
+      "giftMembershipReceivedEvent": "giftMembershipReceivedEvent",
+      "invalidType": "invalidType",
+      "memberMilestoneChatEvent": "memberMilestoneChatEvent",
+      "membershipGiftingEvent": "membershipGiftingEvent",
+      "messageDeletedEvent": "messageDeletedEvent",
+      "messageRetractedEvent": "messageRetractedEvent",
+      "newSponsorEvent": "newSponsorEvent",
+      "pollEvent": "pollEvent",
+      "sponsorOnlyModeEndedEvent": "sponsorOnlyModeEndedEvent",
+      "sponsorOnlyModeStartedEvent": "sponsorOnlyModeStartedEvent",
+      "superChatEvent": "superChatEvent",
+      "superStickerEvent": "superStickerEvent",
+      "textMessageEvent": "textMessageEvent",
+      "tombstone": "tombstone",
+      "userBannedEvent": "userBannedEvent"
+    },
+    "Google.YouTube.LiveChatPollDetails.Status": {
+      "active": "active",
+      "closed": "closed",
+      "unknown": "unknown"
+    },
+    "Google.YouTube.LiveChatUserBannedMessageDetails.BanType": {
+      "permanent": "permanent",
+      "temporary": "temporary"
+    },
+    "Google.YouTube.LiveStreamConfigurationIssue.Severity": {
+      "error": "error",
+      "info": "info",
+      "warning": "warning"
+    },
+    "Google.YouTube.LiveStreamConfigurationIssue.TypeValue": {
+      "audioBitrateHigh": "audioBitrateHigh",
+      "audioBitrateLow": "audioBitrateLow",
+      "audioBitrateMismatch": "audioBitrateMismatch",
+      "audioCodec": "audioCodec",
+      "audioCodecMismatch": "audioCodecMismatch",
+      "audioSampleRate": "audioSampleRate",
+      "audioSampleRateMismatch": "audioSampleRateMismatch",
+      "audioStereoMismatch": "audioStereoMismatch",
+      "audioTooManyChannels": "audioTooManyChannels",
+      "badContainer": "badContainer",
+      "bitrateHigh": "bitrateHigh",
+      "bitrateLow": "bitrateLow",
+      "frameRateHigh": "frameRateHigh",
+      "framerateMismatch": "framerateMismatch",
+      "gopMismatch": "gopMismatch",
+      "gopSizeLong": "gopSizeLong",
+      "gopSizeOver": "gopSizeOver",
+      "gopSizeShort": "gopSizeShort",
+      "interlacedVideo": "interlacedVideo",
+      "multipleAudioStreams": "multipleAudioStreams",
+      "multipleVideoStreams": "multipleVideoStreams",
+      "noAudioStream": "noAudioStream",
+      "noVideoStream": "noVideoStream",
+      "openGop": "openGop",
+      "resolutionMismatch": "resolutionMismatch",
+      "videoBitrateMismatch": "videoBitrateMismatch",
+      "videoCodec": "videoCodec",
+      "videoCodecMismatch": "videoCodecMismatch",
+      "videoIngestionFasterThanRealtime": "videoIngestionFasterThanRealtime",
+      "videoIngestionStarved": "videoIngestionStarved",
+      "videoInterlaceMismatch": "videoInterlaceMismatch",
+      "videoProfileMismatch": "videoProfileMismatch",
+      "videoResolutionSuboptimal": "videoResolutionSuboptimal",
+      "videoResolutionUnsupported": "videoResolutionUnsupported"
+    },
+    "Google.YouTube.LiveStreamHealthStatus.Status": {
+      "bad": "bad",
+      "good": "good",
+      "noData": "noData",
+      "ok": "ok",
+      "revoked": "revoked"
+    },
+    "Google.YouTube.LiveStreamStatus.StreamStatus": {
+      "active": "active",
+      "created": "created",
+      "error": "error",
+      "inactive": "inactive",
+      "ready": "ready"
+    },
+    "Google.YouTube.PlaylistItemStatus.PrivacyStatus": {
+      "private": "private",
+      "public": "public",
+      "unlisted": "unlisted"
+    },
+    "Google.YouTube.PlaylistStatus.PodcastStatus": {
+      "disabled": "disabled",
+      "enabled": "enabled"
+    },
+    "Google.YouTube.PlaylistStatus.PrivacyStatus": {
+      "private": "private",
+      "public": "public",
+      "unlisted": "unlisted"
+    },
+    "Google.YouTube.SearchResultSnippet.LiveBroadcastContent": {
+      "completed": "completed",
+      "live": "live",
+      "none": "none",
+      "upcoming": "upcoming"
+    },
+    "Google.YouTube.SubscriptionContentDetails.ActivityType": {
+      "all": "all",
+      "subscriptionActivityTypeUnspecified": "subscriptionActivityTypeUnspecified",
+      "uploads": "uploads"
+    },
+    "Google.YouTube.ThirdPartyLinkSnippet.TypeValue": {
+      "channelToAffiliateProgramLink": "channelToAffiliateProgramLink",
+      "channelToStoreLink": "channelToStoreLink",
+      "linkUnspecified": "linkUnspecified"
+    },
+    "Google.YouTube.ThirdPartyLinkStatus.LinkStatus": {
+      "failed": "failed",
+      "linked": "linked",
+      "pending": "pending",
+      "unknown": "unknown"
+    },
+    "Google.YouTube.VideoAgeGating.VideoGameRating": {
+      "anyone": "anyone",
+      "m15Plus": "m15Plus",
+      "m16Plus": "m16Plus",
+      "m17Plus": "m17Plus"
+    },
+    "Google.YouTube.VideoContentDetails.Caption": {
+      "false": "false",
+      "true": "true"
+    },
+    "Google.YouTube.VideoContentDetails.Definition": {
+      "hd": "hd",
+      "sd": "sd"
+    },
+    "Google.YouTube.VideoContentDetails.Projection": {
+      "360": "_360",
+      "rectangular": "rectangular"
+    },
+    "Google.YouTube.VideoFileDetails.FileType": {
+      "archive": "archive",
+      "audio": "audio",
+      "document": "document",
+      "image": "image",
+      "other": "other",
+      "project": "project",
+      "video": "video"
+    },
+    "Google.YouTube.VideoFileDetailsVideoStream.Rotation": {
+      "clockwise": "clockwise",
+      "counterClockwise": "counterClockwise",
+      "none": "none",
+      "other": "other",
+      "upsideDown": "upsideDown"
+    },
+    "Google.YouTube.VideoProcessingDetails.ProcessingFailureReason": {
+      "other": "other",
+      "streamingFailed": "streamingFailed",
+      "transcodeFailed": "transcodeFailed",
+      "uploadFailed": "uploadFailed"
+    },
+    "Google.YouTube.VideoProcessingDetails.ProcessingStatus": {
+      "failed": "failed",
+      "processing": "processing",
+      "succeeded": "succeeded",
+      "terminated": "terminated"
+    },
+    "Google.YouTube.VideoRating.Rating": {
+      "dislike": "dislike",
+      "like": "like",
+      "none": "none"
+    },
+    "Google.YouTube.VideoSnippet.LiveBroadcastContent": {
+      "completed": "completed",
+      "live": "live",
+      "none": "none",
+      "upcoming": "upcoming"
+    },
+    "Google.YouTube.VideoStatus.FailureReason": {
+      "codec": "codec",
+      "conversion": "conversion",
+      "emptyFile": "emptyFile",
+      "invalidFile": "invalidFile",
+      "tooSmall": "tooSmall",
+      "uploadAborted": "uploadAborted"
+    },
+    "Google.YouTube.VideoStatus.License": {
+      "creativeCommon": "creativeCommon",
+      "youtube": "youtube"
+    },
+    "Google.YouTube.VideoStatus.PrivacyStatus": {
+      "private": "private",
+      "public": "public",
+      "unlisted": "unlisted"
+    },
+    "Google.YouTube.VideoStatus.RejectionReason": {
+      "claim": "claim",
+      "copyright": "copyright",
+      "duplicate": "duplicate",
+      "inappropriate": "inappropriate",
+      "legal": "legal",
+      "length": "length",
+      "termsOfUse": "termsOfUse",
+      "trademark": "trademark",
+      "uploaderAccountClosed": "uploaderAccountClosed",
+      "uploaderAccountSuspended": "uploaderAccountSuspended"
+    },
+    "Google.YouTube.VideoStatus.UploadStatus": {
+      "deleted": "deleted",
+      "failed": "failed",
+      "processed": "processed",
+      "rejected": "rejected",
+      "uploaded": "uploaded"
+    },
+    "Google.YouTube.VideoSuggestions.EditorSuggestions": {
+      "audioQuietAudioSwap": "audioQuietAudioSwap",
+      "videoAutoLevels": "videoAutoLevels",
+      "videoCrop": "videoCrop",
+      "videoStabilize": "videoStabilize"
+    },
+    "Google.YouTube.VideoSuggestions.ProcessingErrors": {
+      "archiveFile": "archiveFile",
+      "audioFile": "audioFile",
+      "docFile": "docFile",
+      "imageFile": "imageFile",
+      "notAVideoFile": "notAVideoFile",
+      "projectFile": "projectFile",
+      "unsupportedSpatialAudioLayout": "unsupportedSpatialAudioLayout"
+    },
+    "Google.YouTube.VideoSuggestions.ProcessingHints": {
+      "hdrVideo": "hdrVideo",
+      "nonStreamableMov": "nonStreamableMov",
+      "sendBestQualityVideo": "sendBestQualityVideo",
+      "spatialAudio": "spatialAudio",
+      "sphericalVideo": "sphericalVideo",
+      "vrVideo": "vrVideo"
+    },
+    "Google.YouTube.VideoSuggestions.ProcessingWarnings": {
+      "hasEditlist": "hasEditlist",
+      "inconsistentResolution": "inconsistentResolution",
+      "problematicAudioCodec": "problematicAudioCodec",
+      "problematicHdrLookupTable": "problematicHdrLookupTable",
+      "problematicVideoCodec": "problematicVideoCodec",
+      "unknownAudioCodec": "unknownAudioCodec",
+      "unknownContainer": "unknownContainer",
+      "unknownVideoCodec": "unknownVideoCodec",
+      "unsupportedHdrColorMetadata": "unsupportedHdrColorMetadata",
+      "unsupportedHdrPixelFormat": "unsupportedHdrPixelFormat",
+      "unsupportedSphericalProjectionType": "unsupportedSphericalProjectionType",
+      "unsupportedVrStereoMode": "unsupportedVrStereoMode"
+    }
+  },
   "nested": [
     "Google.YouTube.API.AbuseReports.Request.Create",
     "Google.YouTube.API.AbuseReports.Request.CreateQuery",
-    "Google.YouTube.API.Activities.Request.GetQuery",
+    "Google.YouTube.API.Activities.Request.ListQuery",
     "Google.YouTube.API.Captions.Request.Create",
     "Google.YouTube.API.Captions.Request.CreateQuery",
     "Google.YouTube.API.Captions.Request.DeleteQuery",
-    "Google.YouTube.API.Captions.Request.GetIdQuery",
-    "Google.YouTube.API.Captions.Request.GetQueryQuery",
+    "Google.YouTube.API.Captions.Request.GetQuery",
+    "Google.YouTube.API.Captions.Request.ListQuery",
     "Google.YouTube.API.Captions.Request.Replace",
     "Google.YouTube.API.Captions.Request.ReplaceQuery",
     "Google.YouTube.API.Captions.Upload.Request.CreateQuery",
@@ -111,30 +1469,30 @@
     "Google.YouTube.API.ChannelSections.Request.Create",
     "Google.YouTube.API.ChannelSections.Request.CreateQuery",
     "Google.YouTube.API.ChannelSections.Request.DeleteQuery",
-    "Google.YouTube.API.ChannelSections.Request.GetQuery",
+    "Google.YouTube.API.ChannelSections.Request.ListQuery",
     "Google.YouTube.API.ChannelSections.Request.Replace",
     "Google.YouTube.API.ChannelSections.Request.ReplaceQuery",
-    "Google.YouTube.API.Channels.Request.GetQuery",
+    "Google.YouTube.API.Channels.Request.ListQuery",
     "Google.YouTube.API.Channels.Request.Replace",
     "Google.YouTube.API.Channels.Request.ReplaceQuery",
     "Google.YouTube.API.CommentThreads.Request.Create",
     "Google.YouTube.API.CommentThreads.Request.CreateQuery",
-    "Google.YouTube.API.CommentThreads.Request.GetQuery",
-    "Google.YouTube.API.CommentThreads.Request.GetQuery.ModerationStatus",
-    "Google.YouTube.API.CommentThreads.Request.GetQuery.Order",
-    "Google.YouTube.API.CommentThreads.Request.GetQuery.TextFormat",
+    "Google.YouTube.API.CommentThreads.Request.ListQuery",
+    "Google.YouTube.API.CommentThreads.Request.ListQuery.ModerationStatus",
+    "Google.YouTube.API.CommentThreads.Request.ListQuery.Order",
+    "Google.YouTube.API.CommentThreads.Request.ListQuery.TextFormat",
     "Google.YouTube.API.Comments.MarkAsSpam.Request.CreateQuery",
     "Google.YouTube.API.Comments.Request.Create",
     "Google.YouTube.API.Comments.Request.CreateQuery",
     "Google.YouTube.API.Comments.Request.DeleteQuery",
-    "Google.YouTube.API.Comments.Request.GetQuery",
-    "Google.YouTube.API.Comments.Request.GetQuery.TextFormat",
+    "Google.YouTube.API.Comments.Request.ListQuery",
+    "Google.YouTube.API.Comments.Request.ListQuery.TextFormat",
     "Google.YouTube.API.Comments.Request.Replace",
     "Google.YouTube.API.Comments.Request.ReplaceQuery",
     "Google.YouTube.API.Comments.SetModerationStatus.Request.CreateQuery",
     "Google.YouTube.API.Comments.SetModerationStatus.Request.CreateQuery.ModerationStatus",
-    "Google.YouTube.API.I18nLanguages.Request.GetQuery",
-    "Google.YouTube.API.I18nRegions.Request.GetQuery",
+    "Google.YouTube.API.I18nLanguages.Request.ListQuery",
+    "Google.YouTube.API.I18nRegions.Request.ListQuery",
     "Google.YouTube.API.LiveBroadcasts.Bind.Request.CreateQuery",
     "Google.YouTube.API.LiveBroadcasts.Cuepoint.Request.Create",
     "Google.YouTube.API.LiveBroadcasts.Cuepoint.Request.Create.CueType",
@@ -142,9 +1500,9 @@
     "Google.YouTube.API.LiveBroadcasts.Request.Create",
     "Google.YouTube.API.LiveBroadcasts.Request.CreateQuery",
     "Google.YouTube.API.LiveBroadcasts.Request.DeleteQuery",
-    "Google.YouTube.API.LiveBroadcasts.Request.GetQuery",
-    "Google.YouTube.API.LiveBroadcasts.Request.GetQuery.BroadcastStatus",
-    "Google.YouTube.API.LiveBroadcasts.Request.GetQuery.BroadcastType",
+    "Google.YouTube.API.LiveBroadcasts.Request.ListQuery",
+    "Google.YouTube.API.LiveBroadcasts.Request.ListQuery.BroadcastStatus",
+    "Google.YouTube.API.LiveBroadcasts.Request.ListQuery.BroadcastType",
     "Google.YouTube.API.LiveBroadcasts.Request.Replace",
     "Google.YouTube.API.LiveBroadcasts.Request.ReplaceQuery",
     "Google.YouTube.API.LiveBroadcasts.Transition.Request.CreateQuery",
@@ -155,27 +1513,27 @@
     "Google.YouTube.API.LiveChat.Messages.Request.Create",
     "Google.YouTube.API.LiveChat.Messages.Request.CreateQuery",
     "Google.YouTube.API.LiveChat.Messages.Request.DeleteQuery",
-    "Google.YouTube.API.LiveChat.Messages.Request.GetQuery",
+    "Google.YouTube.API.LiveChat.Messages.Request.ListQuery",
     "Google.YouTube.API.LiveChat.Messages.Stream.Request.GetQuery",
     "Google.YouTube.API.LiveChat.Messages.Transition.Request.CreateQuery",
     "Google.YouTube.API.LiveChat.Messages.Transition.Request.CreateQuery.Status",
     "Google.YouTube.API.LiveChat.Moderators.Request.Create",
     "Google.YouTube.API.LiveChat.Moderators.Request.CreateQuery",
     "Google.YouTube.API.LiveChat.Moderators.Request.DeleteQuery",
-    "Google.YouTube.API.LiveChat.Moderators.Request.GetQuery",
+    "Google.YouTube.API.LiveChat.Moderators.Request.ListQuery",
     "Google.YouTube.API.LiveStreams.Request.Create",
     "Google.YouTube.API.LiveStreams.Request.CreateQuery",
     "Google.YouTube.API.LiveStreams.Request.DeleteQuery",
-    "Google.YouTube.API.LiveStreams.Request.GetQuery",
+    "Google.YouTube.API.LiveStreams.Request.ListQuery",
     "Google.YouTube.API.LiveStreams.Request.Replace",
     "Google.YouTube.API.LiveStreams.Request.ReplaceQuery",
-    "Google.YouTube.API.Members.Request.GetQuery",
-    "Google.YouTube.API.Members.Request.GetQuery.Mode",
-    "Google.YouTube.API.MembershipsLevels.Request.GetQuery",
+    "Google.YouTube.API.Members.Request.ListQuery",
+    "Google.YouTube.API.Members.Request.ListQuery.Mode",
+    "Google.YouTube.API.MembershipsLevels.Request.ListQuery",
     "Google.YouTube.API.PlaylistImages.Request.Create",
     "Google.YouTube.API.PlaylistImages.Request.CreateQuery",
     "Google.YouTube.API.PlaylistImages.Request.DeleteQuery",
-    "Google.YouTube.API.PlaylistImages.Request.GetQuery",
+    "Google.YouTube.API.PlaylistImages.Request.ListQuery",
     "Google.YouTube.API.PlaylistImages.Request.Replace",
     "Google.YouTube.API.PlaylistImages.Request.ReplaceQuery",
     "Google.YouTube.API.PlaylistImages.Upload.Request.CreateQuery",
@@ -183,65 +1541,65 @@
     "Google.YouTube.API.PlaylistItems.Request.Create",
     "Google.YouTube.API.PlaylistItems.Request.CreateQuery",
     "Google.YouTube.API.PlaylistItems.Request.DeleteQuery",
-    "Google.YouTube.API.PlaylistItems.Request.GetQuery",
+    "Google.YouTube.API.PlaylistItems.Request.ListQuery",
     "Google.YouTube.API.PlaylistItems.Request.Replace",
     "Google.YouTube.API.PlaylistItems.Request.ReplaceQuery",
     "Google.YouTube.API.Playlists.Request.Create",
     "Google.YouTube.API.Playlists.Request.CreateQuery",
     "Google.YouTube.API.Playlists.Request.DeleteQuery",
-    "Google.YouTube.API.Playlists.Request.GetQuery",
+    "Google.YouTube.API.Playlists.Request.ListQuery",
     "Google.YouTube.API.Playlists.Request.Replace",
     "Google.YouTube.API.Playlists.Request.ReplaceQuery",
-    "Google.YouTube.API.Search.Request.GetQuery",
-    "Google.YouTube.API.Search.Request.GetQuery.ChannelType",
-    "Google.YouTube.API.Search.Request.GetQuery.EventType",
-    "Google.YouTube.API.Search.Request.GetQuery.Order",
-    "Google.YouTube.API.Search.Request.GetQuery.SafeSearch",
-    "Google.YouTube.API.Search.Request.GetQuery.VideoCaption",
-    "Google.YouTube.API.Search.Request.GetQuery.VideoDefinition",
-    "Google.YouTube.API.Search.Request.GetQuery.VideoDimension",
-    "Google.YouTube.API.Search.Request.GetQuery.VideoDuration",
-    "Google.YouTube.API.Search.Request.GetQuery.VideoEmbeddable",
-    "Google.YouTube.API.Search.Request.GetQuery.VideoLicense",
-    "Google.YouTube.API.Search.Request.GetQuery.VideoPaidProductPlacement",
-    "Google.YouTube.API.Search.Request.GetQuery.VideoSyndicated",
-    "Google.YouTube.API.Search.Request.GetQuery.VideoType",
+    "Google.YouTube.API.Search.Request.ListQuery",
+    "Google.YouTube.API.Search.Request.ListQuery.ChannelType",
+    "Google.YouTube.API.Search.Request.ListQuery.EventType",
+    "Google.YouTube.API.Search.Request.ListQuery.Order",
+    "Google.YouTube.API.Search.Request.ListQuery.SafeSearch",
+    "Google.YouTube.API.Search.Request.ListQuery.VideoCaption",
+    "Google.YouTube.API.Search.Request.ListQuery.VideoDefinition",
+    "Google.YouTube.API.Search.Request.ListQuery.VideoDimension",
+    "Google.YouTube.API.Search.Request.ListQuery.VideoDuration",
+    "Google.YouTube.API.Search.Request.ListQuery.VideoEmbeddable",
+    "Google.YouTube.API.Search.Request.ListQuery.VideoLicense",
+    "Google.YouTube.API.Search.Request.ListQuery.VideoPaidProductPlacement",
+    "Google.YouTube.API.Search.Request.ListQuery.VideoSyndicated",
+    "Google.YouTube.API.Search.Request.ListQuery.VideoType",
     "Google.YouTube.API.Subscriptions.Request.Create",
     "Google.YouTube.API.Subscriptions.Request.CreateQuery",
     "Google.YouTube.API.Subscriptions.Request.DeleteQuery",
-    "Google.YouTube.API.Subscriptions.Request.GetQuery",
-    "Google.YouTube.API.Subscriptions.Request.GetQuery.Order",
-    "Google.YouTube.API.SuperChatEvents.Request.GetQuery",
+    "Google.YouTube.API.Subscriptions.Request.ListQuery",
+    "Google.YouTube.API.Subscriptions.Request.ListQuery.Order",
+    "Google.YouTube.API.SuperChatEvents.Request.ListQuery",
     "Google.YouTube.API.Tests.Request.Create",
     "Google.YouTube.API.Tests.Request.CreateQuery",
     "Google.YouTube.API.ThirdPartyLinks.Request.Create",
     "Google.YouTube.API.ThirdPartyLinks.Request.CreateQuery",
     "Google.YouTube.API.ThirdPartyLinks.Request.DeleteQuery",
     "Google.YouTube.API.ThirdPartyLinks.Request.DeleteQuery.TypeValue",
-    "Google.YouTube.API.ThirdPartyLinks.Request.GetQuery",
-    "Google.YouTube.API.ThirdPartyLinks.Request.GetQuery.TypeValue",
+    "Google.YouTube.API.ThirdPartyLinks.Request.ListQuery",
+    "Google.YouTube.API.ThirdPartyLinks.Request.ListQuery.TypeValue",
     "Google.YouTube.API.ThirdPartyLinks.Request.Replace",
     "Google.YouTube.API.ThirdPartyLinks.Request.ReplaceQuery",
     "Google.YouTube.API.Thumbnails.Set.Request.CreateQuery",
     "Google.YouTube.API.Thumbnails.Set.Upload.Request.CreateQuery",
-    "Google.YouTube.API.VideoAbuseReportReasons.Request.GetQuery",
-    "Google.YouTube.API.VideoCategories.Request.GetQuery",
+    "Google.YouTube.API.VideoAbuseReportReasons.Request.ListQuery",
+    "Google.YouTube.API.VideoCategories.Request.ListQuery",
     "Google.YouTube.API.VideoTrainability.Request.GetQuery",
     "Google.YouTube.API.Videos.GetRating.Request.GetQuery",
     "Google.YouTube.API.Videos.Rate.Request.CreateQuery",
     "Google.YouTube.API.Videos.Rate.Request.CreateQuery.Rating",
     "Google.YouTube.API.Videos.ReportAbuse.Request.Create",
     "Google.YouTube.API.Videos.ReportAbuse.Request.CreateQuery",
+    "Google.YouTube.API.Videos.Request.BatchGetStatsQuery",
     "Google.YouTube.API.Videos.Request.Create",
     "Google.YouTube.API.Videos.Request.CreateQuery",
     "Google.YouTube.API.Videos.Request.DeleteQuery",
-    "Google.YouTube.API.Videos.Request.GetQuery",
-    "Google.YouTube.API.Videos.Request.GetQuery.Chart",
-    "Google.YouTube.API.Videos.Request.GetQuery.MyRating",
+    "Google.YouTube.API.Videos.Request.ListQuery",
+    "Google.YouTube.API.Videos.Request.ListQuery.Chart",
+    "Google.YouTube.API.Videos.Request.ListQuery.MyRating",
     "Google.YouTube.API.Videos.Request.Replace",
     "Google.YouTube.API.Videos.Request.ReplaceQuery",
     "Google.YouTube.API.Videos.Upload.Request.CreateQuery",
-    "Google.YouTube.API.VideosBatchGetStats.Request.GetQuery",
     "Google.YouTube.API.Watermarks.Set.Request.Create",
     "Google.YouTube.API.Watermarks.Set.Request.CreateQuery",
     "Google.YouTube.API.Watermarks.Set.Upload.Request.CreateQuery",
@@ -401,35 +1759,35 @@
     "DELETE /youtube/v3/subscriptions": "subscriptions.delete(_:)",
     "DELETE /youtube/v3/thirdPartyLinks": "thirdPartyLinks.delete(_:)",
     "DELETE /youtube/v3/videos": "videos.delete(_:)",
-    "GET /youtube/v3/activities": "activities.get(_:)",
-    "GET /youtube/v3/captions": "captions.get(_:)",
+    "GET /youtube/v3/activities": "activities.list(_:)",
+    "GET /youtube/v3/captions": "captions.list(_:)",
     "GET /youtube/v3/captions/{id}": "captions.get(id:_:)",
-    "GET /youtube/v3/channelSections": "channelSections.get(_:)",
-    "GET /youtube/v3/channels": "channels.get(_:)",
-    "GET /youtube/v3/commentThreads": "commentThreads.get(_:)",
-    "GET /youtube/v3/comments": "comments.get(_:)",
-    "GET /youtube/v3/i18nLanguages": "i18nLanguages.get(_:)",
-    "GET /youtube/v3/i18nRegions": "i18nRegions.get(_:)",
-    "GET /youtube/v3/liveBroadcasts": "liveBroadcasts.get(_:)",
-    "GET /youtube/v3/liveChat/messages": "liveChat.messages.get(_:)",
+    "GET /youtube/v3/channelSections": "channelSections.list(_:)",
+    "GET /youtube/v3/channels": "channels.list(_:)",
+    "GET /youtube/v3/commentThreads": "commentThreads.list(_:)",
+    "GET /youtube/v3/comments": "comments.list(_:)",
+    "GET /youtube/v3/i18nLanguages": "i18nLanguages.list(_:)",
+    "GET /youtube/v3/i18nRegions": "i18nRegions.list(_:)",
+    "GET /youtube/v3/liveBroadcasts": "liveBroadcasts.list(_:)",
+    "GET /youtube/v3/liveChat/messages": "liveChat.messages.list(_:)",
     "GET /youtube/v3/liveChat/messages/stream": "liveChat.messages.stream.get(_:)",
-    "GET /youtube/v3/liveChat/moderators": "liveChat.moderators.get(_:)",
-    "GET /youtube/v3/liveStreams": "liveStreams.get(_:)",
-    "GET /youtube/v3/members": "members.get(_:)",
-    "GET /youtube/v3/membershipsLevels": "membershipsLevels.get(_:)",
-    "GET /youtube/v3/playlistImages": "playlistImages.get(_:)",
-    "GET /youtube/v3/playlistItems": "playlistItems.get(_:)",
-    "GET /youtube/v3/playlists": "playlists.get(_:)",
-    "GET /youtube/v3/search": "search.get(_:)",
-    "GET /youtube/v3/subscriptions": "subscriptions.get(_:)",
-    "GET /youtube/v3/superChatEvents": "superChatEvents.get(_:)",
-    "GET /youtube/v3/thirdPartyLinks": "thirdPartyLinks.get(_:)",
-    "GET /youtube/v3/videoAbuseReportReasons": "videoAbuseReportReasons.get(_:)",
-    "GET /youtube/v3/videoCategories": "videoCategories.get(_:)",
+    "GET /youtube/v3/liveChat/moderators": "liveChat.moderators.list(_:)",
+    "GET /youtube/v3/liveStreams": "liveStreams.list(_:)",
+    "GET /youtube/v3/members": "members.list(_:)",
+    "GET /youtube/v3/membershipsLevels": "membershipsLevels.list(_:)",
+    "GET /youtube/v3/playlistImages": "playlistImages.list(_:)",
+    "GET /youtube/v3/playlistItems": "playlistItems.list(_:)",
+    "GET /youtube/v3/playlists": "playlists.list(_:)",
+    "GET /youtube/v3/search": "search.list(_:)",
+    "GET /youtube/v3/subscriptions": "subscriptions.list(_:)",
+    "GET /youtube/v3/superChatEvents": "superChatEvents.list(_:)",
+    "GET /youtube/v3/thirdPartyLinks": "thirdPartyLinks.list(_:)",
+    "GET /youtube/v3/videoAbuseReportReasons": "videoAbuseReportReasons.list(_:)",
+    "GET /youtube/v3/videoCategories": "videoCategories.list(_:)",
     "GET /youtube/v3/videoTrainability": "videoTrainability.get(_:)",
-    "GET /youtube/v3/videos": "videos.get(_:)",
+    "GET /youtube/v3/videos": "videos.list(_:)",
     "GET /youtube/v3/videos/getRating": "videos.getRating.get(_:)",
-    "GET /youtube/v3/videos:batchGetStats": "videosBatchGetStats.get(_:)",
+    "GET /youtube/v3/videos:batchGetStats": "videos.batchGetStats(_:)",
     "POST /upload/youtube/v3/captions": "captions.upload.create(_:_:)",
     "POST /upload/youtube/v3/channelBanners/insert": "channelBanners.insert.upload.create(_:_:)",
     "POST /upload/youtube/v3/playlistImages": "playlistImages.upload.create(_:_:)",

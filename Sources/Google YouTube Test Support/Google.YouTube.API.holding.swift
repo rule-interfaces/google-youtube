@@ -8,7 +8,8 @@
             let rest = Self(answering: Interface::Interface.Unimplemented.Answer<Self> { _ in })
             var api = rest
             api.videos = .init(
-                get: { input throws(Google.YouTube.Failure) in await held.videos(input.query) },
+                batchGetStats: { input throws(Google.YouTube.Failure) in try await rest.videos.batchGetStats(input) },
+                list: { input throws(Google.YouTube.Failure) in await held.videos(input.query) },
                 create: { input throws(Google.YouTube.Failure) in try await rest.videos.create(input) },
                 replace: { input throws(Google.YouTube.Failure) in try await held.replace(input.request) },
                 delete: { input throws(Google.YouTube.Failure) in try await rest.videos.delete(input) },
@@ -18,11 +19,11 @@
                 reportAbuse: rest.videos.reportAbuse
             )
             api.channels = .init(
-                get: { _ throws(Google.YouTube.Failure) in .init(items: [held.channel]) },
+                list: { _ throws(Google.YouTube.Failure) in .init(items: [held.channel]) },
                 replace: { input throws(Google.YouTube.Failure) in try await rest.channels.replace(input) }
             )
             api.commentThreads = .init(
-                get: { input throws(Google.YouTube.Failure) in await held.page(input.query) },
+                list: { input throws(Google.YouTube.Failure) in await held.page(input.query) },
                 create: { input throws(Google.YouTube.Failure) in try await rest.commentThreads.create(input) }
             )
             api.thumbnails = .init(

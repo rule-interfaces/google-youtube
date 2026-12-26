@@ -1,10 +1,6 @@
 public import Google_Identity
 public import IETF_RFC_3986
 
-extension Google {
-    public enum YouTube {}
-}
-
 extension Google.YouTube {
     public static func origin(serving reference: String) -> IETF.RFC.`3986`.URI {
         reference == "/token" || reference.hasPrefix("/token?") ? oauth : data

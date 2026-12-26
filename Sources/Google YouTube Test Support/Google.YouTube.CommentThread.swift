@@ -24,7 +24,7 @@ extension Google.YouTube.CommentThread {
                     snippet: .init(
                         authorChannelId: .init(value: "UC-sam"),
                         authorDisplayName: "Sam",
-                        likeCount: Int64(clamping: Int(clamping: number)),
+                        likeCount: UInt32(clamping: Int(clamping: number)),
                         textOriginal: "Comment \(number)"
                     )
                 ),

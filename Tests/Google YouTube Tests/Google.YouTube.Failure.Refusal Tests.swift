@@ -8,18 +8,10 @@ import IETF_RFC_3986
 import IETF_RFC_9110
 import Testing
 
-extension Google.YouTube.Failure.Refusal {
-    @Suite
-    struct Test {
-        @Suite
-        struct Unit {}
+@Suite
+struct `Google.YouTube.Failure.Refusal Tests` {}
 
-        @Suite
-        struct `Edge Case` {}
-    }
-}
-
-extension Google.YouTube.Failure.Refusal.Test.Unit {
+extension `Google.YouTube.Failure.Refusal Tests` {
     @Test
     func `a thread with no replies has only its comment`() {
         let comment = Google.YouTube.Comment(id: "c", snippet: .init(authorDisplayName: "Sam", textOriginal: "Hi"))
@@ -41,7 +33,7 @@ extension Google.YouTube.Failure.Refusal.Test.Unit {
     }
 }
 
-extension Google.YouTube.Failure.Refusal.Test.`Edge Case` {
+extension `Google.YouTube.Failure.Refusal Tests` {
     @Test
     func `an address with no path has no video`() throws {
         #expect(Google.YouTube.Video.id(in: try IETF.RFC.`3986`.URI("https://youtube.com")) == nil)

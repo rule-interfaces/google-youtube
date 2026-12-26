@@ -1,4 +1,4 @@
-public import Google_Identity
+public import Google_Identity_Test_Support
 public import Google_YouTube
 public import HTTP
 public import HTTP_Router
@@ -6,7 +6,6 @@ public import HTTP_Router_Interface
 public import Interface
 
 extension Google.YouTube.API {
-    @frozen
     public enum Laws {}
 }
 
