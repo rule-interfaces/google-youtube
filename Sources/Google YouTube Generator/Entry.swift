@@ -1,6 +1,9 @@
 #if Generator
+    import Command
     import Google_Discovery_Command
     import OpenAPI_Interface_Command
+    import Process
+    import Process_Current
 #endif
 
 @main enum Entry {
@@ -14,7 +17,8 @@ extension Entry {
                 do throws(Google.Discovery.Command.Failure) {
                     try await discovery.run()
                 } catch {
-                    fatalError("\(error)")
+                    Command.write(error: "Error: \(error)")
+                    Process.Exit.normal(1)
                 }
             }
             await OpenAPI.Generator.Command.main()

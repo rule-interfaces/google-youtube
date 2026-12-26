@@ -32,6 +32,8 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Command", condition: .when(traits: ["Generator"]))]
         ),
+        .package(url: "https://github.com/rule-codes/command", branch: "main"),
+        .package(url: "https://github.com/rule-codes/process", branch: "main"),
         .package(url: "https://github.com/rule-interfaces/google-identity", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/operation", branch: "main", traits: [.defaults, "Walk"]),
@@ -116,6 +118,9 @@ let package = Package(
             dependencies: [
                 .product(name: "Google Discovery Command", package: "google-discovery", condition: .when(traits: ["Generator"])),
                 .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"])),
+                .product(name: "Command", package: "command", condition: .when(traits: ["Generator"])),
+                .product(name: "Process", package: "process", condition: .when(traits: ["Generator"])),
+                .product(name: "Process Current", package: "process", condition: .when(traits: ["Generator"])),
             ]
         ),
         .testTarget(
