@@ -42,7 +42,8 @@ extension Google.YouTube.Holding {
 
 extension Google.YouTube.Holding {
     func videos(_ query: Google.YouTube.API.Videos.Request.GetQuery) -> Google.YouTube.VideoListResponse {
-        .init(items: videos.filter { video in query.id?.contains { $0 == video.id } ?? false })
+        let ids = Set(query.id ?? [])
+        return .init(items: videos.filter { video in video.id.map(ids.contains) ?? false })
     }
 
     func replace(_ request: Google.YouTube.API.Videos.Request.Replace) throws(Google.YouTube.Failure) -> Google.YouTube.Video {
