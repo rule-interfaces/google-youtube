@@ -65,7 +65,7 @@ extension GoogleYouTubeContracts.API.ThirdPartyLinks.Delete: HTTP.Acknowledged {
     public static var route: HTTP.Route<Input> {
         .delete
         "youtube/v3/thirdPartyLinks"
-        HTTP.Query.form(GoogleYouTubeContracts.API.ThirdPartyLinks.Request.DeleteQuery.self)
+        HTTP.Query.form(GoogleYouTubeContracts.API.ThirdPartyLinks.Request.DeleteQuery.self).atLeast(1, "part") { $0.part?.count }
     }
 }
 

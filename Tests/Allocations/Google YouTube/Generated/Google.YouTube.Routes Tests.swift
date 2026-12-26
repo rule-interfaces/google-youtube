@@ -89,7 +89,7 @@
             Self.record("GoogleYouTubeContracts.API.ThirdPartyLinks.List.route", expected: 2) { Benchmark.consume(GoogleYouTubeContracts.API.ThirdPartyLinks.List.route) }
             Self.record("GoogleYouTubeContracts.API.ThirdPartyLinks.Create.route", expected: 2) { Benchmark.consume(GoogleYouTubeContracts.API.ThirdPartyLinks.Create.route) }
             Self.record("GoogleYouTubeContracts.API.ThirdPartyLinks.Replace.route", expected: 2) { Benchmark.consume(GoogleYouTubeContracts.API.ThirdPartyLinks.Replace.route) }
-            Self.record("GoogleYouTubeContracts.API.ThirdPartyLinks.Delete.route", expected: 2) { Benchmark.consume(GoogleYouTubeContracts.API.ThirdPartyLinks.Delete.route) }
+            Self.record("GoogleYouTubeContracts.API.ThirdPartyLinks.Delete.route", expected: 4) { Benchmark.consume(GoogleYouTubeContracts.API.ThirdPartyLinks.Delete.route) }
             Self.record("GoogleYouTubeContracts.API.Thumbnails.Set.Upload.Create.route", expected: 2) { Benchmark.consume(GoogleYouTubeContracts.API.Thumbnails.Set.Upload.Create.route) }
             Self.record("GoogleYouTubeContracts.API.Thumbnails.Set.Create.route", expected: 2) { Benchmark.consume(GoogleYouTubeContracts.API.Thumbnails.Set.Create.route) }
             Self.record("GoogleYouTubeContracts.API.VideoAbuseReportReasons.List.route", expected: 3) { Benchmark.consume(GoogleYouTubeContracts.API.VideoAbuseReportReasons.List.route) }

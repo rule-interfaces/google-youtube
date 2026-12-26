@@ -1,3 +1,4 @@
+public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
@@ -6,12 +7,12 @@ extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
     public struct InvideoTiming: Hashable, Sendable, JSON.Coded {
         @Named("durationMs")
-        public var durationMs: String?
+        public var durationMs: Coder::Coder.Text<UInt64>?
         @Named("offsetMs")
-        public var offsetMs: String?
+        public var offsetMs: Coder::Coder.Text<UInt64>?
         public var type: Google.YouTube.InvideoTiming.TypeValue?
 
-        public init(durationMs: String? = nil, offsetMs: String? = nil, type: Google.YouTube.InvideoTiming.TypeValue? = nil) {
+        public init(durationMs: Coder::Coder.Text<UInt64>? = nil, offsetMs: Coder::Coder.Text<UInt64>? = nil, type: Google.YouTube.InvideoTiming.TypeValue? = nil) {
             self.durationMs = durationMs
             self.offsetMs = offsetMs
             self.type = type

@@ -15,7 +15,7 @@ extension Google.YouTube {
         @Named("isAutoSynced")
         public var isAutoSynced: Bool?
         @Named("isCC")
-        public var isCC: Bool?
+        public var isCc: Bool?
         @Named("isDraft")
         public var isDraft: Bool?
         @Named("isEasyReader")
@@ -36,7 +36,7 @@ extension Google.YouTube {
             audioTrackType: Google.YouTube.CaptionSnippet.AudioTrackType? = nil,
             failureReason: Google.YouTube.CaptionSnippet.FailureReason? = nil,
             isAutoSynced: Bool? = nil,
-            isCC: Bool? = nil,
+            isCc: Bool? = nil,
             isDraft: Bool? = nil,
             isEasyReader: Bool? = nil,
             isLarge: Bool? = nil,
@@ -50,7 +50,7 @@ extension Google.YouTube {
             self.audioTrackType = audioTrackType
             self.failureReason = failureReason
             self.isAutoSynced = isAutoSynced
-            self.isCC = isCC
+            self.isCc = isCc
             self.isDraft = isDraft
             self.isEasyReader = isEasyReader
             self.isLarge = isLarge

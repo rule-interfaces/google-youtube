@@ -1,3 +1,4 @@
+public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
@@ -8,10 +9,14 @@ extension Google.YouTube {
         @Named("configurationIssues")
         public var configurationIssues: [Google.YouTube.LiveStreamConfigurationIssue]?
         @Named("lastUpdateTimeSeconds")
-        public var lastUpdateTimeSeconds: String?
+        public var lastUpdateTimeSeconds: Coder::Coder.Text<UInt64>?
         public var status: Google.YouTube.LiveStreamHealthStatus.Status?
 
-        public init(configurationIssues: [Google.YouTube.LiveStreamConfigurationIssue]? = nil, lastUpdateTimeSeconds: String? = nil, status: Google.YouTube.LiveStreamHealthStatus.Status? = nil) {
+        public init(
+            configurationIssues: [Google.YouTube.LiveStreamConfigurationIssue]? = nil,
+            lastUpdateTimeSeconds: Coder::Coder.Text<UInt64>? = nil,
+            status: Google.YouTube.LiveStreamHealthStatus.Status? = nil
+        ) {
             self.configurationIssues = configurationIssues
             self.lastUpdateTimeSeconds = lastUpdateTimeSeconds
             self.status = status

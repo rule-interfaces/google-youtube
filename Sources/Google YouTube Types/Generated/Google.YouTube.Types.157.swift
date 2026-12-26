@@ -1,3 +1,4 @@
+public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
@@ -8,7 +9,7 @@ extension Google.YouTube {
         @Named("aspectRatio")
         public var aspectRatio: Double?
         @Named("bitrateBps")
-        public var bitrateBps: String?
+        public var bitrateBps: Coder::Coder.Text<UInt64>?
         public var codec: String?
         @Named("frameRateFps")
         public var frameRateFps: Double?
@@ -21,7 +22,7 @@ extension Google.YouTube {
 
         public init(
             aspectRatio: Double? = nil,
-            bitrateBps: String? = nil,
+            bitrateBps: Coder::Coder.Text<UInt64>? = nil,
             codec: String? = nil,
             frameRateFps: Double? = nil,
             heightPixels: UInt32? = nil,

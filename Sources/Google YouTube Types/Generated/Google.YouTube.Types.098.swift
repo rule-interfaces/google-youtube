@@ -15,7 +15,7 @@ extension Google.YouTube {
         @Named("actualStartTime")
         public var actualStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("concurrentViewers")
-        public var concurrentViewers: String?
+        public var concurrentViewers: Coder::Coder.Text<UInt64>?
         @Named("scheduledEndTime")
         public var scheduledEndTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("scheduledStartTime")
@@ -25,7 +25,7 @@ extension Google.YouTube {
             activeLiveChatId: String? = nil,
             actualEndTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             actualStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            concurrentViewers: String? = nil,
+            concurrentViewers: Coder::Coder.Text<UInt64>? = nil,
             scheduledEndTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             scheduledStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {

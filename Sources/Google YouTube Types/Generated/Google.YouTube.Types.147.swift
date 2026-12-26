@@ -9,7 +9,7 @@ extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ChannelToAffiliateProgramLinkDetails: Hashable, Sendable, JSON.Coded {
         @Named("merchantId")
-        public var merchantId: String?
+        public var merchantId: Coder::Coder.Text<UInt64>?
         @Named("programStatus")
         public var programStatus: Google.YouTube.ChannelToAffiliateProgramLinkDetails.ProgramStatus?
         @Named("statusUpdateReason")
@@ -18,7 +18,7 @@ extension Google.YouTube {
         public var statusUpdateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(
-            merchantId: String? = nil,
+            merchantId: Coder::Coder.Text<UInt64>? = nil,
             programStatus: Google.YouTube.ChannelToAffiliateProgramLinkDetails.ProgramStatus? = nil,
             statusUpdateReason: String? = nil,
             statusUpdateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil

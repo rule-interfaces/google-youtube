@@ -1,3 +1,4 @@
+public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
@@ -6,13 +7,17 @@ extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
     public struct LiveChatUserBannedMessageDetails: Hashable, Sendable, JSON.Coded {
         @Named("banDurationSeconds")
-        public var banDurationSeconds: String?
+        public var banDurationSeconds: Coder::Coder.Text<UInt64>?
         @Named("banType")
         public var banType: Google.YouTube.LiveChatUserBannedMessageDetails.BanType?
         @Named("bannedUserDetails")
         public var bannedUserDetails: Google.YouTube.ChannelProfileDetails?
 
-        public init(banDurationSeconds: String? = nil, banType: Google.YouTube.LiveChatUserBannedMessageDetails.BanType? = nil, bannedUserDetails: Google.YouTube.ChannelProfileDetails? = nil) {
+        public init(
+            banDurationSeconds: Coder::Coder.Text<UInt64>? = nil,
+            banType: Google.YouTube.LiveChatUserBannedMessageDetails.BanType? = nil,
+            bannedUserDetails: Google.YouTube.ChannelProfileDetails? = nil
+        ) {
             self.banDurationSeconds = banDurationSeconds
             self.banType = banType
             self.bannedUserDetails = bannedUserDetails

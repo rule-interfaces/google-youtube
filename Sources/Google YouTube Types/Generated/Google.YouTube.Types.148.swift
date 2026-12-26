@@ -1,3 +1,4 @@
+public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
@@ -10,7 +11,7 @@ extension Google.YouTube {
         @Named("merchantAffiliateProgramDetails")
         public var merchantAffiliateProgramDetails: Google.YouTube.ChannelToStoreLinkDetailsMerchantAffiliateProgramDetails?
         @Named("merchantId")
-        public var merchantId: String?
+        public var merchantId: Coder::Coder.Text<UInt64>?
         @Named("storeName")
         public var storeName: String?
         @Named("storeUrl")
@@ -19,7 +20,7 @@ extension Google.YouTube {
         public init(
             billingDetails: Google.YouTube.ChannelToStoreLinkDetailsBillingDetails? = nil,
             merchantAffiliateProgramDetails: Google.YouTube.ChannelToStoreLinkDetailsMerchantAffiliateProgramDetails? = nil,
-            merchantId: String? = nil,
+            merchantId: Coder::Coder.Text<UInt64>? = nil,
             storeName: String? = nil,
             storeUrl: String? = nil
         ) {

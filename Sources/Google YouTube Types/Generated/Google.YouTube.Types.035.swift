@@ -15,7 +15,7 @@ extension Google.YouTube {
         @Named("insertionOffsetTimeMs")
         public var insertionOffsetTimeMs: Coder::Coder.Text<Int64>?
         @Named("walltimeMs")
-        public var walltimeMs: String?
+        public var walltimeMs: Coder::Coder.Text<UInt64>?
 
         public init(
             cueType: Google.YouTube.Cuepoint.CueType? = nil,
@@ -23,7 +23,7 @@ extension Google.YouTube {
             etag: String? = nil,
             id: String? = nil,
             insertionOffsetTimeMs: Coder::Coder.Text<Int64>? = nil,
-            walltimeMs: String? = nil
+            walltimeMs: Coder::Coder.Text<UInt64>? = nil
         ) {
             self.cueType = cueType
             self.durationSecs = durationSecs

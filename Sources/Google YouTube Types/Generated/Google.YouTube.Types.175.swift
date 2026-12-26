@@ -9,7 +9,7 @@ extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
     public struct SuperChatEventSnippet: Hashable, Sendable, JSON.Coded {
         @Named("amountMicros")
-        public var amountMicros: String?
+        public var amountMicros: Coder::Coder.Text<UInt64>?
         @Named("channelId")
         public var channelId: String?
         @Named("commentText")
@@ -29,7 +29,7 @@ extension Google.YouTube {
         public var supporterDetails: Google.YouTube.ChannelProfileDetails?
 
         public init(
-            amountMicros: String? = nil,
+            amountMicros: Coder::Coder.Text<UInt64>? = nil,
             channelId: String? = nil,
             commentText: String? = nil,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,

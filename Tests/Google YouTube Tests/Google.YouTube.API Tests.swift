@@ -1,5 +1,6 @@
 import Byte
 import Cardinal
+import Coder
 import Google_Identity
 import Google_Identity_Test_Support
 import Google_YouTube
@@ -163,7 +164,8 @@ extension `Google.YouTube.API Tests` {
     @Test
     func `a count is a string in the description, as YouTube writes it`() throws {
         let statistics = try Google.YouTube.VideoStatistics.coder.parse(json: .object([("viewCount", .string("18446744073709551615"))]))
-        #expect(statistics.viewCount == "18446744073709551615")
+        #expect(statistics.viewCount?.text == "18446744073709551615")
+        #expect(statistics.viewCount?.value == UInt64.max)
     }
 
     @Test

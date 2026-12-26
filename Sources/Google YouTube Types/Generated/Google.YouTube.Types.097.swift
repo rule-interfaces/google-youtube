@@ -1,3 +1,4 @@
+public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
@@ -8,16 +9,16 @@ extension Google.YouTube {
         @Named("audioStreams")
         public var audioStreams: [Google.YouTube.VideoFileDetailsAudioStream]?
         @Named("bitrateBps")
-        public var bitrateBps: String?
+        public var bitrateBps: Coder::Coder.Text<UInt64>?
         public var container: String?
         @Named("creationTime")
         public var creationTime: String?
         @Named("durationMs")
-        public var durationMs: String?
+        public var durationMs: Coder::Coder.Text<UInt64>?
         @Named("fileName")
         public var fileName: String?
         @Named("fileSize")
-        public var fileSize: String?
+        public var fileSize: Coder::Coder.Text<UInt64>?
         @Named("fileType")
         public var fileType: Google.YouTube.VideoFileDetails.FileType?
         @Named("videoStreams")
@@ -25,12 +26,12 @@ extension Google.YouTube {
 
         public init(
             audioStreams: [Google.YouTube.VideoFileDetailsAudioStream]? = nil,
-            bitrateBps: String? = nil,
+            bitrateBps: Coder::Coder.Text<UInt64>? = nil,
             container: String? = nil,
             creationTime: String? = nil,
-            durationMs: String? = nil,
+            durationMs: Coder::Coder.Text<UInt64>? = nil,
             fileName: String? = nil,
-            fileSize: String? = nil,
+            fileSize: Coder::Coder.Text<UInt64>? = nil,
             fileType: Google.YouTube.VideoFileDetails.FileType? = nil,
             videoStreams: [Google.YouTube.VideoFileDetailsVideoStream]? = nil
         ) {
