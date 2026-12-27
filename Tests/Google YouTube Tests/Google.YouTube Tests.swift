@@ -42,6 +42,8 @@
             let uploads = Google.YouTube.Uploads(over: Google.YouTube.client(over: network))
             let upload = try await uploads.start(.init(title: "T", description: "D"), size: 1, type: "video/mp4", access: access)
             _ = try await uploads.send(upload, range: .status(size: 1), bytes: [])
+            let keyed = Google.YouTube.API(over: Google.YouTube.client(over: network, key: "key-1"))
+            _ = try await keyed.videos.list(.init(part: ["status"], id: ["video-1"]))
 
             #expect(asked.withLock { $0.map { $0.headers[.authorization].first?.text } }[1] == "Bearer access-invented")
             let targets = asked.withLock { $0.map(\.target.reference) }
@@ -51,6 +53,7 @@
                     "https://www.googleapis.com/youtube/v3/videos?part=status&id=video-1",
                     "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                     "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&upload_id=1",
+                    "https://www.googleapis.com/youtube/v3/videos?part=status&id=video-1&key=key-1",
                 ]
             )
         }

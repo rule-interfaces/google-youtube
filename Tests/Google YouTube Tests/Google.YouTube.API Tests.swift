@@ -9,6 +9,7 @@ import HTTP
 import HTTP_Router
 import HTTP_Router_Interface
 import IETF_RFC_3986
+import IETF_RFC_5646
 import IETF_RFC_6750
 import IETF_RFC_9110
 import Interface
@@ -208,6 +209,23 @@ extension `Google.YouTube.API Tests` {
     ])
     func `a video's id is found in each form of its address`(address: String, id: String) throws {
         #expect(Google.YouTube.Video.id(in: try IETF.RFC.`3986`.URI(address)) == id)
+    }
+
+    @Test
+    func `a video created in a language names it for the text and the sound`() throws {
+        let create = Google.YouTube.API.Videos.Request.Create(title: "T", description: "D", language: try IETF.RFC.`5646`.Tag("de"))
+
+        #expect(create.snippet?.defaultLanguage == "de")
+        #expect(create.snippet?.defaultAudioLanguage == "de")
+    }
+
+    @Test
+    func `an ended upload is answered with its video, and the answer reads back`() throws {
+        let done = Google.YouTube.Upload.Progress.done(.invented(1))
+        var response = HTTP.Router.Response(status: .ok)
+        try Google.YouTube.Upload.Progress.reply.serialize(done, into: &response)
+
+        #expect(try Google.YouTube.Upload.Progress.reply.parse(&response) == done)
     }
 
     @Test
