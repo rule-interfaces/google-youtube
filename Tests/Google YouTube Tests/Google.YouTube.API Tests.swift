@@ -316,4 +316,16 @@ extension `Google.YouTube.API Tests` {
 
         #expect(recording.calls == [.videos(.list(.init(part: ["status"], id: [Test.video])))])
     }
+
+    @Test
+    func `a delete of third party links with an empty list of parts is refused before it is sent`() async {
+        let youtube = Google.YouTube.API(sending: { _ in
+            Issue.record("YouTube was asked")
+            return HTTP.Router.Response(status: .ok, content: [])
+        })
+
+        await #expect(throws: Google.YouTube.Failure.unreadable) {
+            try await youtube.thirdPartyLinks.delete(.init(linkingToken: "token", type: .channelToStoreLink, part: []))
+        }
+    }
 }
