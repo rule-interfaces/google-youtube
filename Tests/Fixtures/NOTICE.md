@@ -1,14 +1,12 @@
 # Notice
 
-`discovery.json` in this folder is a copy of `discoveries/youtube.v3.json` in
-https://github.com/googleapis/discovery-artifact-manager at commit
-`74974bffca749de796f2156a42beba36873053a6` (committed 23 December 2026,
-revision 20261204), fetched on 25 December 2026. It is licensed under the
-Apache License 2.0, the text of which is in `LICENSE`, unchanged from that
-commit.
+`discovery.json` in this folder is a copy of `discoveries/youtube.v3.json` on `master` of
+https://github.com/googleapis/discovery-artifact-manager. It is licensed under the Apache License 2.0, the text of
+which is in `LICENSE`, unchanged from `LICENSE` there.
 
-The file was not changed: it is byte-identical to the vendor's file at that
-commit. The vendor repository has no NOTICE file, so none is copied here.
+The weekly update (`.github/workflows/update.yml`) copies it again, from the address in `source.json`, so the history
+of the file says when its copy was made; the update stops when the licence text changes. The file is not changed by us.
+The vendor repository has no NOTICE file, so none is copied here.
 
 `openapi.json` in this folder is made from `discovery.json` by
 [rule-codes/google-discovery](https://github.com/rule-codes/google-discovery).

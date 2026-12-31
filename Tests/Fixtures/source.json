@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/master/discoveries/youtube.v3.json",
+    "file": "Tests/Fixtures/discovery.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/googleapis/discovery-artifact-manager/master/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
