@@ -4,12 +4,13 @@ public import Interface
 
 extension GoogleYouTubeContracts.API {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Watermarks: Watermarks.Interface, Sendable {
+    public struct LiveChat: LiveChat.Interface, Sendable {
         public protocol Interface {
-            var set: GoogleYouTubeContracts.API.Watermarks.Set { get }
-            var unset: GoogleYouTubeContracts.API.Watermarks.Unset { get }
+            var bans: GoogleYouTubeContracts.API.LiveChat.Bans { get }
+            var messages: GoogleYouTubeContracts.API.LiveChat.Messages { get }
+            var moderators: GoogleYouTubeContracts.API.LiveChat.Moderators { get }
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.Watermarks: HTTP.Interface {}
+extension GoogleYouTubeContracts.API.LiveChat: HTTP.Interface {}

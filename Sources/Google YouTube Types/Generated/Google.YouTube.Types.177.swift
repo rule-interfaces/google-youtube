@@ -1,25 +1,53 @@
+public import Coder
+import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChannelToStoreLinkDetailsMerchantAffiliateProgramDetails: Hashable, Sendable, JSON.Coded {
-        public var status: Google.YouTube.ChannelToStoreLinkDetailsMerchantAffiliateProgramDetails.Status?
+    public struct SearchResultSnippet: Hashable, Sendable, JSON.Coded {
+        @Named("channelId")
+        public var channelId: String?
+        @Named("channelTitle")
+        public var channelTitle: String?
+        public var description: String?
+        @Named("liveBroadcastContent")
+        public var liveBroadcastContent: Google.YouTube.SearchResultSnippet.LiveBroadcastContent?
+        @Named("publishedAt")
+        public var publishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var thumbnails: Google.YouTube.ThumbnailDetails?
+        public var title: String?
 
-        public init(status: Google.YouTube.ChannelToStoreLinkDetailsMerchantAffiliateProgramDetails.Status? = nil) {
-            self.status = status
+        public init(
+            channelId: String? = nil,
+            channelTitle: String? = nil,
+            description: String? = nil,
+            liveBroadcastContent: Google.YouTube.SearchResultSnippet.LiveBroadcastContent? = nil,
+            publishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            thumbnails: Google.YouTube.ThumbnailDetails? = nil,
+            title: String? = nil
+        ) {
+            self.channelId = channelId
+            self.channelTitle = channelTitle
+            self.description = description
+            self.liveBroadcastContent = liveBroadcastContent
+            self.publishedAt = publishedAt
+            self.thumbnails = thumbnails
+            self.title = title
         }
     }
 }
 
-extension Google.YouTube.ChannelToStoreLinkDetailsMerchantAffiliateProgramDetails.Status {
+extension Google.YouTube.SearchResultSnippet.LiveBroadcastContent {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "merchantAffiliateProgramStatusUnspecified": .merchantAffiliateProgramStatusUnspecified
-            case "merchantAffiliateProgramStatusEligible": .merchantAffiliateProgramStatusEligible
-            case "merchantAffiliateProgramStatusActive": .merchantAffiliateProgramStatusActive
-            case "merchantAffiliateProgramStatusPaused": .merchantAffiliateProgramStatusPaused
+            case "none": .none
+            case "upcoming": .upcoming
+            case "live": .live
+            case "completed": .completed
             default: .other(rawValue)
             }
     }
@@ -28,21 +56,21 @@ extension Google.YouTube.ChannelToStoreLinkDetailsMerchantAffiliateProgramDetail
 
     public var description: String {
         switch self {
-        case .merchantAffiliateProgramStatusUnspecified: "merchantAffiliateProgramStatusUnspecified"
-        case .merchantAffiliateProgramStatusEligible: "merchantAffiliateProgramStatusEligible"
-        case .merchantAffiliateProgramStatusActive: "merchantAffiliateProgramStatusActive"
-        case .merchantAffiliateProgramStatusPaused: "merchantAffiliateProgramStatusPaused"
+        case .none: "none"
+        case .upcoming: "upcoming"
+        case .live: "live"
+        case .completed: "completed"
         case .other(let value): value
         }
     }
 }
 
-extension Google.YouTube.ChannelToStoreLinkDetailsMerchantAffiliateProgramDetails {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case merchantAffiliateProgramStatusUnspecified
-        case merchantAffiliateProgramStatusEligible
-        case merchantAffiliateProgramStatusActive
-        case merchantAffiliateProgramStatusPaused
+extension Google.YouTube.SearchResultSnippet {
+    public enum LiveBroadcastContent: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case none
+        case upcoming
+        case live
+        case completed
         case other(String)
     }
 }

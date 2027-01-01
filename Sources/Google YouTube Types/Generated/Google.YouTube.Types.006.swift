@@ -4,21 +4,18 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CaptionListResponse: Hashable, Sendable, JSON.Coded {
-        public var etag: String?
-        @Named("eventId")
-        public var eventId: String?
-        public var items: [Google.YouTube.Caption]?
-        public var kind: String?
-        @Named("visitorId")
-        public var visitorId: String?
+    public struct PlaylistImageSnippet: Hashable, Sendable, JSON.Coded {
+        public var height: Int32?
+        @Named("playlistId")
+        public var playlistId: String?
+        public var type: String?
+        public var width: Int32?
 
-        public init(etag: String? = nil, eventId: String? = nil, items: [Google.YouTube.Caption]? = nil, kind: String? = nil, visitorId: String? = nil) {
-            self.etag = etag
-            self.eventId = eventId
-            self.items = items
-            self.kind = kind
-            self.visitorId = visitorId
+        public init(height: Int32? = nil, playlistId: String? = nil, type: String? = nil, width: Int32? = nil) {
+            self.height = height
+            self.playlistId = playlistId
+            self.type = type
+            self.width = width
         }
     }
 }

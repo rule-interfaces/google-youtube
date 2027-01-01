@@ -3,171 +3,301 @@ public import Form
 public import Form_Macros
 public import Google_YouTube_Types
 public import HTTP
-import HTTP_Router_Form
+public import HTTP_Router
+public import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
+import HTTP_Router_JSON
+public import HTTP_Router_Reply
+public import IETF_RFC_9110
 public import Interface
 public import JSON
 public import JSON_Macros
 
-extension GoogleYouTubeContracts.API {
+extension GoogleYouTubeContracts.API.PlaylistImages {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Channels: Channels.Interface, Sendable {
+    public struct Resumable: Resumable.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: GoogleYouTubeContracts.API.Channels.Request.ListQuery) async throws(Google.YouTube.Failure) -> Google.YouTube.ChannelListResponse
+            func create(
+                _ query: GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.CreateQuery,
+                _ headers: GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.CreateHeaders,
+                _ request: GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.Create
+            ) async throws(Google.YouTube.Failure) -> HTTP.Reply.Message<GoogleYouTubeContracts.API.PlaylistImages.Resumable.Reply.CreateHeaders, HTTP.Reply.Nothing>
             func replace(
-                _ query: GoogleYouTubeContracts.API.Channels.Request.ReplaceQuery,
-                _ request: GoogleYouTubeContracts.API.Channels.Request.Replace
-            ) async throws(Google.YouTube.Failure) -> Google.YouTube.Channel
+                _ query: GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.ReplaceQuery,
+                _ headers: GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.ReplaceHeaders,
+                _ request: GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.Replace
+            ) async throws(Google.YouTube.Failure) -> HTTP.Reply.Message<GoogleYouTubeContracts.API.PlaylistImages.Resumable.Reply.ReplaceHeaders, HTTP.Reply.Nothing>
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.Channels: HTTP.Interface {}
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable: HTTP.Interface {}
 
-extension GoogleYouTubeContracts.API.Channels.List: HTTP.Operation {
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "youtube/v3/channels"
-        HTTP.Query.form(GoogleYouTubeContracts.API.Channels.Request.ListQuery.self)
+        .post
+        "resumable/upload/youtube/v3/playlistImages"
+        HTTP.Query.Pair("uploadType", "resumable")
+        HTTP.Query.form(GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.CreateQuery.self)
+        HTTP.Header.record(GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.CreateHeaders.self)
+        HTTP.Body.json(GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.Create.self)
+    }
+
+    public static var reply:
+        HTTP.Reply.Answer<
+            HTTP.Reply.Parts<HTTP.Header.Form<HTTP.Router.Response, GoogleYouTubeContracts.API.PlaylistImages.Resumable.Reply.CreateHeaders>, HTTP.Reply.Nothing>,
+            Google.YouTube.Failure.Refusal
+        >
+    {
+        .init(HTTP.Reply.Parts(HTTP.Header.reply(GoogleYouTubeContracts.API.PlaylistImages.Resumable.Reply.CreateHeaders.self), HTTP.Reply.Nothing()), or: Google.YouTube.Failure.refusal)
     }
 }
 
-extension GoogleYouTubeContracts.API.Channels.Replace: HTTP.Operation {
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Replace: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "youtube/v3/channels"
-        HTTP.Query.form(GoogleYouTubeContracts.API.Channels.Request.ReplaceQuery.self)
-        HTTP.Body.json(GoogleYouTubeContracts.API.Channels.Request.Replace.self)
+        "resumable/upload/youtube/v3/playlistImages"
+        HTTP.Query.Pair("uploadType", "resumable")
+        HTTP.Query.form(GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.ReplaceQuery.self)
+        HTTP.Header.record(GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.ReplaceHeaders.self)
+        HTTP.Body.json(GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.Replace.self)
+    }
+
+    public static var reply:
+        HTTP.Reply.Answer<
+            HTTP.Reply.Parts<HTTP.Header.Form<HTTP.Router.Response, GoogleYouTubeContracts.API.PlaylistImages.Resumable.Reply.ReplaceHeaders>, HTTP.Reply.Nothing>,
+            Google.YouTube.Failure.Refusal
+        >
+    {
+        .init(HTTP.Reply.Parts(HTTP.Header.reply(GoogleYouTubeContracts.API.PlaylistImages.Resumable.Reply.ReplaceHeaders.self), HTTP.Reply.Nothing()), or: Google.YouTube.Failure.refusal)
     }
 }
 
-extension GoogleYouTubeContracts.API.Channels {
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable {
     public enum Request {}
 }
 
-extension GoogleYouTubeContracts.API.Channels.Request {
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var part: [String]
-        @Named("categoryId")
-        public var categoryId: String?
-        @Named("forHandle")
-        public var forHandle: String?
-        @Named("forUsername")
-        public var forUsername: String?
-        public var hl: String?
-        public var id: [String]?
-        @Named("managedByMe")
-        public var managedByMe: Bool?
-        @Named("maxResults")
-        public var maxResults: UInt32?
-        public var mine: Bool?
-        @Named("mySubscribers")
-        public var mySubscribers: Bool?
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("onBehalfOfContentOwner")
         public var onBehalfOfContentOwner: String?
-        @Named("pageToken")
-        public var pageToken: String?
+        @Named("onBehalfOfContentOwnerChannel")
+        public var onBehalfOfContentOwnerChannel: String?
+        public var part: [String]?
+        public var fields: String?
 
-        public init(
-            part: [String],
-            categoryId: String? = nil,
-            forHandle: String? = nil,
-            forUsername: String? = nil,
-            hl: String? = nil,
-            id: [String]? = nil,
-            managedByMe: Bool? = nil,
-            maxResults: UInt32? = nil,
-            mine: Bool? = nil,
-            mySubscribers: Bool? = nil,
-            onBehalfOfContentOwner: String? = nil,
-            pageToken: String? = nil
-        ) {
-            self.part = part
-            self.categoryId = categoryId
-            self.forHandle = forHandle
-            self.forUsername = forUsername
-            self.hl = hl
-            self.id = id
-            self.managedByMe = managedByMe
-            self.maxResults = maxResults
-            self.mine = mine
-            self.mySubscribers = mySubscribers
+        public init(onBehalfOfContentOwner: String? = nil, onBehalfOfContentOwnerChannel: String? = nil, part: [String]? = nil, fields: String? = nil) {
             self.onBehalfOfContentOwner = onBehalfOfContentOwner
-            self.pageToken = pageToken
+            self.onBehalfOfContentOwnerChannel = onBehalfOfContentOwnerChannel
+            self.part = part
+            self.fields = fields
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.Channels.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
-        public var part: [String]
-        @Named("onBehalfOfContentOwner")
-        public var onBehalfOfContentOwner: String?
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
+        public var xUploadContentType: String?
+        public var xUploadContentLength: Int64?
 
-        public init(part: [String], onBehalfOfContentOwner: String? = nil) {
-            self.part = part
-            self.onBehalfOfContentOwner = onBehalfOfContentOwner
+        public init(xUploadContentType: String? = nil, xUploadContentLength: Int64? = nil) {
+            self.xUploadContentType = xUploadContentType
+            self.xUploadContentLength = xUploadContentLength
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.Channels.Request {
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        @Named("auditDetails")
-        public var auditDetails: Google.YouTube.ChannelAuditDetails?
-        @Named("brandingSettings")
-        public var brandingSettings: Google.YouTube.ChannelBrandingSettings?
-        @Named("contentDetails")
-        public var contentDetails: Google.YouTube.ChannelContentDetails?
-        @Named("contentOwnerDetails")
-        public var contentOwnerDetails: Google.YouTube.ChannelContentOwnerDetails?
-        @Named("conversionPings")
-        public var conversionPings: Google.YouTube.ChannelConversionPings?
-        public var etag: String?
+    public struct Create: Hashable, Sendable, JSON.Coded {
         public var id: String?
         public var kind: String?
-        public var localizations: [String: Google.YouTube.ChannelLocalization]?
-        public var snippet: Google.YouTube.ChannelSnippet?
-        public var statistics: Google.YouTube.ChannelStatistics?
-        public var status: Google.YouTube.ChannelStatus?
-        @Named("topicDetails")
-        public var topicDetails: Google.YouTube.ChannelTopicDetails?
+        public var snippet: Google.YouTube.PlaylistImageSnippet?
 
-        public init(
-            auditDetails: Google.YouTube.ChannelAuditDetails? = nil,
-            brandingSettings: Google.YouTube.ChannelBrandingSettings? = nil,
-            contentDetails: Google.YouTube.ChannelContentDetails? = nil,
-            contentOwnerDetails: Google.YouTube.ChannelContentOwnerDetails? = nil,
-            conversionPings: Google.YouTube.ChannelConversionPings? = nil,
-            etag: String? = nil,
-            id: String? = nil,
-            kind: String? = nil,
-            localizations: [String: Google.YouTube.ChannelLocalization]? = nil,
-            snippet: Google.YouTube.ChannelSnippet? = nil,
-            statistics: Google.YouTube.ChannelStatistics? = nil,
-            status: Google.YouTube.ChannelStatus? = nil,
-            topicDetails: Google.YouTube.ChannelTopicDetails? = nil
-        ) {
-            self.auditDetails = auditDetails
-            self.brandingSettings = brandingSettings
-            self.contentDetails = contentDetails
-            self.contentOwnerDetails = contentOwnerDetails
-            self.conversionPings = conversionPings
-            self.etag = etag
+        public init(id: String? = nil, kind: String? = nil, snippet: Google.YouTube.PlaylistImageSnippet? = nil) {
             self.id = id
             self.kind = kind
-            self.localizations = localizations
             self.snippet = snippet
-            self.statistics = statistics
-            self.status = status
-            self.topicDetails = topicDetails
+        }
+    }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        @Named("onBehalfOfContentOwner")
+        public var onBehalfOfContentOwner: String?
+        public var part: [String]?
+        public var fields: String?
+
+        public init(onBehalfOfContentOwner: String? = nil, part: [String]? = nil, fields: String? = nil) {
+            self.onBehalfOfContentOwner = onBehalfOfContentOwner
+            self.part = part
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
+        public var xUploadContentType: String?
+        public var xUploadContentLength: Int64?
+
+        public init(xUploadContentType: String? = nil, xUploadContentLength: Int64? = nil) {
+            self.xUploadContentType = xUploadContentType
+            self.xUploadContentLength = xUploadContentLength
+        }
+    }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var kind: String?
+        public var snippet: Google.YouTube.PlaylistImageSnippet?
+
+        public init(id: String? = nil, kind: String? = nil, snippet: Google.YouTube.PlaylistImageSnippet? = nil) {
+            self.id = id
+            self.kind = kind
+            self.snippet = snippet
+        }
+    }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable {
+    public enum Reply {}
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Reply {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
+        public var location: String
+
+        public init(location: String) {
+            self.location = location
+        }
+    }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Reply {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
+        public var location: String
+
+        public init(location: String) {
+            self.location = location
+        }
+    }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.CreateHeaders {
+    public static var names: [String] { ["X-Upload-Content-Type", "X-Upload-Content-Length"] }
+    public static var lists: [String] { [] }
+    public static var prefixes: [String] { [] }
+
+    public init(values: Values, prefixed: [String: [String: String]]) {
+        self.init(xUploadContentType: values.xUploadContentType, xUploadContentLength: values.xUploadContentLength)
+    }
+
+    public var values: Values { .init(xUploadContentType: xUploadContentType, xUploadContentLength: xUploadContentLength) }
+
+    public var prefixed: [String: [String: String]] { [:] }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.CreateHeaders {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        @Named("X-Upload-Content-Type")
+        public var xUploadContentType: String?
+        @Named("X-Upload-Content-Length")
+        public var xUploadContentLength: Int64?
+
+        public init(xUploadContentType: String? = nil, xUploadContentLength: Int64? = nil) {
+            self.xUploadContentType = xUploadContentType
+            self.xUploadContentLength = xUploadContentLength
+        }
+    }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Reply.CreateHeaders {
+    public static var names: [String] { ["Location"] }
+    public static var lists: [String] { [] }
+    public static var prefixes: [String] { [] }
+
+    public init(values: Values, prefixed: [String: [String: String]]) {
+        self.init(location: values.location)
+    }
+
+    public var values: Values { .init(location: location) }
+
+    public var prefixed: [String: [String: String]] { [:] }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Reply.CreateHeaders {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        @Named("Location")
+        public var location: String
+
+        public init(location: String) {
+            self.location = location
+        }
+    }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.ReplaceHeaders {
+    public static var names: [String] { ["X-Upload-Content-Type", "X-Upload-Content-Length"] }
+    public static var lists: [String] { [] }
+    public static var prefixes: [String] { [] }
+
+    public init(values: Values, prefixed: [String: [String: String]]) {
+        self.init(xUploadContentType: values.xUploadContentType, xUploadContentLength: values.xUploadContentLength)
+    }
+
+    public var values: Values { .init(xUploadContentType: xUploadContentType, xUploadContentLength: xUploadContentLength) }
+
+    public var prefixed: [String: [String: String]] { [:] }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Request.ReplaceHeaders {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        @Named("X-Upload-Content-Type")
+        public var xUploadContentType: String?
+        @Named("X-Upload-Content-Length")
+        public var xUploadContentLength: Int64?
+
+        public init(xUploadContentType: String? = nil, xUploadContentLength: Int64? = nil) {
+            self.xUploadContentType = xUploadContentType
+            self.xUploadContentLength = xUploadContentLength
+        }
+    }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Reply.ReplaceHeaders {
+    public static var names: [String] { ["Location"] }
+    public static var lists: [String] { [] }
+    public static var prefixes: [String] { [] }
+
+    public init(values: Values, prefixed: [String: [String: String]]) {
+        self.init(location: values.location)
+    }
+
+    public var values: Values { .init(location: location) }
+
+    public var prefixed: [String: [String: String]] { [:] }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Resumable.Reply.ReplaceHeaders {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        @Named("Location")
+        public var location: String
+
+        public init(location: String) {
+            self.location = location
         }
     }
 }

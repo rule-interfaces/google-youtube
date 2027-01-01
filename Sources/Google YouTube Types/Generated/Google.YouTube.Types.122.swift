@@ -1,19 +1,17 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct I18nRegion: Hashable, Sendable, JSON.Coded {
-        public var etag: String?
-        public var id: String?
-        public var kind: String?
-        public var snippet: Google.YouTube.I18nRegionSnippet?
+    public struct VideoSuggestionsTagSuggestion: Hashable, Sendable, JSON.Coded {
+        @Named("categoryRestricts")
+        public var categoryRestricts: [String]?
+        public var tag: String?
 
-        public init(etag: String? = nil, id: String? = nil, kind: String? = nil, snippet: Google.YouTube.I18nRegionSnippet? = nil) {
-            self.etag = etag
-            self.id = id
-            self.kind = kind
-            self.snippet = snippet
+        public init(categoryRestricts: [String]? = nil, tag: String? = nil) {
+            self.categoryRestricts = categoryRestricts
+            self.tag = tag
         }
     }
 }

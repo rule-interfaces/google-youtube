@@ -8,53 +8,65 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension GoogleYouTubeContracts.API.LiveChat.Messages {
+extension GoogleYouTubeContracts.API {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Stream: Stream.Interface, Sendable {
+    public struct AbuseReports: AbuseReports.Interface, Sendable {
         public protocol Interface {
-            func get(_ query: GoogleYouTubeContracts.API.LiveChat.Messages.Stream.Request.GetQuery) async throws(Google.YouTube.Failure) -> Google.YouTube.LiveChatMessageListResponse
+            func create(
+                _ query: GoogleYouTubeContracts.API.AbuseReports.Request.CreateQuery,
+                _ request: GoogleYouTubeContracts.API.AbuseReports.Request.Create
+            ) async throws(Google.YouTube.Failure) -> Google.YouTube.AbuseReport
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.LiveChat.Messages.Stream: HTTP.Interface {}
+extension GoogleYouTubeContracts.API.AbuseReports: HTTP.Interface {}
 
-extension GoogleYouTubeContracts.API.LiveChat.Messages.Stream.Get: HTTP.Operation {
+extension GoogleYouTubeContracts.API.AbuseReports.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "youtube/v3/liveChat/messages/stream"
-        HTTP.Query.form(GoogleYouTubeContracts.API.LiveChat.Messages.Stream.Request.GetQuery.self)
+        .post
+        "youtube/v3/abuseReports"
+        HTTP.Query.form(GoogleYouTubeContracts.API.AbuseReports.Request.CreateQuery.self)
+        HTTP.Body.json(GoogleYouTubeContracts.API.AbuseReports.Request.Create.self)
     }
 }
 
-extension GoogleYouTubeContracts.API.LiveChat.Messages.Stream {
+extension GoogleYouTubeContracts.API.AbuseReports {
     public enum Request {}
 }
 
-extension GoogleYouTubeContracts.API.LiveChat.Messages.Stream.Request {
+extension GoogleYouTubeContracts.API.AbuseReports.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var hl: String?
-        @Named("liveChatId")
-        public var liveChatId: String?
-        @Named("maxResults")
-        public var maxResults: UInt32?
-        @Named("pageToken")
-        public var pageToken: String?
-        public var part: [String]?
-        @Named("profileImageSize")
-        public var profileImageSize: UInt32?
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var part: [String]
+        public var fields: String?
 
-        public init(hl: String? = nil, liveChatId: String? = nil, maxResults: UInt32? = nil, pageToken: String? = nil, part: [String]? = nil, profileImageSize: UInt32? = nil) {
-            self.hl = hl
-            self.liveChatId = liveChatId
-            self.maxResults = maxResults
-            self.pageToken = pageToken
+        public init(part: [String], fields: String? = nil) {
             self.part = part
-            self.profileImageSize = profileImageSize
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleYouTubeContracts.API.AbuseReports.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        @Named("abuseTypes")
+        public var abuseTypes: [Google.YouTube.AbuseType]?
+        public var description: String?
+        @Named("relatedEntities")
+        public var relatedEntities: [Google.YouTube.RelatedEntity]?
+        public var subject: Google.YouTube.Entity?
+
+        public init(abuseTypes: [Google.YouTube.AbuseType]? = nil, description: String? = nil, relatedEntities: [Google.YouTube.RelatedEntity]? = nil, subject: Google.YouTube.Entity? = nil) {
+            self.abuseTypes = abuseTypes
+            self.description = description
+            self.relatedEntities = relatedEntities
+            self.subject = subject
         }
     }
 }

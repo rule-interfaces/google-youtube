@@ -3,13 +3,17 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PlaylistLocalization: Hashable, Sendable, JSON.Coded {
-        public var description: String?
-        public var title: String?
+    public struct LiveChatBan: Hashable, Sendable, JSON.Coded {
+        public var etag: String?
+        public var id: String?
+        public var kind: String?
+        public var snippet: Google.YouTube.LiveChatBanSnippet?
 
-        public init(description: String? = nil, title: String? = nil) {
-            self.description = description
-            self.title = title
+        public init(etag: String? = nil, id: String? = nil, kind: String? = nil, snippet: Google.YouTube.LiveChatBanSnippet? = nil) {
+            self.etag = etag
+            self.id = id
+            self.kind = kind
+            self.snippet = snippet
         }
     }
 }

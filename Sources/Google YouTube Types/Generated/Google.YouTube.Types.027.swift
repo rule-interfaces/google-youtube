@@ -1,30 +1,33 @@
 import Coder_Macros
+public import IETF_RFC_4648
 public import JSON
+import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CommentThreadSnippet: Hashable, Sendable, JSON.Coded {
-        @Named("canReply")
-        public var canReply: Bool?
-        @Named("channelId")
-        public var channelId: String?
-        @Named("isPublic")
-        public var isPublic: Bool?
-        @Named("topLevelComment")
-        public var topLevelComment: Google.YouTube.Comment?
-        @Named("totalReplyCount")
-        public var totalReplyCount: UInt32?
-        @Named("videoId")
-        public var videoId: String?
+    public struct InvideoBranding: Hashable, Sendable, JSON.Coded {
+        public var timing: Google.YouTube.InvideoTiming
+        @Named("imageBytes")
+        public var imageBytes: IETF.RFC.`4648`.Base64.Bytes?
+        @Named("imageUrl")
+        public var imageUrl: String?
+        public var position: Google.YouTube.InvideoPosition?
+        @Named("targetChannelId")
+        public var targetChannelId: String?
 
-        public init(canReply: Bool? = nil, channelId: String? = nil, isPublic: Bool? = nil, topLevelComment: Google.YouTube.Comment? = nil, totalReplyCount: UInt32? = nil, videoId: String? = nil) {
-            self.canReply = canReply
-            self.channelId = channelId
-            self.isPublic = isPublic
-            self.topLevelComment = topLevelComment
-            self.totalReplyCount = totalReplyCount
-            self.videoId = videoId
+        public init(
+            timing: Google.YouTube.InvideoTiming,
+            imageBytes: IETF.RFC.`4648`.Base64.Bytes? = nil,
+            imageUrl: String? = nil,
+            position: Google.YouTube.InvideoPosition? = nil,
+            targetChannelId: String? = nil
+        ) {
+            self.timing = timing
+            self.imageBytes = imageBytes
+            self.imageUrl = imageUrl
+            self.position = position
+            self.targetChannelId = targetChannelId
         }
     }
 }

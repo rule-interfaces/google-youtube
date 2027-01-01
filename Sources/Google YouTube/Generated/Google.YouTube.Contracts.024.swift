@@ -3,117 +3,170 @@ public import Form
 public import Form_Macros
 public import Google_YouTube_Types
 public import HTTP
-import HTTP_Router_Form
+public import HTTP_Router
+public import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
+import HTTP_Router_JSON
+public import HTTP_Router_Reply
+public import IETF_RFC_3986
+public import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension GoogleYouTubeContracts.API.LiveChat {
+extension GoogleYouTubeContracts.API.Resumable.Captions {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Moderators: Moderators.Interface, Sendable {
+    public struct Update: Update.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: GoogleYouTubeContracts.API.LiveChat.Moderators.Request.ListQuery) async throws(Google.YouTube.Failure) -> Google.YouTube.LiveChatModeratorListResponse
-            func create(
-                _ query: GoogleYouTubeContracts.API.LiveChat.Moderators.Request.CreateQuery,
-                _ request: GoogleYouTubeContracts.API.LiveChat.Moderators.Request.Create
-            ) async throws(Google.YouTube.Failure) -> Google.YouTube.LiveChatModerator
-            func delete(_ query: GoogleYouTubeContracts.API.LiveChat.Moderators.Request.DeleteQuery) async throws(Google.YouTube.Failure)
+            func send(
+                url: IETF.RFC.`3986`.URI,
+                _ headers: GoogleYouTubeContracts.API.Resumable.Captions.Update.Request.SendHeaders,
+                _ request: HTTP.Body.Media
+            ) async throws(Google.YouTube.Failure)
+                -> HTTP.Reply.Message<GoogleYouTubeContracts.API.Resumable.Captions.Update.Reply.SendHeaders, GoogleYouTubeContracts.API.Resumable.Captions.Update.Reply.SendReply>
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.LiveChat.Moderators: HTTP.Interface {}
+extension GoogleYouTubeContracts.API.Resumable.Captions.Update: HTTP.Interface {}
 
-extension GoogleYouTubeContracts.API.LiveChat.Moderators.List: HTTP.Operation {
+extension GoogleYouTubeContracts.API.Resumable.Captions.Update.Send: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "youtube/v3/liveChat/moderators"
-        HTTP.Query.form(GoogleYouTubeContracts.API.LiveChat.Moderators.Request.ListQuery.self)
+        .put
+        HTTP.Target.Address()
+        HTTP.Header.record(GoogleYouTubeContracts.API.Resumable.Captions.Update.Request.SendHeaders.self)
+        HTTP.Body.Media.Coder()
+    }
+
+    public static var isAddressed: Bool { true }
+
+    public static var reply:
+        HTTP.Reply.Answer<
+            HTTP.Reply.Parts<
+                HTTP.Header.Form<HTTP.Router.Response, GoogleYouTubeContracts.API.Resumable.Captions.Update.Reply.SendHeaders>,
+                HTTP.Reply.Cases<GoogleYouTubeContracts.API.Resumable.Captions.Update.Reply.SendReply>
+            >,
+            Google.YouTube.Failure.Refusal
+        >
+    {
+        .init(
+            HTTP.Reply.Parts(
+                HTTP.Header.reply(GoogleYouTubeContracts.API.Resumable.Captions.Update.Reply.SendHeaders.self),
+                GoogleYouTubeContracts.API.Resumable.Captions.Update.Reply.SendReply.coder,
+                redirects: true
+            ),
+            or: Google.YouTube.Failure.refusal
+        )
     }
 }
 
-extension GoogleYouTubeContracts.API.LiveChat.Moderators.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "youtube/v3/liveChat/moderators"
-        HTTP.Query.form(GoogleYouTubeContracts.API.LiveChat.Moderators.Request.CreateQuery.self)
-        HTTP.Body.json(GoogleYouTubeContracts.API.LiveChat.Moderators.Request.Create.self)
-    }
-}
-
-extension GoogleYouTubeContracts.API.LiveChat.Moderators.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "youtube/v3/liveChat/moderators"
-        HTTP.Query.form(GoogleYouTubeContracts.API.LiveChat.Moderators.Request.DeleteQuery.self)
-    }
-}
-
-extension GoogleYouTubeContracts.API.LiveChat.Moderators {
+extension GoogleYouTubeContracts.API.Resumable.Captions.Update {
     public enum Request {}
 }
 
-extension GoogleYouTubeContracts.API.LiveChat.Moderators.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        @Named("liveChatId")
-        public var liveChatId: String
-        public var part: [String]
-        @Named("maxResults")
-        public var maxResults: UInt32?
-        @Named("pageToken")
-        public var pageToken: String?
+extension GoogleYouTubeContracts.API.Resumable.Captions.Update.Request {
+    public struct SendHeaders: Hashable, HTTP.Header.Record {
+        public var contentRange: String?
 
-        public init(liveChatId: String, part: [String], maxResults: UInt32? = nil, pageToken: String? = nil) {
-            self.liveChatId = liveChatId
-            self.part = part
-            self.maxResults = maxResults
-            self.pageToken = pageToken
+        public init(contentRange: String? = nil) {
+            self.contentRange = contentRange
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.LiveChat.Moderators.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        public var part: [String]
+extension GoogleYouTubeContracts.API.Resumable.Captions.Update {
+    public enum Reply {}
+}
 
-        public init(part: [String]) {
-            self.part = part
+extension GoogleYouTubeContracts.API.Resumable.Captions.Update.Reply {
+    public struct SendHeaders: Hashable, HTTP.Header.Record {
+        public var range: String?
+
+        public init(range: String? = nil) {
+            self.range = range
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.LiveChat.Moderators.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var etag: String?
-        public var id: String?
-        public var kind: String?
-        public var snippet: Google.YouTube.LiveChatModeratorSnippet?
+extension GoogleYouTubeContracts.API.Resumable.Captions.Update.Reply {
+    public enum SendReply: Hashable, Sendable {
+        case ok(Google.YouTube.Caption)
+        case created(Google.YouTube.Caption)
+        case status308
+    }
+}
 
-        public init(etag: String? = nil, id: String? = nil, kind: String? = nil, snippet: Google.YouTube.LiveChatModeratorSnippet? = nil) {
-            self.etag = etag
-            self.id = id
-            self.kind = kind
-            self.snippet = snippet
+extension GoogleYouTubeContracts.API.Resumable.Captions.Update.Request.SendHeaders {
+    public static var names: [String] { ["Content-Range"] }
+    public static var lists: [String] { [] }
+    public static var prefixes: [String] { [] }
+
+    public init(values: Values, prefixed: [String: [String: String]]) {
+        self.init(contentRange: values.contentRange)
+    }
+
+    public var values: Values { .init(contentRange: contentRange) }
+
+    public var prefixed: [String: [String: String]] { [:] }
+}
+
+extension GoogleYouTubeContracts.API.Resumable.Captions.Update.Request.SendHeaders {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        @Named("Content-Range")
+        public var contentRange: String?
+
+        public init(contentRange: String? = nil) {
+            self.contentRange = contentRange
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.LiveChat.Moderators.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var id: String
+extension GoogleYouTubeContracts.API.Resumable.Captions.Update.Reply.SendHeaders {
+    public static var names: [String] { ["Range"] }
+    public static var lists: [String] { [] }
+    public static var prefixes: [String] { [] }
 
-        public init(id: String) {
-            self.id = id
+    public init(values: Values, prefixed: [String: [String: String]]) {
+        self.init(range: values.range)
+    }
+
+    public var values: Values { .init(range: range) }
+
+    public var prefixed: [String: [String: String]] { [:] }
+}
+
+extension GoogleYouTubeContracts.API.Resumable.Captions.Update.Reply.SendHeaders {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        @Named("Range")
+        public var range: String?
+
+        public init(range: String? = nil) {
+            self.range = range
         }
+    }
+}
+
+extension GoogleYouTubeContracts.API.Resumable.Captions.Update.Reply.SendReply {
+    static var coder: HTTP.Reply.Cases<GoogleYouTubeContracts.API.Resumable.Captions.Update.Reply.SendReply> {
+        .init(
+            reading: { (status: HTTP.Status, reply: inout HTTP.Router.Response) throws(HTTP.Router.Error) in
+                switch status.code {
+                case 200: .ok(try HTTP.Reply.JSON(Google.YouTube.Caption.coder).parse(&reply))
+                case 201: .created(try HTTP.Reply.JSON(Google.YouTube.Caption.coder).parse(&reply))
+                case 308: .status308
+                default: throw .malformed
+                }
+            },
+            writing: { (value: GoogleYouTubeContracts.API.Resumable.Captions.Update.Reply.SendReply, status: HTTP.Status, reply: inout HTTP.Router.Response) throws(HTTP.Router.Error) in
+                switch (value, status.code) {
+                case (.ok(let value), 200): try HTTP.Reply.JSON(Google.YouTube.Caption.coder).serialize(value, into: &reply)
+                case (.created(let value), 201): try HTTP.Reply.JSON(Google.YouTube.Caption.coder).serialize(value, into: &reply)
+                case (.status308, 308): break
+                default: throw .unprintable
+                }
+            }
+        )
     }
 }

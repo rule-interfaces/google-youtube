@@ -4,22 +4,37 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PlaylistImageListResponse: Hashable, Sendable, JSON.Coded {
-        public var items: [Google.YouTube.PlaylistImage]?
+    public struct LiveBroadcast: Hashable, Sendable, JSON.Coded {
+        @Named("contentDetails")
+        public var contentDetails: Google.YouTube.LiveBroadcastContentDetails?
+        public var etag: String?
+        public var id: String?
         public var kind: String?
-        @Named("nextPageToken")
-        public var nextPageToken: String?
-        @Named("pageInfo")
-        public var pageInfo: Google.YouTube.PageInfo?
-        @Named("prevPageToken")
-        public var prevPageToken: String?
+        @Named("monetizationDetails")
+        public var monetizationDetails: Google.YouTube.LiveBroadcastMonetizationDetails?
+        public var snippet: Google.YouTube.LiveBroadcastSnippet?
+        public var statistics: Google.YouTube.LiveBroadcastStatistics?
+        public var status: Google.YouTube.LiveBroadcastStatus?
 
-        public init(items: [Google.YouTube.PlaylistImage]? = nil, kind: String? = nil, nextPageToken: String? = nil, pageInfo: Google.YouTube.PageInfo? = nil, prevPageToken: String? = nil) {
-            self.items = items
+        @inline(never)
+        public init(
+            contentDetails: Google.YouTube.LiveBroadcastContentDetails? = nil,
+            etag: String? = nil,
+            id: String? = nil,
+            kind: String? = nil,
+            monetizationDetails: Google.YouTube.LiveBroadcastMonetizationDetails? = nil,
+            snippet: Google.YouTube.LiveBroadcastSnippet? = nil,
+            statistics: Google.YouTube.LiveBroadcastStatistics? = nil,
+            status: Google.YouTube.LiveBroadcastStatus? = nil
+        ) {
+            self.contentDetails = contentDetails
+            self.etag = etag
+            self.id = id
             self.kind = kind
-            self.nextPageToken = nextPageToken
-            self.pageInfo = pageInfo
-            self.prevPageToken = prevPageToken
+            self.monetizationDetails = monetizationDetails
+            self.snippet = snippet
+            self.statistics = statistics
+            self.status = status
         }
     }
 }

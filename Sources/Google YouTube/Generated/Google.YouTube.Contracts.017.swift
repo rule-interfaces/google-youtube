@@ -1,121 +1,85 @@
-public import Coder
+public import Byte
 import Coder_Macros
 public import Form
 public import Form_Macros
 public import Google_YouTube_Types
 public import HTTP
+public import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
+import HTTP_Router_JSON
+public import HTTP_Router_Multipart
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension GoogleYouTubeContracts.API.LiveBroadcasts {
+extension GoogleYouTubeContracts.API.Watermarks.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Cuepoint: Cuepoint.Interface, Sendable {
+    public struct Upload: Upload.Interface, Sendable {
         public protocol Interface {
-            func create(
-                _ query: GoogleYouTubeContracts.API.LiveBroadcasts.Cuepoint.Request.CreateQuery,
-                _ request: GoogleYouTubeContracts.API.LiveBroadcasts.Cuepoint.Request.Create
-            ) async throws(Google.YouTube.Failure) -> Google.YouTube.Cuepoint
+            func multipart(
+                _ query: GoogleYouTubeContracts.API.Watermarks.Set.Upload.Request.MultipartQuery,
+                _ request: HTTP.Body.Multipart.Related<Google.YouTube.InvideoBranding>
+            ) async throws(Google.YouTube.Failure)
+            func create(_ query: GoogleYouTubeContracts.API.Watermarks.Set.Upload.Request.CreateQuery, _ request: [Byte]) async throws(Google.YouTube.Failure)
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.LiveBroadcasts.Cuepoint: HTTP.Interface {}
+extension GoogleYouTubeContracts.API.Watermarks.Set.Upload: HTTP.Interface {}
 
-extension GoogleYouTubeContracts.API.LiveBroadcasts.Cuepoint.Create: HTTP.Operation {
+extension GoogleYouTubeContracts.API.Watermarks.Set.Upload.Multipart: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "youtube/v3/liveBroadcasts/cuepoint"
-        HTTP.Query.form(GoogleYouTubeContracts.API.LiveBroadcasts.Cuepoint.Request.CreateQuery.self)
-        HTTP.Body.json(GoogleYouTubeContracts.API.LiveBroadcasts.Cuepoint.Request.Create.self)
+        "upload/youtube/v3/watermarks/set"
+        HTTP.Query.Pair("uploadType", "multipart")
+        HTTP.Query.form(GoogleYouTubeContracts.API.Watermarks.Set.Upload.Request.MultipartQuery.self)
+        HTTP.Body.related(HTTP.Body.JSON(Google.YouTube.InvideoBranding.coder))
     }
 }
 
-extension GoogleYouTubeContracts.API.LiveBroadcasts.Cuepoint {
+extension GoogleYouTubeContracts.API.Watermarks.Set.Upload.Create: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "upload/youtube/v3/watermarks/set"
+        HTTP.Query.Pair("uploadType", "media")
+        HTTP.Query.form(GoogleYouTubeContracts.API.Watermarks.Set.Upload.Request.CreateQuery.self)
+        HTTP.Body.Coded(HTTP.Body.Octets())
+    }
+}
+
+extension GoogleYouTubeContracts.API.Watermarks.Set.Upload {
     public enum Request {}
 }
 
-extension GoogleYouTubeContracts.API.LiveBroadcasts.Cuepoint.Request {
+extension GoogleYouTubeContracts.API.Watermarks.Set.Upload.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        public var id: String?
+    public struct MultipartQuery: Hashable, Sendable, Form.Coded {
+        @Named("channelId")
+        public var channelId: String
         @Named("onBehalfOfContentOwner")
         public var onBehalfOfContentOwner: String?
-        @Named("onBehalfOfContentOwnerChannel")
-        public var onBehalfOfContentOwnerChannel: String?
-        public var part: [String]?
 
-        public init(id: String? = nil, onBehalfOfContentOwner: String? = nil, onBehalfOfContentOwnerChannel: String? = nil, part: [String]? = nil) {
-            self.id = id
+        public init(channelId: String, onBehalfOfContentOwner: String? = nil) {
+            self.channelId = channelId
             self.onBehalfOfContentOwner = onBehalfOfContentOwner
-            self.onBehalfOfContentOwnerChannel = onBehalfOfContentOwnerChannel
-            self.part = part
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.LiveBroadcasts.Cuepoint.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        @Named("cueType")
-        public var cueType: GoogleYouTubeContracts.API.LiveBroadcasts.Cuepoint.Request.Create.CueType?
-        @Named("durationSecs")
-        public var durationSecs: UInt32?
-        public var etag: String?
-        public var id: String?
-        @Named("insertionOffsetTimeMs")
-        public var insertionOffsetTimeMs: Coder::Coder.Text<Int64>?
-        @Named("walltimeMs")
-        public var walltimeMs: Coder::Coder.Text<UInt64>?
+extension GoogleYouTubeContracts.API.Watermarks.Set.Upload.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        @Named("channelId")
+        public var channelId: String
+        @Named("onBehalfOfContentOwner")
+        public var onBehalfOfContentOwner: String?
 
-        public init(
-            cueType: GoogleYouTubeContracts.API.LiveBroadcasts.Cuepoint.Request.Create.CueType? = nil,
-            durationSecs: UInt32? = nil,
-            etag: String? = nil,
-            id: String? = nil,
-            insertionOffsetTimeMs: Coder::Coder.Text<Int64>? = nil,
-            walltimeMs: Coder::Coder.Text<UInt64>? = nil
-        ) {
-            self.cueType = cueType
-            self.durationSecs = durationSecs
-            self.etag = etag
-            self.id = id
-            self.insertionOffsetTimeMs = insertionOffsetTimeMs
-            self.walltimeMs = walltimeMs
+        public init(channelId: String, onBehalfOfContentOwner: String? = nil) {
+            self.channelId = channelId
+            self.onBehalfOfContentOwner = onBehalfOfContentOwner
         }
-    }
-}
-
-extension GoogleYouTubeContracts.API.LiveBroadcasts.Cuepoint.Request.Create.CueType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "cueTypeUnspecified": .cueTypeUnspecified
-            case "cueTypeAd": .cueTypeAd
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .cueTypeUnspecified: "cueTypeUnspecified"
-        case .cueTypeAd: "cueTypeAd"
-        case .other(let value): value
-        }
-    }
-}
-
-extension GoogleYouTubeContracts.API.LiveBroadcasts.Cuepoint.Request.Create {
-    public enum CueType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case cueTypeUnspecified
-        case cueTypeAd
-        case other(String)
     }
 }

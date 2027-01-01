@@ -4,15 +4,18 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveChatNewSponsorDetails: Hashable, Sendable, JSON.Coded {
-        @Named("isUpgrade")
-        public var isUpgrade: Bool?
-        @Named("memberLevelName")
-        public var memberLevelName: String?
+    public struct MonitorStreamInfo: Hashable, Sendable, JSON.Coded {
+        @Named("broadcastStreamDelayMs")
+        public var broadcastStreamDelayMs: UInt32?
+        @Named("embedHtml")
+        public var embedHtml: String?
+        @Named("enableMonitorStream")
+        public var enableMonitorStream: Bool?
 
-        public init(isUpgrade: Bool? = nil, memberLevelName: String? = nil) {
-            self.isUpgrade = isUpgrade
-            self.memberLevelName = memberLevelName
+        public init(broadcastStreamDelayMs: UInt32? = nil, embedHtml: String? = nil, enableMonitorStream: Bool? = nil) {
+            self.broadcastStreamDelayMs = broadcastStreamDelayMs
+            self.embedHtml = embedHtml
+            self.enableMonitorStream = enableMonitorStream
         }
     }
 }

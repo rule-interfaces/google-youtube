@@ -4,18 +4,30 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoTrainability: Hashable, Sendable, JSON.Coded {
+    public struct PlaylistItem: Hashable, Sendable, JSON.Coded {
+        @Named("contentDetails")
+        public var contentDetails: Google.YouTube.PlaylistItemContentDetails?
         public var etag: String?
+        public var id: String?
         public var kind: String?
-        public var permitted: [String]?
-        @Named("videoId")
-        public var videoId: String?
+        public var snippet: Google.YouTube.PlaylistItemSnippet?
+        public var status: Google.YouTube.PlaylistItemStatus?
 
-        public init(etag: String? = nil, kind: String? = nil, permitted: [String]? = nil, videoId: String? = nil) {
+        @inline(never)
+        public init(
+            contentDetails: Google.YouTube.PlaylistItemContentDetails? = nil,
+            etag: String? = nil,
+            id: String? = nil,
+            kind: String? = nil,
+            snippet: Google.YouTube.PlaylistItemSnippet? = nil,
+            status: Google.YouTube.PlaylistItemStatus? = nil
+        ) {
+            self.contentDetails = contentDetails
             self.etag = etag
+            self.id = id
             self.kind = kind
-            self.permitted = permitted
-            self.videoId = videoId
+            self.snippet = snippet
+            self.status = status
         }
     }
 }

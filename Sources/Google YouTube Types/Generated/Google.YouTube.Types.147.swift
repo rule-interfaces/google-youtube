@@ -1,64 +1,32 @@
 public import Coder
 import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChannelToAffiliateProgramLinkDetails: Hashable, Sendable, JSON.Coded {
-        @Named("merchantId")
-        public var merchantId: Coder::Coder.Text<UInt64>?
-        @Named("programStatus")
-        public var programStatus: Google.YouTube.ChannelToAffiliateProgramLinkDetails.ProgramStatus?
-        @Named("statusUpdateReason")
-        public var statusUpdateReason: String?
-        @Named("statusUpdateTime")
-        public var statusUpdateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct LiveChatSuperStickerDetails: Hashable, Sendable, JSON.Coded {
+        @Named("amountDisplayString")
+        public var amountDisplayString: String?
+        @Named("amountMicros")
+        public var amountMicros: Coder::Coder.Text<UInt64>?
+        public var currency: String?
+        @Named("superStickerMetadata")
+        public var superStickerMetadata: Google.YouTube.SuperStickerMetadata?
+        public var tier: UInt32?
 
         public init(
-            merchantId: Coder::Coder.Text<UInt64>? = nil,
-            programStatus: Google.YouTube.ChannelToAffiliateProgramLinkDetails.ProgramStatus? = nil,
-            statusUpdateReason: String? = nil,
-            statusUpdateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+            amountDisplayString: String? = nil,
+            amountMicros: Coder::Coder.Text<UInt64>? = nil,
+            currency: String? = nil,
+            superStickerMetadata: Google.YouTube.SuperStickerMetadata? = nil,
+            tier: UInt32? = nil
         ) {
-            self.merchantId = merchantId
-            self.programStatus = programStatus
-            self.statusUpdateReason = statusUpdateReason
-            self.statusUpdateTime = statusUpdateTime
+            self.amountDisplayString = amountDisplayString
+            self.amountMicros = amountMicros
+            self.currency = currency
+            self.superStickerMetadata = superStickerMetadata
+            self.tier = tier
         }
-    }
-}
-
-extension Google.YouTube.ChannelToAffiliateProgramLinkDetails.ProgramStatus {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "affiliateProgramStatusUnspecified": .affiliateProgramStatusUnspecified
-            case "active": .active
-            case "inactive": .inactive
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .affiliateProgramStatusUnspecified: "affiliateProgramStatusUnspecified"
-        case .active: "active"
-        case .inactive: "inactive"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.YouTube.ChannelToAffiliateProgramLinkDetails {
-    public enum ProgramStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case affiliateProgramStatusUnspecified
-        case active
-        case inactive
-        case other(String)
     }
 }

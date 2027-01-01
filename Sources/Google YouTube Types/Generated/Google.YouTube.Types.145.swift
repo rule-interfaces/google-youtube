@@ -3,17 +3,45 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SearchResult: Hashable, Sendable, JSON.Coded {
-        public var etag: String?
-        public var id: Google.YouTube.ResourceId?
-        public var kind: String?
-        public var snippet: Google.YouTube.SearchResultSnippet?
+    public struct LiveChatPollDetails: Hashable, Sendable, JSON.Coded {
+        public var metadata: Google.YouTube.LiveChatPollDetailsPollMetadata?
+        public var status: Google.YouTube.LiveChatPollDetails.Status?
 
-        public init(etag: String? = nil, id: Google.YouTube.ResourceId? = nil, kind: String? = nil, snippet: Google.YouTube.SearchResultSnippet? = nil) {
-            self.etag = etag
-            self.id = id
-            self.kind = kind
-            self.snippet = snippet
+        public init(metadata: Google.YouTube.LiveChatPollDetailsPollMetadata? = nil, status: Google.YouTube.LiveChatPollDetails.Status? = nil) {
+            self.metadata = metadata
+            self.status = status
         }
+    }
+}
+
+extension Google.YouTube.LiveChatPollDetails.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "unknown": .unknown
+            case "active": .active
+            case "closed": .closed
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .unknown: "unknown"
+        case .active: "active"
+        case .closed: "closed"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.YouTube.LiveChatPollDetails {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case unknown
+        case active
+        case closed
+        case other(String)
     }
 }

@@ -1,28 +1,21 @@
-public import Coder
-import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveStreamSnippet: Hashable, Sendable, JSON.Coded {
-        @Named("channelId")
-        public var channelId: String?
-        public var description: String?
-        @Named("isDefaultStream")
-        public var isDefaultStream: Bool?
-        @Named("publishedAt")
-        public var publishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var title: String?
+    public struct CommentThread: Hashable, Sendable, JSON.Coded {
+        public var etag: String?
+        public var id: String?
+        public var kind: String?
+        public var replies: Google.YouTube.CommentThreadReplies?
+        public var snippet: Google.YouTube.CommentThreadSnippet?
 
-        public init(channelId: String? = nil, description: String? = nil, isDefaultStream: Bool? = nil, publishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, title: String? = nil) {
-            self.channelId = channelId
-            self.description = description
-            self.isDefaultStream = isDefaultStream
-            self.publishedAt = publishedAt
-            self.title = title
+        public init(etag: String? = nil, id: String? = nil, kind: String? = nil, replies: Google.YouTube.CommentThreadReplies? = nil, snippet: Google.YouTube.CommentThreadSnippet? = nil) {
+            self.etag = etag
+            self.id = id
+            self.kind = kind
+            self.replies = replies
+            self.snippet = snippet
         }
     }
 }

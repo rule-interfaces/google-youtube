@@ -11,37 +11,39 @@ import JSON
 
 extension GoogleYouTubeContracts.API {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct VideoAbuseReportReasons: VideoAbuseReportReasons.Interface, Sendable {
+    public struct I18nLanguages: I18nLanguages.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: GoogleYouTubeContracts.API.VideoAbuseReportReasons.Request.ListQuery) async throws(Google.YouTube.Failure) -> Google.YouTube.VideoAbuseReportReasonListResponse
+            func list(_ query: GoogleYouTubeContracts.API.I18nLanguages.Request.ListQuery) async throws(Google.YouTube.Failure) -> Google.YouTube.I18nLanguageListResponse
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.VideoAbuseReportReasons: HTTP.Interface {}
+extension GoogleYouTubeContracts.API.I18nLanguages: HTTP.Interface {}
 
-extension GoogleYouTubeContracts.API.VideoAbuseReportReasons.List: HTTP.Operation {
+extension GoogleYouTubeContracts.API.I18nLanguages.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "youtube/v3/videoAbuseReportReasons"
-        HTTP.Query.form(GoogleYouTubeContracts.API.VideoAbuseReportReasons.Request.ListQuery.self)
+        "youtube/v3/i18nLanguages"
+        HTTP.Query.form(GoogleYouTubeContracts.API.I18nLanguages.Request.ListQuery.self)
     }
 }
 
-extension GoogleYouTubeContracts.API.VideoAbuseReportReasons {
+extension GoogleYouTubeContracts.API.I18nLanguages {
     public enum Request {}
 }
 
-extension GoogleYouTubeContracts.API.VideoAbuseReportReasons.Request {
+extension GoogleYouTubeContracts.API.I18nLanguages.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var part: [String]
         public var hl: String?
+        public var fields: String?
 
-        public init(part: [String], hl: String? = nil) {
+        public init(part: [String], hl: String? = nil, fields: String? = nil) {
             self.part = part
             self.hl = hl
+            self.fields = fields
         }
     }
 }

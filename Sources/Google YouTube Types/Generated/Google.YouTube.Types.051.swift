@@ -4,18 +4,16 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveStreamListResponse: Hashable, Sendable, JSON.Coded {
+    public struct CommentThreadListResponse: Hashable, Sendable, JSON.Coded {
         public var etag: String?
         @Named("eventId")
         public var eventId: String?
-        public var items: [Google.YouTube.LiveStream]?
+        public var items: [Google.YouTube.CommentThread]?
         public var kind: String?
         @Named("nextPageToken")
         public var nextPageToken: String?
         @Named("pageInfo")
         public var pageInfo: Google.YouTube.PageInfo?
-        @Named("prevPageToken")
-        public var prevPageToken: String?
         @Named("tokenPagination")
         public var tokenPagination: JSON?
         @Named("visitorId")
@@ -24,11 +22,10 @@ extension Google.YouTube {
         public init(
             etag: String? = nil,
             eventId: String? = nil,
-            items: [Google.YouTube.LiveStream]? = nil,
+            items: [Google.YouTube.CommentThread]? = nil,
             kind: String? = nil,
             nextPageToken: String? = nil,
             pageInfo: Google.YouTube.PageInfo? = nil,
-            prevPageToken: String? = nil,
             tokenPagination: JSON? = nil,
             visitorId: String? = nil
         ) {
@@ -38,7 +35,6 @@ extension Google.YouTube {
             self.kind = kind
             self.nextPageToken = nextPageToken
             self.pageInfo = pageInfo
-            self.prevPageToken = prevPageToken
             self.tokenPagination = tokenPagination
             self.visitorId = visitorId
         }

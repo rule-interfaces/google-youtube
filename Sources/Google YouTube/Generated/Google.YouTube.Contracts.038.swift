@@ -1,54 +1,43 @@
-public import Byte
-import Coder_Macros
 public import Form
 public import Form_Macros
 public import Google_YouTube_Types
 public import HTTP
-import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
 
-extension GoogleYouTubeContracts.API.Thumbnails.Set {
+extension GoogleYouTubeContracts.API.Comments {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Upload: Upload.Interface, Sendable {
+    public struct MarkAsSpam: MarkAsSpam.Interface, Sendable {
         public protocol Interface {
-            func create(_ query: GoogleYouTubeContracts.API.Thumbnails.Set.Upload.Request.CreateQuery, _ request: [Byte]) async throws(Google.YouTube.Failure) -> Google.YouTube.ThumbnailSetResponse
+            func create(_ query: GoogleYouTubeContracts.API.Comments.MarkAsSpam.Request.CreateQuery) async throws(Google.YouTube.Failure)
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.Thumbnails.Set.Upload: HTTP.Interface {}
+extension GoogleYouTubeContracts.API.Comments.MarkAsSpam: HTTP.Interface {}
 
-extension GoogleYouTubeContracts.API.Thumbnails.Set.Upload.Create: HTTP.Operation {
+extension GoogleYouTubeContracts.API.Comments.MarkAsSpam.Create: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "upload/youtube/v3/thumbnails/set"
-        HTTP.Query.Pair("uploadType", "media")
-        HTTP.Query.form(GoogleYouTubeContracts.API.Thumbnails.Set.Upload.Request.CreateQuery.self)
-        HTTP.Body.Coded(HTTP.Body.Octets())
+        "youtube/v3/comments/markAsSpam"
+        HTTP.Query.form(GoogleYouTubeContracts.API.Comments.MarkAsSpam.Request.CreateQuery.self)
     }
 }
 
-extension GoogleYouTubeContracts.API.Thumbnails.Set.Upload {
+extension GoogleYouTubeContracts.API.Comments.MarkAsSpam {
     public enum Request {}
 }
 
-extension GoogleYouTubeContracts.API.Thumbnails.Set.Upload.Request {
+extension GoogleYouTubeContracts.API.Comments.MarkAsSpam.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        @Named("videoId")
-        public var videoId: String
-        @Named("onBehalfOfContentOwner")
-        public var onBehalfOfContentOwner: String?
+        public var id: [String]
 
-        public init(videoId: String, onBehalfOfContentOwner: String? = nil) {
-            self.videoId = videoId
-            self.onBehalfOfContentOwner = onBehalfOfContentOwner
+        public init(id: [String]) {
+            self.id = id
         }
     }
 }

@@ -1,19 +1,19 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Comment: Hashable, Sendable, JSON.Coded {
-        public var etag: String?
+    public struct Entity: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var kind: String?
-        public var snippet: Google.YouTube.CommentSnippet?
+        @Named("typeId")
+        public var typeId: String?
+        public var url: String?
 
-        public init(etag: String? = nil, id: String? = nil, kind: String? = nil, snippet: Google.YouTube.CommentSnippet? = nil) {
-            self.etag = etag
+        public init(id: String? = nil, typeId: String? = nil, url: String? = nil) {
             self.id = id
-            self.kind = kind
-            self.snippet = snippet
+            self.typeId = typeId
+            self.url = url
         }
     }
 }

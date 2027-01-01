@@ -16,6 +16,7 @@ extension GoogleYouTubeContracts.API.ChannelBanners {
     public struct Insert: Insert.Interface, Sendable {
         public protocol Interface {
             var upload: GoogleYouTubeContracts.API.ChannelBanners.Insert.Upload { get }
+            var resumable: GoogleYouTubeContracts.API.ChannelBanners.Insert.Resumable { get }
             func create(
                 _ query: GoogleYouTubeContracts.API.ChannelBanners.Insert.Request.CreateQuery,
                 _ request: GoogleYouTubeContracts.API.ChannelBanners.Insert.Request.Create
@@ -49,11 +50,13 @@ extension GoogleYouTubeContracts.API.ChannelBanners.Insert.Request {
         public var onBehalfOfContentOwner: String?
         @Named("onBehalfOfContentOwnerChannel")
         public var onBehalfOfContentOwnerChannel: String?
+        public var fields: String?
 
-        public init(channelId: String? = nil, onBehalfOfContentOwner: String? = nil, onBehalfOfContentOwnerChannel: String? = nil) {
+        public init(channelId: String? = nil, onBehalfOfContentOwner: String? = nil, onBehalfOfContentOwnerChannel: String? = nil, fields: String? = nil) {
             self.channelId = channelId
             self.onBehalfOfContentOwner = onBehalfOfContentOwner
             self.onBehalfOfContentOwnerChannel = onBehalfOfContentOwnerChannel
+            self.fields = fields
         }
     }
 }

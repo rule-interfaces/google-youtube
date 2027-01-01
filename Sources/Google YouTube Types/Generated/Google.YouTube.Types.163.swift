@@ -1,19 +1,18 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LocalizedProperty: Hashable, Sendable, JSON.Coded {
-        public var `default`: String?
-        @Named("defaultLanguage")
-        public var defaultLanguage: Google.YouTube.LanguageTag?
-        public var localized: [Google.YouTube.LocalizedString]?
+    public struct VideoStatsSnippet: Hashable, Sendable, JSON.Coded {
+        @Named("publishTime")
+        public var publishTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(default: String? = nil, defaultLanguage: Google.YouTube.LanguageTag? = nil, localized: [Google.YouTube.LocalizedString]? = nil) {
-            self.`default` = `default`
-            self.defaultLanguage = defaultLanguage
-            self.localized = localized
+        public init(publishTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
+            self.publishTime = publishTime
         }
     }
 }

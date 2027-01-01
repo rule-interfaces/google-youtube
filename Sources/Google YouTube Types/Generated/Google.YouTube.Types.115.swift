@@ -3,13 +3,13 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PropertyValue: Hashable, Sendable, JSON.Coded {
-        public var property: String?
-        public var value: String?
+    public struct AccessPolicy: Hashable, Sendable, JSON.Coded {
+        public var allowed: Bool?
+        public var exception: [String]?
 
-        public init(property: String? = nil, value: String? = nil) {
-            self.property = property
-            self.value = value
+        public init(allowed: Bool? = nil, exception: [String]? = nil) {
+            self.allowed = allowed
+            self.exception = exception
         }
     }
 }

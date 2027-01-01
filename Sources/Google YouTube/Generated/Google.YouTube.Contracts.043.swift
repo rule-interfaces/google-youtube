@@ -1,3 +1,4 @@
+import Coder_Macros
 public import Form
 public import Form_Macros
 public import Google_YouTube_Types
@@ -9,37 +10,50 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 
-extension GoogleYouTubeContracts.API {
+extension GoogleYouTubeContracts.API.LiveBroadcasts {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct VideoTrainability: VideoTrainability.Interface, Sendable {
+    public struct Bind: Bind.Interface, Sendable {
         public protocol Interface {
-            func get(_ query: GoogleYouTubeContracts.API.VideoTrainability.Request.GetQuery) async throws(Google.YouTube.Failure) -> Google.YouTube.VideoTrainability
+            func create(_ query: GoogleYouTubeContracts.API.LiveBroadcasts.Bind.Request.CreateQuery) async throws(Google.YouTube.Failure) -> Google.YouTube.LiveBroadcast
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.VideoTrainability: HTTP.Interface {}
+extension GoogleYouTubeContracts.API.LiveBroadcasts.Bind: HTTP.Interface {}
 
-extension GoogleYouTubeContracts.API.VideoTrainability.Get: HTTP.Operation {
+extension GoogleYouTubeContracts.API.LiveBroadcasts.Bind.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "youtube/v3/videoTrainability"
-        HTTP.Query.form(GoogleYouTubeContracts.API.VideoTrainability.Request.GetQuery.self)
+        .post
+        "youtube/v3/liveBroadcasts/bind"
+        HTTP.Query.form(GoogleYouTubeContracts.API.LiveBroadcasts.Bind.Request.CreateQuery.self)
     }
 }
 
-extension GoogleYouTubeContracts.API.VideoTrainability {
+extension GoogleYouTubeContracts.API.LiveBroadcasts.Bind {
     public enum Request {}
 }
 
-extension GoogleYouTubeContracts.API.VideoTrainability.Request {
+extension GoogleYouTubeContracts.API.LiveBroadcasts.Bind.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var id: String?
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var id: String
+        public var part: [String]
+        @Named("onBehalfOfContentOwner")
+        public var onBehalfOfContentOwner: String?
+        @Named("onBehalfOfContentOwnerChannel")
+        public var onBehalfOfContentOwnerChannel: String?
+        @Named("streamId")
+        public var streamId: String?
+        public var fields: String?
 
-        public init(id: String? = nil) {
+        public init(id: String, part: [String], onBehalfOfContentOwner: String? = nil, onBehalfOfContentOwnerChannel: String? = nil, streamId: String? = nil, fields: String? = nil) {
             self.id = id
+            self.part = part
+            self.onBehalfOfContentOwner = onBehalfOfContentOwner
+            self.onBehalfOfContentOwnerChannel = onBehalfOfContentOwnerChannel
+            self.streamId = streamId
+            self.fields = fields
         }
     }
 }

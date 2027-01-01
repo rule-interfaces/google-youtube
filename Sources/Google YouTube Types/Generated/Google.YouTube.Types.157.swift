@@ -1,57 +1,44 @@
 public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoFileDetailsVideoStream: Hashable, Sendable, JSON.Coded {
-        @Named("aspectRatio")
-        public var aspectRatio: Double?
-        @Named("bitrateBps")
-        public var bitrateBps: Coder::Coder.Text<UInt64>?
-        public var codec: String?
-        @Named("frameRateFps")
-        public var frameRateFps: Double?
-        @Named("heightPixels")
-        public var heightPixels: UInt32?
-        public var rotation: Google.YouTube.VideoFileDetailsVideoStream.Rotation?
-        public var vendor: String?
-        @Named("widthPixels")
-        public var widthPixels: UInt32?
+    public struct ChannelToAffiliateProgramLinkDetails: Hashable, Sendable, JSON.Coded {
+        @Named("merchantId")
+        public var merchantId: Coder::Coder.Text<UInt64>?
+        @Named("programStatus")
+        public var programStatus: Google.YouTube.ChannelToAffiliateProgramLinkDetails.ProgramStatus?
+        @Named("statusUpdateReason")
+        public var statusUpdateReason: String?
+        @Named("statusUpdateTime")
+        public var statusUpdateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(
-            aspectRatio: Double? = nil,
-            bitrateBps: Coder::Coder.Text<UInt64>? = nil,
-            codec: String? = nil,
-            frameRateFps: Double? = nil,
-            heightPixels: UInt32? = nil,
-            rotation: Google.YouTube.VideoFileDetailsVideoStream.Rotation? = nil,
-            vendor: String? = nil,
-            widthPixels: UInt32? = nil
+            merchantId: Coder::Coder.Text<UInt64>? = nil,
+            programStatus: Google.YouTube.ChannelToAffiliateProgramLinkDetails.ProgramStatus? = nil,
+            statusUpdateReason: String? = nil,
+            statusUpdateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
-            self.aspectRatio = aspectRatio
-            self.bitrateBps = bitrateBps
-            self.codec = codec
-            self.frameRateFps = frameRateFps
-            self.heightPixels = heightPixels
-            self.rotation = rotation
-            self.vendor = vendor
-            self.widthPixels = widthPixels
+            self.merchantId = merchantId
+            self.programStatus = programStatus
+            self.statusUpdateReason = statusUpdateReason
+            self.statusUpdateTime = statusUpdateTime
         }
     }
 }
 
-extension Google.YouTube.VideoFileDetailsVideoStream.Rotation {
+extension Google.YouTube.ChannelToAffiliateProgramLinkDetails.ProgramStatus {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "none": .none
-            case "clockwise": .clockwise
-            case "upsideDown": .upsideDown
-            case "counterClockwise": .counterClockwise
-            case "other": .other
-            default: .otherValue(rawValue)
+            case "affiliateProgramStatusUnspecified": .affiliateProgramStatusUnspecified
+            case "active": .active
+            case "inactive": .inactive
+            default: .other(rawValue)
             }
     }
 
@@ -59,23 +46,19 @@ extension Google.YouTube.VideoFileDetailsVideoStream.Rotation {
 
     public var description: String {
         switch self {
-        case .none: "none"
-        case .clockwise: "clockwise"
-        case .upsideDown: "upsideDown"
-        case .counterClockwise: "counterClockwise"
-        case .other: "other"
-        case .otherValue(let value): value
+        case .affiliateProgramStatusUnspecified: "affiliateProgramStatusUnspecified"
+        case .active: "active"
+        case .inactive: "inactive"
+        case .other(let value): value
         }
     }
 }
 
-extension Google.YouTube.VideoFileDetailsVideoStream {
-    public enum Rotation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case clockwise
-        case upsideDown
-        case counterClockwise
-        case other
-        case otherValue(String)
+extension Google.YouTube.ChannelToAffiliateProgramLinkDetails {
+    public enum ProgramStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case affiliateProgramStatusUnspecified
+        case active
+        case inactive
+        case other(String)
     }
 }

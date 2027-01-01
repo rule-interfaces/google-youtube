@@ -4,76 +4,42 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PlaylistStatus: Hashable, Sendable, JSON.Coded {
-        @Named("podcastStatus")
-        public var podcastStatus: Google.YouTube.PlaylistStatus.PodcastStatus?
-        @Named("privacyStatus")
-        public var privacyStatus: Google.YouTube.PlaylistStatus.PrivacyStatus?
+    public struct LiveChatMessageAuthorDetails: Hashable, Sendable, JSON.Coded {
+        @Named("channelId")
+        public var channelId: String?
+        @Named("channelUrl")
+        public var channelUrl: String?
+        @Named("displayName")
+        public var displayName: String?
+        @Named("isChatModerator")
+        public var isChatModerator: Bool?
+        @Named("isChatOwner")
+        public var isChatOwner: Bool?
+        @Named("isChatSponsor")
+        public var isChatSponsor: Bool?
+        @Named("isVerified")
+        public var isVerified: Bool?
+        @Named("profileImageUrl")
+        public var profileImageUrl: String?
 
-        public init(podcastStatus: Google.YouTube.PlaylistStatus.PodcastStatus? = nil, privacyStatus: Google.YouTube.PlaylistStatus.PrivacyStatus? = nil) {
-            self.podcastStatus = podcastStatus
-            self.privacyStatus = privacyStatus
+        public init(
+            channelId: String? = nil,
+            channelUrl: String? = nil,
+            displayName: String? = nil,
+            isChatModerator: Bool? = nil,
+            isChatOwner: Bool? = nil,
+            isChatSponsor: Bool? = nil,
+            isVerified: Bool? = nil,
+            profileImageUrl: String? = nil
+        ) {
+            self.channelId = channelId
+            self.channelUrl = channelUrl
+            self.displayName = displayName
+            self.isChatModerator = isChatModerator
+            self.isChatOwner = isChatOwner
+            self.isChatSponsor = isChatSponsor
+            self.isVerified = isVerified
+            self.profileImageUrl = profileImageUrl
         }
-    }
-}
-
-extension Google.YouTube.PlaylistStatus.PodcastStatus {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "enabled": .enabled
-            case "disabled": .disabled
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .enabled: "enabled"
-        case .disabled: "disabled"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.YouTube.PlaylistStatus.PrivacyStatus {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "public": .`public`
-            case "unlisted": .unlisted
-            case "private": .`private`
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .`public`: "public"
-        case .unlisted: "unlisted"
-        case .`private`: "private"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.YouTube.PlaylistStatus {
-    public enum PodcastStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case enabled
-        case disabled
-        case other(String)
-    }
-}
-
-extension Google.YouTube.PlaylistStatus {
-    public enum PrivacyStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case `public`
-        case unlisted
-        case `private`
-        case other(String)
     }
 }

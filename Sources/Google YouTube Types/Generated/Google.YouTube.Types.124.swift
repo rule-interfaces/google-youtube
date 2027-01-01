@@ -4,18 +4,21 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MonitorStreamInfo: Hashable, Sendable, JSON.Coded {
-        @Named("broadcastStreamDelayMs")
-        public var broadcastStreamDelayMs: UInt32?
-        @Named("embedHtml")
-        public var embedHtml: String?
-        @Named("enableMonitorStream")
-        public var enableMonitorStream: Bool?
+    public struct Activity: Hashable, Sendable, JSON.Coded {
+        @Named("contentDetails")
+        public var contentDetails: Google.YouTube.ActivityContentDetails?
+        public var etag: String?
+        public var id: String?
+        public var kind: String?
+        public var snippet: Google.YouTube.ActivitySnippet?
 
-        public init(broadcastStreamDelayMs: UInt32? = nil, embedHtml: String? = nil, enableMonitorStream: Bool? = nil) {
-            self.broadcastStreamDelayMs = broadcastStreamDelayMs
-            self.embedHtml = embedHtml
-            self.enableMonitorStream = enableMonitorStream
+        @inline(never)
+        public init(contentDetails: Google.YouTube.ActivityContentDetails? = nil, etag: String? = nil, id: String? = nil, kind: String? = nil, snippet: Google.YouTube.ActivitySnippet? = nil) {
+            self.contentDetails = contentDetails
+            self.etag = etag
+            self.id = id
+            self.kind = kind
+            self.snippet = snippet
         }
     }
 }

@@ -1,33 +1,61 @@
 public import Google_YouTube_Types
+public import HTTP
+public import HTTP_Router_Reply
 
-extension Google.YouTube.Path.LiveChat.Messages {
-    public struct Stream: Sendable {
+extension Google.YouTube.Path.ChannelBanners.Insert {
+    public struct Resumable: Sendable {
         package let contract: GoogleYouTubeContracts.API
     }
 }
 
-extension Google.YouTube.Path.LiveChat.Messages {
-    public var stream: Google.YouTube.Path.LiveChat.Messages.Stream { .init(contract: contract) }
+extension Google.YouTube.Path.ChannelBanners.Insert {
+    public var resumable: Google.YouTube.Path.ChannelBanners.Insert.Resumable { .init(contract: contract) }
 }
 
-extension Google.YouTube.Path.LiveChat.Messages.Stream {
-    public func get(
-        hl: String? = nil,
-        liveChatId: String? = nil,
-        maxResults: UInt32? = nil,
-        pageToken: String? = nil,
-        part: [String]? = nil,
-        profileImageSize: UInt32? = nil
-    ) async throws(Google.YouTube.Failure) -> Google.YouTube.LiveChatMessageListResponse {
-        try await self.contract.liveChat.messages.stream.get(
-            GoogleYouTubeContracts.API.LiveChat.Messages.Stream.Request.GetQuery(
-                hl: hl,
-                liveChatId: liveChatId,
-                maxResults: maxResults,
-                pageToken: pageToken,
-                part: part,
-                profileImageSize: profileImageSize
-            )
+extension Google.YouTube.Path.ChannelBanners.Insert.Resumable {
+    public func create(
+        channelId: String? = nil,
+        onBehalfOfContentOwner: String? = nil,
+        onBehalfOfContentOwnerChannel: String? = nil,
+        fields: String? = nil,
+        etag: String? = nil,
+        kind: String? = nil,
+        url: String? = nil,
+        xUploadContentType: String? = nil,
+        xUploadContentLength: Int64? = nil
+    ) async throws(Google.YouTube.Failure) {
+        _ = try await self.contract.channelBanners.insert.resumable.create(
+            GoogleYouTubeContracts.API.ChannelBanners.Insert.Resumable.Request.CreateQuery(
+                channelId: channelId,
+                onBehalfOfContentOwner: onBehalfOfContentOwner,
+                onBehalfOfContentOwnerChannel: onBehalfOfContentOwnerChannel,
+                fields: fields
+            ),
+            GoogleYouTubeContracts.API.ChannelBanners.Insert.Resumable.Request.CreateHeaders(xUploadContentType: xUploadContentType, xUploadContentLength: xUploadContentLength),
+            GoogleYouTubeContracts.API.ChannelBanners.Insert.Resumable.Request.Create(etag: etag, kind: kind, url: url)
+        )
+    }
+
+    public func createReply(
+        channelId: String? = nil,
+        onBehalfOfContentOwner: String? = nil,
+        onBehalfOfContentOwnerChannel: String? = nil,
+        fields: String? = nil,
+        etag: String? = nil,
+        kind: String? = nil,
+        url: String? = nil,
+        xUploadContentType: String? = nil,
+        xUploadContentLength: Int64? = nil
+    ) async throws(Google.YouTube.Failure) -> HTTP.Reply.Message<GoogleYouTubeContracts.API.ChannelBanners.Insert.Resumable.Reply.CreateHeaders, HTTP.Reply.Nothing> {
+        try await self.contract.channelBanners.insert.resumable.create(
+            GoogleYouTubeContracts.API.ChannelBanners.Insert.Resumable.Request.CreateQuery(
+                channelId: channelId,
+                onBehalfOfContentOwner: onBehalfOfContentOwner,
+                onBehalfOfContentOwnerChannel: onBehalfOfContentOwnerChannel,
+                fields: fields
+            ),
+            GoogleYouTubeContracts.API.ChannelBanners.Insert.Resumable.Request.CreateHeaders(xUploadContentType: xUploadContentType, xUploadContentLength: xUploadContentLength),
+            GoogleYouTubeContracts.API.ChannelBanners.Insert.Resumable.Request.Create(etag: etag, kind: kind, url: url)
         )
     }
 }

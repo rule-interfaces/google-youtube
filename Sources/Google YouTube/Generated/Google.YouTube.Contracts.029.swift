@@ -4,79 +4,170 @@ public import Form
 public import Form_Macros
 public import Google_YouTube_Types
 public import HTTP
-import HTTP_Router
-import HTTP_Router_Form
+public import HTTP_Router
+public import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
+import HTTP_Router_JSON
+public import HTTP_Router_Reply
+public import IETF_RFC_3986
+public import IETF_RFC_9110
 public import Interface
 import JSON
 
-extension GoogleYouTubeContracts.API.PlaylistImages {
+extension GoogleYouTubeContracts.API.Resumable.Thumbnails {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Upload: Upload.Interface, Sendable {
+    public struct Set: GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Interface, Sendable {
         public protocol Interface {
-            func create(_ query: GoogleYouTubeContracts.API.PlaylistImages.Upload.Request.CreateQuery, _ request: [Byte]) async throws(Google.YouTube.Failure) -> Google.YouTube.PlaylistImage
-            func replace(_ query: GoogleYouTubeContracts.API.PlaylistImages.Upload.Request.ReplaceQuery, _ request: [Byte]) async throws(Google.YouTube.Failure) -> Google.YouTube.PlaylistImage
+            func send(
+                url: IETF.RFC.`3986`.URI,
+                _ headers: GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Request.SendHeaders,
+                _ request: [Byte]
+            ) async throws(Google.YouTube.Failure)
+                -> HTTP.Reply.Message<GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Reply.SendHeaders, GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Reply.SendReply>
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.PlaylistImages.Upload: HTTP.Interface {}
+extension GoogleYouTubeContracts.API.Resumable.Thumbnails.Set: HTTP.Interface {}
 
-extension GoogleYouTubeContracts.API.PlaylistImages.Upload.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "upload/youtube/v3/playlistImages"
-        HTTP.Query.Pair("uploadType", "media")
-        HTTP.Query.form(GoogleYouTubeContracts.API.PlaylistImages.Upload.Request.CreateQuery.self)
-        HTTP.Body.Coded(HTTP.Body.Octets())
-    }
-}
-
-extension GoogleYouTubeContracts.API.PlaylistImages.Upload.Replace: HTTP.Operation {
+extension GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Send: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "upload/youtube/v3/playlistImages"
-        HTTP.Query.Pair("uploadType", "media")
-        HTTP.Query.form(GoogleYouTubeContracts.API.PlaylistImages.Upload.Request.ReplaceQuery.self)
+        HTTP.Target.Address()
+        HTTP.Header.record(GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Request.SendHeaders.self)
         HTTP.Body.Coded(HTTP.Body.Octets())
+    }
+
+    public static var isAddressed: Bool { true }
+
+    public static var reply:
+        HTTP.Reply.Answer<
+            HTTP.Reply.Parts<
+                HTTP.Header.Form<HTTP.Router.Response, GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Reply.SendHeaders>,
+                HTTP.Reply.Cases<GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Reply.SendReply>
+            >,
+            Google.YouTube.Failure.Refusal
+        >
+    {
+        .init(
+            HTTP.Reply.Parts(
+                HTTP.Header.reply(GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Reply.SendHeaders.self),
+                GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Reply.SendReply.coder,
+                redirects: true
+            ),
+            or: Google.YouTube.Failure.refusal
+        )
     }
 }
 
-extension GoogleYouTubeContracts.API.PlaylistImages.Upload {
+extension GoogleYouTubeContracts.API.Resumable.Thumbnails.Set {
     public enum Request {}
 }
 
-extension GoogleYouTubeContracts.API.PlaylistImages.Upload.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        @Named("onBehalfOfContentOwner")
-        public var onBehalfOfContentOwner: String?
-        @Named("onBehalfOfContentOwnerChannel")
-        public var onBehalfOfContentOwnerChannel: String?
-        public var part: [String]?
+extension GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Request {
+    public struct SendHeaders: Hashable, HTTP.Header.Record {
+        public var contentRange: String?
 
-        public init(onBehalfOfContentOwner: String? = nil, onBehalfOfContentOwnerChannel: String? = nil, part: [String]? = nil) {
-            self.onBehalfOfContentOwner = onBehalfOfContentOwner
-            self.onBehalfOfContentOwnerChannel = onBehalfOfContentOwnerChannel
-            self.part = part
+        public init(contentRange: String? = nil) {
+            self.contentRange = contentRange
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.PlaylistImages.Upload.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
-        @Named("onBehalfOfContentOwner")
-        public var onBehalfOfContentOwner: String?
-        public var part: [String]?
+extension GoogleYouTubeContracts.API.Resumable.Thumbnails.Set {
+    public enum Reply {}
+}
 
-        public init(onBehalfOfContentOwner: String? = nil, part: [String]? = nil) {
-            self.onBehalfOfContentOwner = onBehalfOfContentOwner
-            self.part = part
+extension GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Reply {
+    public struct SendHeaders: Hashable, HTTP.Header.Record {
+        public var range: String?
+
+        public init(range: String? = nil) {
+            self.range = range
         }
+    }
+}
+
+extension GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Reply {
+    public enum SendReply: Hashable, Sendable {
+        case ok(Google.YouTube.ThumbnailSetResponse)
+        case created(Google.YouTube.ThumbnailSetResponse)
+        case status308
+    }
+}
+
+extension GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Request.SendHeaders {
+    public static var names: [String] { ["Content-Range"] }
+    public static var lists: [String] { [] }
+    public static var prefixes: [String] { [] }
+
+    public init(values: Values, prefixed: [String: [String: String]]) {
+        self.init(contentRange: values.contentRange)
+    }
+
+    public var values: Values { .init(contentRange: contentRange) }
+
+    public var prefixed: [String: [String: String]] { [:] }
+}
+
+extension GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Request.SendHeaders {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        @Named("Content-Range")
+        public var contentRange: String?
+
+        public init(contentRange: String? = nil) {
+            self.contentRange = contentRange
+        }
+    }
+}
+
+extension GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Reply.SendHeaders {
+    public static var names: [String] { ["Range"] }
+    public static var lists: [String] { [] }
+    public static var prefixes: [String] { [] }
+
+    public init(values: Values, prefixed: [String: [String: String]]) {
+        self.init(range: values.range)
+    }
+
+    public var values: Values { .init(range: range) }
+
+    public var prefixed: [String: [String: String]] { [:] }
+}
+
+extension GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Reply.SendHeaders {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        @Named("Range")
+        public var range: String?
+
+        public init(range: String? = nil) {
+            self.range = range
+        }
+    }
+}
+
+extension GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Reply.SendReply {
+    static var coder: HTTP.Reply.Cases<GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Reply.SendReply> {
+        .init(
+            reading: { (status: HTTP.Status, reply: inout HTTP.Router.Response) throws(HTTP.Router.Error) in
+                switch status.code {
+                case 200: .ok(try HTTP.Reply.JSON(Google.YouTube.ThumbnailSetResponse.coder).parse(&reply))
+                case 201: .created(try HTTP.Reply.JSON(Google.YouTube.ThumbnailSetResponse.coder).parse(&reply))
+                case 308: .status308
+                default: throw .malformed
+                }
+            },
+            writing: { (value: GoogleYouTubeContracts.API.Resumable.Thumbnails.Set.Reply.SendReply, status: HTTP.Status, reply: inout HTTP.Router.Response) throws(HTTP.Router.Error) in
+                switch (value, status.code) {
+                case (.ok(let value), 200): try HTTP.Reply.JSON(Google.YouTube.ThumbnailSetResponse.coder).serialize(value, into: &reply)
+                case (.created(let value), 201): try HTTP.Reply.JSON(Google.YouTube.ThumbnailSetResponse.coder).serialize(value, into: &reply)
+                case (.status308, 308): break
+                default: throw .unprintable
+                }
+            }
+        )
     }
 }

@@ -4,43 +4,44 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoCategoryListResponse: Hashable, Sendable, JSON.Coded {
-        public var etag: String?
-        @Named("eventId")
-        public var eventId: String?
-        public var items: [Google.YouTube.VideoCategory]?
-        public var kind: String?
-        @Named("nextPageToken")
-        public var nextPageToken: String?
-        @Named("pageInfo")
-        public var pageInfo: Google.YouTube.PageInfo?
-        @Named("prevPageToken")
-        public var prevPageToken: String?
-        @Named("tokenPagination")
-        public var tokenPagination: JSON?
-        @Named("visitorId")
-        public var visitorId: String?
+    public struct PlaylistItemStatus: Hashable, Sendable, JSON.Coded {
+        @Named("privacyStatus")
+        public var privacyStatus: Google.YouTube.PlaylistItemStatus.PrivacyStatus?
 
-        public init(
-            etag: String? = nil,
-            eventId: String? = nil,
-            items: [Google.YouTube.VideoCategory]? = nil,
-            kind: String? = nil,
-            nextPageToken: String? = nil,
-            pageInfo: Google.YouTube.PageInfo? = nil,
-            prevPageToken: String? = nil,
-            tokenPagination: JSON? = nil,
-            visitorId: String? = nil
-        ) {
-            self.etag = etag
-            self.eventId = eventId
-            self.items = items
-            self.kind = kind
-            self.nextPageToken = nextPageToken
-            self.pageInfo = pageInfo
-            self.prevPageToken = prevPageToken
-            self.tokenPagination = tokenPagination
-            self.visitorId = visitorId
+        public init(privacyStatus: Google.YouTube.PlaylistItemStatus.PrivacyStatus? = nil) {
+            self.privacyStatus = privacyStatus
         }
+    }
+}
+
+extension Google.YouTube.PlaylistItemStatus.PrivacyStatus {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "public": .`public`
+            case "unlisted": .unlisted
+            case "private": .`private`
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .`public`: "public"
+        case .unlisted: "unlisted"
+        case .`private`: "private"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.YouTube.PlaylistItemStatus {
+    public enum PrivacyStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case `public`
+        case unlisted
+        case `private`
+        case other(String)
     }
 }

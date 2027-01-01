@@ -4,11 +4,11 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PlaylistItemListResponse: Hashable, Sendable, JSON.Coded {
+    public struct LiveBroadcastListResponse: Hashable, Sendable, JSON.Coded {
         public var etag: String?
         @Named("eventId")
         public var eventId: String?
-        public var items: [Google.YouTube.PlaylistItem]?
+        public var items: [Google.YouTube.LiveBroadcast]?
         public var kind: String?
         @Named("nextPageToken")
         public var nextPageToken: String?
@@ -24,7 +24,7 @@ extension Google.YouTube {
         public init(
             etag: String? = nil,
             eventId: String? = nil,
-            items: [Google.YouTube.PlaylistItem]? = nil,
+            items: [Google.YouTube.LiveBroadcast]? = nil,
             kind: String? = nil,
             nextPageToken: String? = nil,
             pageInfo: Google.YouTube.PageInfo? = nil,

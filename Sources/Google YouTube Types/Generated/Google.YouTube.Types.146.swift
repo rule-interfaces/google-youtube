@@ -1,19 +1,26 @@
+public import Coder
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SuperChatEvent: Hashable, Sendable, JSON.Coded {
-        public var etag: String?
-        public var id: String?
-        public var kind: String?
-        public var snippet: Google.YouTube.SuperChatEventSnippet?
+    public struct LiveChatSuperChatDetails: Hashable, Sendable, JSON.Coded {
+        @Named("amountDisplayString")
+        public var amountDisplayString: String?
+        @Named("amountMicros")
+        public var amountMicros: Coder::Coder.Text<UInt64>?
+        public var currency: String?
+        public var tier: UInt32?
+        @Named("userComment")
+        public var userComment: String?
 
-        public init(etag: String? = nil, id: String? = nil, kind: String? = nil, snippet: Google.YouTube.SuperChatEventSnippet? = nil) {
-            self.etag = etag
-            self.id = id
-            self.kind = kind
-            self.snippet = snippet
+        public init(amountDisplayString: String? = nil, amountMicros: Coder::Coder.Text<UInt64>? = nil, currency: String? = nil, tier: UInt32? = nil, userComment: String? = nil) {
+            self.amountDisplayString = amountDisplayString
+            self.amountMicros = amountMicros
+            self.currency = currency
+            self.tier = tier
+            self.userComment = userComment
         }
     }
 }

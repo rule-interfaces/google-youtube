@@ -1,53 +1,35 @@
-public import Coder
-import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SearchResultSnippet: Hashable, Sendable, JSON.Coded {
-        @Named("channelId")
-        public var channelId: String?
-        @Named("channelTitle")
-        public var channelTitle: String?
+    public struct LiveStreamConfigurationIssue: Hashable, Sendable, JSON.Coded {
         public var description: String?
-        @Named("liveBroadcastContent")
-        public var liveBroadcastContent: Google.YouTube.SearchResultSnippet.LiveBroadcastContent?
-        @Named("publishedAt")
-        public var publishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var thumbnails: Google.YouTube.ThumbnailDetails?
-        public var title: String?
+        public var reason: String?
+        public var severity: Google.YouTube.LiveStreamConfigurationIssue.Severity?
+        public var type: Google.YouTube.LiveStreamConfigurationIssue.TypeValue?
 
         public init(
-            channelId: String? = nil,
-            channelTitle: String? = nil,
             description: String? = nil,
-            liveBroadcastContent: Google.YouTube.SearchResultSnippet.LiveBroadcastContent? = nil,
-            publishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            thumbnails: Google.YouTube.ThumbnailDetails? = nil,
-            title: String? = nil
+            reason: String? = nil,
+            severity: Google.YouTube.LiveStreamConfigurationIssue.Severity? = nil,
+            type: Google.YouTube.LiveStreamConfigurationIssue.TypeValue? = nil
         ) {
-            self.channelId = channelId
-            self.channelTitle = channelTitle
             self.description = description
-            self.liveBroadcastContent = liveBroadcastContent
-            self.publishedAt = publishedAt
-            self.thumbnails = thumbnails
-            self.title = title
+            self.reason = reason
+            self.severity = severity
+            self.type = type
         }
     }
 }
 
-extension Google.YouTube.SearchResultSnippet.LiveBroadcastContent {
+extension Google.YouTube.LiveStreamConfigurationIssue.Severity {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "none": .none
-            case "upcoming": .upcoming
-            case "live": .live
-            case "completed": .completed
+            case "info": .info
+            case "warning": .warning
+            case "error": .error
             default: .other(rawValue)
             }
     }
@@ -56,21 +38,144 @@ extension Google.YouTube.SearchResultSnippet.LiveBroadcastContent {
 
     public var description: String {
         switch self {
-        case .none: "none"
-        case .upcoming: "upcoming"
-        case .live: "live"
-        case .completed: "completed"
+        case .info: "info"
+        case .warning: "warning"
+        case .error: "error"
         case .other(let value): value
         }
     }
 }
 
-extension Google.YouTube.SearchResultSnippet {
-    public enum LiveBroadcastContent: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case upcoming
-        case live
-        case completed
+extension Google.YouTube.LiveStreamConfigurationIssue.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "gopSizeOver": .gopSizeOver
+            case "gopSizeLong": .gopSizeLong
+            case "gopSizeShort": .gopSizeShort
+            case "openGop": .openGop
+            case "badContainer": .badContainer
+            case "audioBitrateHigh": .audioBitrateHigh
+            case "audioBitrateLow": .audioBitrateLow
+            case "audioSampleRate": .audioSampleRate
+            case "bitrateHigh": .bitrateHigh
+            case "bitrateLow": .bitrateLow
+            case "audioCodec": .audioCodec
+            case "videoCodec": .videoCodec
+            case "noAudioStream": .noAudioStream
+            case "noVideoStream": .noVideoStream
+            case "multipleVideoStreams": .multipleVideoStreams
+            case "multipleAudioStreams": .multipleAudioStreams
+            case "audioTooManyChannels": .audioTooManyChannels
+            case "interlacedVideo": .interlacedVideo
+            case "frameRateHigh": .frameRateHigh
+            case "resolutionMismatch": .resolutionMismatch
+            case "videoCodecMismatch": .videoCodecMismatch
+            case "videoInterlaceMismatch": .videoInterlaceMismatch
+            case "videoProfileMismatch": .videoProfileMismatch
+            case "videoBitrateMismatch": .videoBitrateMismatch
+            case "framerateMismatch": .framerateMismatch
+            case "gopMismatch": .gopMismatch
+            case "audioSampleRateMismatch": .audioSampleRateMismatch
+            case "audioStereoMismatch": .audioStereoMismatch
+            case "audioCodecMismatch": .audioCodecMismatch
+            case "audioBitrateMismatch": .audioBitrateMismatch
+            case "videoResolutionSuboptimal": .videoResolutionSuboptimal
+            case "videoResolutionUnsupported": .videoResolutionUnsupported
+            case "videoIngestionStarved": .videoIngestionStarved
+            case "videoIngestionFasterThanRealtime": .videoIngestionFasterThanRealtime
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .gopSizeOver: "gopSizeOver"
+        case .gopSizeLong: "gopSizeLong"
+        case .gopSizeShort: "gopSizeShort"
+        case .openGop: "openGop"
+        case .badContainer: "badContainer"
+        case .audioBitrateHigh: "audioBitrateHigh"
+        case .audioBitrateLow: "audioBitrateLow"
+        case .audioSampleRate: "audioSampleRate"
+        case .bitrateHigh: "bitrateHigh"
+        case .bitrateLow: "bitrateLow"
+        case .audioCodec: "audioCodec"
+        case .videoCodec: "videoCodec"
+        case .noAudioStream: "noAudioStream"
+        case .noVideoStream: "noVideoStream"
+        case .multipleVideoStreams: "multipleVideoStreams"
+        case .multipleAudioStreams: "multipleAudioStreams"
+        case .audioTooManyChannels: "audioTooManyChannels"
+        case .interlacedVideo: "interlacedVideo"
+        case .frameRateHigh: "frameRateHigh"
+        case .resolutionMismatch: "resolutionMismatch"
+        case .videoCodecMismatch: "videoCodecMismatch"
+        case .videoInterlaceMismatch: "videoInterlaceMismatch"
+        case .videoProfileMismatch: "videoProfileMismatch"
+        case .videoBitrateMismatch: "videoBitrateMismatch"
+        case .framerateMismatch: "framerateMismatch"
+        case .gopMismatch: "gopMismatch"
+        case .audioSampleRateMismatch: "audioSampleRateMismatch"
+        case .audioStereoMismatch: "audioStereoMismatch"
+        case .audioCodecMismatch: "audioCodecMismatch"
+        case .audioBitrateMismatch: "audioBitrateMismatch"
+        case .videoResolutionSuboptimal: "videoResolutionSuboptimal"
+        case .videoResolutionUnsupported: "videoResolutionUnsupported"
+        case .videoIngestionStarved: "videoIngestionStarved"
+        case .videoIngestionFasterThanRealtime: "videoIngestionFasterThanRealtime"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.YouTube.LiveStreamConfigurationIssue {
+    public enum Severity: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case info
+        case warning
+        case error
+        case other(String)
+    }
+}
+
+extension Google.YouTube.LiveStreamConfigurationIssue {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case gopSizeOver
+        case gopSizeLong
+        case gopSizeShort
+        case openGop
+        case badContainer
+        case audioBitrateHigh
+        case audioBitrateLow
+        case audioSampleRate
+        case bitrateHigh
+        case bitrateLow
+        case audioCodec
+        case videoCodec
+        case noAudioStream
+        case noVideoStream
+        case multipleVideoStreams
+        case multipleAudioStreams
+        case audioTooManyChannels
+        case interlacedVideo
+        case frameRateHigh
+        case resolutionMismatch
+        case videoCodecMismatch
+        case videoInterlaceMismatch
+        case videoProfileMismatch
+        case videoBitrateMismatch
+        case framerateMismatch
+        case gopMismatch
+        case audioSampleRateMismatch
+        case audioStereoMismatch
+        case audioCodecMismatch
+        case audioBitrateMismatch
+        case videoResolutionSuboptimal
+        case videoResolutionUnsupported
+        case videoIngestionStarved
+        case videoIngestionFasterThanRealtime
         case other(String)
     }
 }

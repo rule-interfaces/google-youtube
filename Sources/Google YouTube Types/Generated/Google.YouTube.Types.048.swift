@@ -4,43 +4,101 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveChatModeratorListResponse: Hashable, Sendable, JSON.Coded {
-        public var etag: String?
-        @Named("eventId")
-        public var eventId: String?
-        public var items: [Google.YouTube.LiveChatModerator]?
-        public var kind: String?
-        @Named("nextPageToken")
-        public var nextPageToken: String?
-        @Named("pageInfo")
-        public var pageInfo: Google.YouTube.PageInfo?
-        @Named("prevPageToken")
-        public var prevPageToken: String?
-        @Named("tokenPagination")
-        public var tokenPagination: JSON?
-        @Named("visitorId")
-        public var visitorId: String?
+    public struct ChannelStatus: Hashable, Sendable, JSON.Coded {
+        @Named("isChannelMonetizationEnabled")
+        public var isChannelMonetizationEnabled: Bool?
+        @Named("isLinked")
+        public var isLinked: Bool?
+        @Named("longUploadsStatus")
+        public var longUploadsStatus: Google.YouTube.ChannelStatus.LongUploadsStatus?
+        @Named("madeForKids")
+        public var madeForKids: Bool?
+        @Named("privacyStatus")
+        public var privacyStatus: Google.YouTube.ChannelStatus.PrivacyStatus?
+        @Named("selfDeclaredMadeForKids")
+        public var selfDeclaredMadeForKids: Bool?
 
         public init(
-            etag: String? = nil,
-            eventId: String? = nil,
-            items: [Google.YouTube.LiveChatModerator]? = nil,
-            kind: String? = nil,
-            nextPageToken: String? = nil,
-            pageInfo: Google.YouTube.PageInfo? = nil,
-            prevPageToken: String? = nil,
-            tokenPagination: JSON? = nil,
-            visitorId: String? = nil
+            isChannelMonetizationEnabled: Bool? = nil,
+            isLinked: Bool? = nil,
+            longUploadsStatus: Google.YouTube.ChannelStatus.LongUploadsStatus? = nil,
+            madeForKids: Bool? = nil,
+            privacyStatus: Google.YouTube.ChannelStatus.PrivacyStatus? = nil,
+            selfDeclaredMadeForKids: Bool? = nil
         ) {
-            self.etag = etag
-            self.eventId = eventId
-            self.items = items
-            self.kind = kind
-            self.nextPageToken = nextPageToken
-            self.pageInfo = pageInfo
-            self.prevPageToken = prevPageToken
-            self.tokenPagination = tokenPagination
-            self.visitorId = visitorId
+            self.isChannelMonetizationEnabled = isChannelMonetizationEnabled
+            self.isLinked = isLinked
+            self.longUploadsStatus = longUploadsStatus
+            self.madeForKids = madeForKids
+            self.privacyStatus = privacyStatus
+            self.selfDeclaredMadeForKids = selfDeclaredMadeForKids
         }
+    }
+}
+
+extension Google.YouTube.ChannelStatus.LongUploadsStatus {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "longUploadsUnspecified": .longUploadsUnspecified
+            case "allowed": .allowed
+            case "eligible": .eligible
+            case "disallowed": .disallowed
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .longUploadsUnspecified: "longUploadsUnspecified"
+        case .allowed: "allowed"
+        case .eligible: "eligible"
+        case .disallowed: "disallowed"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.YouTube.ChannelStatus.PrivacyStatus {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "public": .`public`
+            case "unlisted": .unlisted
+            case "private": .`private`
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .`public`: "public"
+        case .unlisted: "unlisted"
+        case .`private`: "private"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.YouTube.ChannelStatus {
+    public enum LongUploadsStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case longUploadsUnspecified
+        case allowed
+        case eligible
+        case disallowed
+        case other(String)
+    }
+}
+
+extension Google.YouTube.ChannelStatus {
+    public enum PrivacyStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case `public`
+        case unlisted
+        case `private`
+        case other(String)
     }
 }

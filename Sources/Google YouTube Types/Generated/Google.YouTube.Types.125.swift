@@ -4,52 +4,62 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CuepointSchedule: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool?
-        @Named("pauseAdsUntil")
-        public var pauseAdsUntil: String?
-        @Named("repeatIntervalSecs")
-        public var repeatIntervalSecs: Int32?
-        @Named("scheduleStrategy")
-        public var scheduleStrategy: Google.YouTube.CuepointSchedule.ScheduleStrategy?
+    public struct ChannelSettings: Hashable, Sendable, JSON.Coded {
+        public var country: String?
+        @Named("defaultLanguage")
+        public var defaultLanguage: String?
+        @Named("defaultTab")
+        public var defaultTab: String?
+        public var description: String?
+        @Named("featuredChannelsTitle")
+        public var featuredChannelsTitle: String?
+        @Named("featuredChannelsUrls")
+        public var featuredChannelsUrls: [String]?
+        public var keywords: String?
+        @Named("moderateComments")
+        public var moderateComments: Bool?
+        @Named("profileColor")
+        public var profileColor: String?
+        @Named("showBrowseView")
+        public var showBrowseView: Bool?
+        @Named("showRelatedChannels")
+        public var showRelatedChannels: Bool?
+        public var title: String?
+        @Named("trackingAnalyticsAccountId")
+        public var trackingAnalyticsAccountId: String?
+        @Named("unsubscribedTrailer")
+        public var unsubscribedTrailer: String?
 
-        public init(enabled: Bool? = nil, pauseAdsUntil: String? = nil, repeatIntervalSecs: Int32? = nil, scheduleStrategy: Google.YouTube.CuepointSchedule.ScheduleStrategy? = nil) {
-            self.enabled = enabled
-            self.pauseAdsUntil = pauseAdsUntil
-            self.repeatIntervalSecs = repeatIntervalSecs
-            self.scheduleStrategy = scheduleStrategy
+        public init(
+            country: String? = nil,
+            defaultLanguage: String? = nil,
+            defaultTab: String? = nil,
+            description: String? = nil,
+            featuredChannelsTitle: String? = nil,
+            featuredChannelsUrls: [String]? = nil,
+            keywords: String? = nil,
+            moderateComments: Bool? = nil,
+            profileColor: String? = nil,
+            showBrowseView: Bool? = nil,
+            showRelatedChannels: Bool? = nil,
+            title: String? = nil,
+            trackingAnalyticsAccountId: String? = nil,
+            unsubscribedTrailer: String? = nil
+        ) {
+            self.country = country
+            self.defaultLanguage = defaultLanguage
+            self.defaultTab = defaultTab
+            self.description = description
+            self.featuredChannelsTitle = featuredChannelsTitle
+            self.featuredChannelsUrls = featuredChannelsUrls
+            self.keywords = keywords
+            self.moderateComments = moderateComments
+            self.profileColor = profileColor
+            self.showBrowseView = showBrowseView
+            self.showRelatedChannels = showRelatedChannels
+            self.title = title
+            self.trackingAnalyticsAccountId = trackingAnalyticsAccountId
+            self.unsubscribedTrailer = unsubscribedTrailer
         }
-    }
-}
-
-extension Google.YouTube.CuepointSchedule.ScheduleStrategy {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "scheduleStrategyUnspecified": .scheduleStrategyUnspecified
-            case "concurrent": .concurrent
-            case "nonConcurrent": .nonConcurrent
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .scheduleStrategyUnspecified: "scheduleStrategyUnspecified"
-        case .concurrent: "concurrent"
-        case .nonConcurrent: "nonConcurrent"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.YouTube.CuepointSchedule {
-    public enum ScheduleStrategy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case scheduleStrategyUnspecified
-        case concurrent
-        case nonConcurrent
-        case other(String)
     }
 }

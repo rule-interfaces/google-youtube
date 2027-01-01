@@ -7,45 +7,52 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PlaylistSnippet: Hashable, Sendable, JSON.Coded {
-        @Named("channelId")
-        public var channelId: String?
-        @Named("channelTitle")
-        public var channelTitle: String?
-        @Named("defaultLanguage")
-        public var defaultLanguage: String?
-        public var description: String?
-        public var localized: Google.YouTube.PlaylistLocalization?
-        @Named("publishedAt")
-        public var publishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var tags: [String]?
-        @Named("thumbnailVideoId")
-        public var thumbnailVideoId: String?
-        public var thumbnails: Google.YouTube.ThumbnailDetails?
-        public var title: String?
+    public struct LiveChatMessageListResponse: Hashable, Sendable, JSON.Coded {
+        @Named("activePollItem")
+        public var activePollItem: Google.YouTube.LiveChatMessage?
+        public var etag: String?
+        @Named("eventId")
+        public var eventId: String?
+        public var items: [Google.YouTube.LiveChatMessage]?
+        public var kind: String?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
+        @Named("offlineAt")
+        public var offlineAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("pageInfo")
+        public var pageInfo: Google.YouTube.PageInfo?
+        @Named("pollingIntervalMillis")
+        public var pollingIntervalMillis: UInt32?
+        @Named("tokenPagination")
+        public var tokenPagination: JSON?
+        @Named("visitorId")
+        public var visitorId: String?
 
+        @inline(never)
         public init(
-            channelId: String? = nil,
-            channelTitle: String? = nil,
-            defaultLanguage: String? = nil,
-            description: String? = nil,
-            localized: Google.YouTube.PlaylistLocalization? = nil,
-            publishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            tags: [String]? = nil,
-            thumbnailVideoId: String? = nil,
-            thumbnails: Google.YouTube.ThumbnailDetails? = nil,
-            title: String? = nil
+            activePollItem: Google.YouTube.LiveChatMessage? = nil,
+            etag: String? = nil,
+            eventId: String? = nil,
+            items: [Google.YouTube.LiveChatMessage]? = nil,
+            kind: String? = nil,
+            nextPageToken: String? = nil,
+            offlineAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            pageInfo: Google.YouTube.PageInfo? = nil,
+            pollingIntervalMillis: UInt32? = nil,
+            tokenPagination: JSON? = nil,
+            visitorId: String? = nil
         ) {
-            self.channelId = channelId
-            self.channelTitle = channelTitle
-            self.defaultLanguage = defaultLanguage
-            self.description = description
-            self.localized = localized
-            self.publishedAt = publishedAt
-            self.tags = tags
-            self.thumbnailVideoId = thumbnailVideoId
-            self.thumbnails = thumbnails
-            self.title = title
+            self.activePollItem = activePollItem
+            self.etag = etag
+            self.eventId = eventId
+            self.items = items
+            self.kind = kind
+            self.nextPageToken = nextPageToken
+            self.offlineAt = offlineAt
+            self.pageInfo = pageInfo
+            self.pollingIntervalMillis = pollingIntervalMillis
+            self.tokenPagination = tokenPagination
+            self.visitorId = visitorId
         }
     }
 }

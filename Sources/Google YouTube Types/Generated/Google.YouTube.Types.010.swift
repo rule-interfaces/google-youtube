@@ -1,26 +1,55 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChannelSectionContentDetails: Hashable, Sendable, JSON.Coded {
-        public var channels: [String]?
-        public var playlists: [String]?
+    public struct VideoAgeGating: Hashable, Sendable, JSON.Coded {
+        @Named("alcoholContent")
+        public var alcoholContent: Bool?
+        public var restricted: Bool?
+        @Named("videoGameRating")
+        public var videoGameRating: Google.YouTube.VideoAgeGating.VideoGameRating?
 
-        public init(channels: [String]? = nil, playlists: [String]? = nil) {
-            self.channels = channels
-            self.playlists = playlists
+        public init(alcoholContent: Bool? = nil, restricted: Bool? = nil, videoGameRating: Google.YouTube.VideoAgeGating.VideoGameRating? = nil) {
+            self.alcoholContent = alcoholContent
+            self.restricted = restricted
+            self.videoGameRating = videoGameRating
         }
     }
 }
 
-extension Google.YouTube {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ChannelSectionLocalization: Hashable, Sendable, JSON.Coded {
-        public var title: String?
+extension Google.YouTube.VideoAgeGating.VideoGameRating {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "anyone": .anyone
+            case "m15Plus": .m15Plus
+            case "m16Plus": .m16Plus
+            case "m17Plus": .m17Plus
+            default: .other(rawValue)
+            }
+    }
 
-        public init(title: String? = nil) {
-            self.title = title
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .anyone: "anyone"
+        case .m15Plus: "m15Plus"
+        case .m16Plus: "m16Plus"
+        case .m17Plus: "m17Plus"
+        case .other(let value): value
         }
+    }
+}
+
+extension Google.YouTube.VideoAgeGating {
+    public enum VideoGameRating: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case anyone
+        case m15Plus
+        case m16Plus
+        case m17Plus
+        case other(String)
     }
 }

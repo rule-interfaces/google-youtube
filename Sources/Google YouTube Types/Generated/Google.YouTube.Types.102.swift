@@ -1,22 +1,34 @@
-public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoPlayer: Hashable, Sendable, JSON.Coded {
-        @Named("embedHeight")
-        public var embedHeight: Coder::Coder.Text<Int64>?
-        @Named("embedHtml")
-        public var embedHtml: String?
-        @Named("embedWidth")
-        public var embedWidth: Coder::Coder.Text<Int64>?
+    public struct Subscription: Hashable, Sendable, JSON.Coded {
+        @Named("contentDetails")
+        public var contentDetails: Google.YouTube.SubscriptionContentDetails?
+        public var etag: String?
+        public var id: String?
+        public var kind: String?
+        public var snippet: Google.YouTube.SubscriptionSnippet?
+        @Named("subscriberSnippet")
+        public var subscriberSnippet: Google.YouTube.SubscriptionSubscriberSnippet?
 
-        public init(embedHeight: Coder::Coder.Text<Int64>? = nil, embedHtml: String? = nil, embedWidth: Coder::Coder.Text<Int64>? = nil) {
-            self.embedHeight = embedHeight
-            self.embedHtml = embedHtml
-            self.embedWidth = embedWidth
+        @inline(never)
+        public init(
+            contentDetails: Google.YouTube.SubscriptionContentDetails? = nil,
+            etag: String? = nil,
+            id: String? = nil,
+            kind: String? = nil,
+            snippet: Google.YouTube.SubscriptionSnippet? = nil,
+            subscriberSnippet: Google.YouTube.SubscriptionSubscriberSnippet? = nil
+        ) {
+            self.contentDetails = contentDetails
+            self.etag = etag
+            self.id = id
+            self.kind = kind
+            self.snippet = snippet
+            self.subscriberSnippet = subscriberSnippet
         }
     }
 }

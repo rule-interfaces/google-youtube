@@ -13,8 +13,9 @@
                 create: { input throws(Google.YouTube.Failure) in try await rest.videos.create(input) },
                 replace: { input throws(Google.YouTube.Failure) in try await held.replace(input.request) },
                 delete: { input throws(Google.YouTube.Failure) in try await rest.videos.delete(input) },
-                getRating: rest.videos.getRating,
                 upload: rest.videos.upload,
+                getRating: rest.videos.getRating,
+                resumable: rest.videos.resumable,
                 rate: rest.videos.rate,
                 reportAbuse: rest.videos.reportAbuse
             )
@@ -29,7 +30,8 @@
             api.thumbnails = .init(
                 set: .init(
                     create: { input throws(Google.YouTube.Failure) in try await rest.thumbnails.set.create(input) },
-                    upload: .init(create: { input throws(Google.YouTube.Failure) in try await held.thumbnail(input.query, input.request) })
+                    upload: .init(create: { input throws(Google.YouTube.Failure) in try await held.thumbnail(input.query, input.request) }),
+                    resumable: rest.thumbnails.set.resumable
                 )
             )
             return api

@@ -3,22 +3,17 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AbuseType: Hashable, Sendable, JSON.Coded {
+    public struct Caption: Hashable, Sendable, JSON.Coded {
+        public var etag: String?
         public var id: String?
+        public var kind: String?
+        public var snippet: Google.YouTube.CaptionSnippet?
 
-        public init(id: String? = nil) {
+        public init(etag: String? = nil, id: String? = nil, kind: String? = nil, snippet: Google.YouTube.CaptionSnippet? = nil) {
+            self.etag = etag
             self.id = id
-        }
-    }
-}
-
-extension Google.YouTube {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct RelatedEntity: Hashable, Sendable, JSON.Coded {
-        public var entity: Google.YouTube.Entity?
-
-        public init(entity: Google.YouTube.Entity? = nil) {
-            self.entity = entity
+            self.kind = kind
+            self.snippet = snippet
         }
     }
 }

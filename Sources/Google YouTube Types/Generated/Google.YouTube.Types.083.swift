@@ -4,53 +4,39 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ThirdPartyLinkSnippet: Hashable, Sendable, JSON.Coded {
-        @Named("channelToAffiliateProgramLink")
-        public var channelToAffiliateProgramLink: Google.YouTube.ChannelToAffiliateProgramLinkDetails?
-        @Named("channelToStoreLink")
-        public var channelToStoreLink: Google.YouTube.ChannelToStoreLinkDetails?
-        public var type: Google.YouTube.ThirdPartyLinkSnippet.TypeValue?
+    public struct MemberListResponse: Hashable, Sendable, JSON.Coded {
+        public var etag: String?
+        @Named("eventId")
+        public var eventId: String?
+        public var items: [Google.YouTube.Member]?
+        public var kind: String?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
+        @Named("pageInfo")
+        public var pageInfo: Google.YouTube.PageInfo?
+        @Named("tokenPagination")
+        public var tokenPagination: JSON?
+        @Named("visitorId")
+        public var visitorId: String?
 
         public init(
-            channelToAffiliateProgramLink: Google.YouTube.ChannelToAffiliateProgramLinkDetails? = nil,
-            channelToStoreLink: Google.YouTube.ChannelToStoreLinkDetails? = nil,
-            type: Google.YouTube.ThirdPartyLinkSnippet.TypeValue? = nil
+            etag: String? = nil,
+            eventId: String? = nil,
+            items: [Google.YouTube.Member]? = nil,
+            kind: String? = nil,
+            nextPageToken: String? = nil,
+            pageInfo: Google.YouTube.PageInfo? = nil,
+            tokenPagination: JSON? = nil,
+            visitorId: String? = nil
         ) {
-            self.channelToAffiliateProgramLink = channelToAffiliateProgramLink
-            self.channelToStoreLink = channelToStoreLink
-            self.type = type
+            self.etag = etag
+            self.eventId = eventId
+            self.items = items
+            self.kind = kind
+            self.nextPageToken = nextPageToken
+            self.pageInfo = pageInfo
+            self.tokenPagination = tokenPagination
+            self.visitorId = visitorId
         }
-    }
-}
-
-extension Google.YouTube.ThirdPartyLinkSnippet.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "linkUnspecified": .linkUnspecified
-            case "channelToStoreLink": .channelToStoreLink
-            case "channelToAffiliateProgramLink": .channelToAffiliateProgramLink
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .linkUnspecified: "linkUnspecified"
-        case .channelToStoreLink: "channelToStoreLink"
-        case .channelToAffiliateProgramLink: "channelToAffiliateProgramLink"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.YouTube.ThirdPartyLinkSnippet {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case linkUnspecified
-        case channelToStoreLink
-        case channelToAffiliateProgramLink
-        case other(String)
     }
 }

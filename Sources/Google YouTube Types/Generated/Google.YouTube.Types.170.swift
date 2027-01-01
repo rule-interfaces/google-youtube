@@ -4,18 +4,14 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SuperStickerMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("altText")
-        public var altText: String?
-        @Named("altTextLanguage")
-        public var altTextLanguage: String?
-        @Named("stickerId")
-        public var stickerId: String?
+    public struct AvailabilityConfigGlobalConfig: Hashable, Sendable, JSON.Coded {
+        @Named("excludedRegionCodes")
+        public var excludedRegionCodes: [String]?
+        public var interval: Google.YouTube.Interval?
 
-        public init(altText: String? = nil, altTextLanguage: String? = nil, stickerId: String? = nil) {
-            self.altText = altText
-            self.altTextLanguage = altTextLanguage
-            self.stickerId = stickerId
+        public init(excludedRegionCodes: [String]? = nil, interval: Google.YouTube.Interval? = nil) {
+            self.excludedRegionCodes = excludedRegionCodes
+            self.interval = interval
         }
     }
 }

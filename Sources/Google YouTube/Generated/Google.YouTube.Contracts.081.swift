@@ -1,55 +1,39 @@
+public import Byte
 public import Google_YouTube_Types
+public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Multipart
 
-extension Google.YouTube.Path {
-    public struct LiveStreams: Sendable {
+extension Google.YouTube.Path.PlaylistImages {
+    public struct Upload: Sendable {
         package let contract: GoogleYouTubeContracts.API
     }
 }
 
-extension Google.YouTube.Path {
-    public var liveStreams: Google.YouTube.Path.LiveStreams { .init(contract: contract) }
+extension Google.YouTube.Path.PlaylistImages {
+    public var upload: Google.YouTube.Path.PlaylistImages.Upload { .init(contract: contract) }
 }
 
-extension Google.YouTube.Path.LiveStreams {
-    public func list(
-        part: [String],
-        id: [String]? = nil,
-        maxResults: UInt32? = nil,
-        mine: Bool? = nil,
-        onBehalfOfContentOwner: String? = nil,
-        onBehalfOfContentOwnerChannel: String? = nil,
-        pageToken: String? = nil
-    ) async throws(Google.YouTube.Failure) -> Google.YouTube.LiveStreamListResponse {
-        try await self.contract.liveStreams.list(
-            GoogleYouTubeContracts.API.LiveStreams.Request.ListQuery(
-                part: part,
-                id: id,
-                maxResults: maxResults,
-                mine: mine,
-                onBehalfOfContentOwner: onBehalfOfContentOwner,
-                onBehalfOfContentOwnerChannel: onBehalfOfContentOwnerChannel,
-                pageToken: pageToken
-            )
-        )
+extension Google.YouTube.Path.PlaylistImages.Upload {
+    public func multipart(
+        _ query: GoogleYouTubeContracts.API.PlaylistImages.Upload.Request.MultipartQuery,
+        _ request: HTTP.Body.Multipart.Related<Google.YouTube.PlaylistImage>
+    ) async throws(Google.YouTube.Failure) -> Google.YouTube.PlaylistImage {
+        try await self.contract.playlistImages.upload.multipart(query, request)
     }
 
-    public func create(
-        _ query: GoogleYouTubeContracts.API.LiveStreams.Request.CreateQuery,
-        _ request: GoogleYouTubeContracts.API.LiveStreams.Request.Create
-    ) async throws(Google.YouTube.Failure) -> Google.YouTube.LiveStream {
-        try await self.contract.liveStreams.create(query, request)
+    public func multipartUpload(
+        _ query: GoogleYouTubeContracts.API.PlaylistImages.Upload.Request.MultipartUploadQuery,
+        _ request: HTTP.Body.Multipart.Related<Google.YouTube.PlaylistImage>
+    ) async throws(Google.YouTube.Failure) -> Google.YouTube.PlaylistImage {
+        try await self.contract.playlistImages.upload.multipartUpload(query, request)
     }
 
-    public func replace(
-        _ query: GoogleYouTubeContracts.API.LiveStreams.Request.ReplaceQuery,
-        _ request: GoogleYouTubeContracts.API.LiveStreams.Request.Replace
-    ) async throws(Google.YouTube.Failure) -> Google.YouTube.LiveStream {
-        try await self.contract.liveStreams.replace(query, request)
+    public func create(_ query: GoogleYouTubeContracts.API.PlaylistImages.Upload.Request.CreateQuery, _ request: [Byte]) async throws(Google.YouTube.Failure) -> Google.YouTube.PlaylistImage {
+        try await self.contract.playlistImages.upload.create(query, request)
     }
 
-    public func delete(id: String, onBehalfOfContentOwner: String? = nil, onBehalfOfContentOwnerChannel: String? = nil) async throws(Google.YouTube.Failure) {
-        try await self.contract.liveStreams.delete(
-            GoogleYouTubeContracts.API.LiveStreams.Request.DeleteQuery(id: id, onBehalfOfContentOwner: onBehalfOfContentOwner, onBehalfOfContentOwnerChannel: onBehalfOfContentOwnerChannel)
-        )
+    public func replace(_ query: GoogleYouTubeContracts.API.PlaylistImages.Upload.Request.ReplaceQuery, _ request: [Byte]) async throws(Google.YouTube.Failure) -> Google.YouTube.PlaylistImage {
+        try await self.contract.playlistImages.upload.replace(query, request)
     }
 }

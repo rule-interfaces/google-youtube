@@ -5,47 +5,59 @@ public import Google_YouTube_Types
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
 
-extension GoogleYouTubeContracts.API.Thumbnails {
+extension GoogleYouTubeContracts.API.Comments {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Set: GoogleYouTubeContracts.API.Thumbnails.Set.Interface, Sendable {
+    public struct SetModerationStatus: SetModerationStatus.Interface, Sendable {
         public protocol Interface {
-            var upload: GoogleYouTubeContracts.API.Thumbnails.Set.Upload { get }
-            func create(_ query: GoogleYouTubeContracts.API.Thumbnails.Set.Request.CreateQuery) async throws(Google.YouTube.Failure) -> Google.YouTube.ThumbnailSetResponse
+            func create(_ query: GoogleYouTubeContracts.API.Comments.SetModerationStatus.Request.CreateQuery) async throws(Google.YouTube.Failure)
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.Thumbnails.Set: HTTP.Interface {}
+extension GoogleYouTubeContracts.API.Comments.SetModerationStatus: HTTP.Interface {}
 
-extension GoogleYouTubeContracts.API.Thumbnails.Set.Create: HTTP.Operation {
+extension GoogleYouTubeContracts.API.Comments.SetModerationStatus.Create: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "youtube/v3/thumbnails/set"
-        HTTP.Query.form(GoogleYouTubeContracts.API.Thumbnails.Set.Request.CreateQuery.self)
+        "youtube/v3/comments/setModerationStatus"
+        HTTP.Query.form(GoogleYouTubeContracts.API.Comments.SetModerationStatus.Request.CreateQuery.self)
     }
 }
 
-extension GoogleYouTubeContracts.API.Thumbnails.Set {
+extension GoogleYouTubeContracts.API.Comments.SetModerationStatus {
     public enum Request {}
 }
 
-extension GoogleYouTubeContracts.API.Thumbnails.Set.Request {
+extension GoogleYouTubeContracts.API.Comments.SetModerationStatus.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        @Named("videoId")
-        public var videoId: String
-        @Named("onBehalfOfContentOwner")
-        public var onBehalfOfContentOwner: String?
+        public var id: [String]
+        @Named("moderationStatus")
+        public var moderationStatus: GoogleYouTubeContracts.API.Comments.SetModerationStatus.Request.CreateQuery.ModerationStatus
+        @Named("banAuthor")
+        public var banAuthor: Bool?
 
-        public init(videoId: String, onBehalfOfContentOwner: String? = nil) {
-            self.videoId = videoId
-            self.onBehalfOfContentOwner = onBehalfOfContentOwner
+        public init(id: [String], moderationStatus: GoogleYouTubeContracts.API.Comments.SetModerationStatus.Request.CreateQuery.ModerationStatus, banAuthor: Bool? = nil) {
+            self.id = id
+            self.moderationStatus = moderationStatus
+            self.banAuthor = banAuthor
         }
+    }
+}
+
+extension GoogleYouTubeContracts.API.Comments.SetModerationStatus.Request.CreateQuery.ModerationStatus {
+    public var description: String { rawValue }
+}
+
+extension GoogleYouTubeContracts.API.Comments.SetModerationStatus.Request.CreateQuery {
+    public enum ModerationStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case published
+        case heldForReview
+        case likelySpam
+        case rejected
     }
 }

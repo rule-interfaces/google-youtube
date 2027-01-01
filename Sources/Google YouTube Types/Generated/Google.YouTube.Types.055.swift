@@ -4,53 +4,39 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveStreamStatus: Hashable, Sendable, JSON.Coded {
-        @Named("healthStatus")
-        public var healthStatus: Google.YouTube.LiveStreamHealthStatus?
-        @Named("streamStatus")
-        public var streamStatus: Google.YouTube.LiveStreamStatus.StreamStatus?
+    public struct CommentListResponse: Hashable, Sendable, JSON.Coded {
+        public var etag: String?
+        @Named("eventId")
+        public var eventId: String?
+        public var items: [Google.YouTube.Comment]?
+        public var kind: String?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
+        @Named("pageInfo")
+        public var pageInfo: Google.YouTube.PageInfo?
+        @Named("tokenPagination")
+        public var tokenPagination: JSON?
+        @Named("visitorId")
+        public var visitorId: String?
 
-        public init(healthStatus: Google.YouTube.LiveStreamHealthStatus? = nil, streamStatus: Google.YouTube.LiveStreamStatus.StreamStatus? = nil) {
-            self.healthStatus = healthStatus
-            self.streamStatus = streamStatus
+        public init(
+            etag: String? = nil,
+            eventId: String? = nil,
+            items: [Google.YouTube.Comment]? = nil,
+            kind: String? = nil,
+            nextPageToken: String? = nil,
+            pageInfo: Google.YouTube.PageInfo? = nil,
+            tokenPagination: JSON? = nil,
+            visitorId: String? = nil
+        ) {
+            self.etag = etag
+            self.eventId = eventId
+            self.items = items
+            self.kind = kind
+            self.nextPageToken = nextPageToken
+            self.pageInfo = pageInfo
+            self.tokenPagination = tokenPagination
+            self.visitorId = visitorId
         }
-    }
-}
-
-extension Google.YouTube.LiveStreamStatus.StreamStatus {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "created": .created
-            case "ready": .ready
-            case "active": .active
-            case "inactive": .inactive
-            case "error": .error
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .created: "created"
-        case .ready: "ready"
-        case .active: "active"
-        case .inactive: "inactive"
-        case .error: "error"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.YouTube.LiveStreamStatus {
-    public enum StreamStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case created
-        case ready
-        case active
-        case inactive
-        case error
-        case other(String)
     }
 }

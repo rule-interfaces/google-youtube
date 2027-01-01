@@ -4,36 +4,21 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveBroadcast: Hashable, Sendable, JSON.Coded {
-        @Named("contentDetails")
-        public var contentDetails: Google.YouTube.LiveBroadcastContentDetails?
+    public struct ThumbnailSetResponse: Hashable, Sendable, JSON.Coded {
         public var etag: String?
-        public var id: String?
+        @Named("eventId")
+        public var eventId: String?
+        public var items: [Google.YouTube.ThumbnailDetails]?
         public var kind: String?
-        @Named("monetizationDetails")
-        public var monetizationDetails: Google.YouTube.LiveBroadcastMonetizationDetails?
-        public var snippet: Google.YouTube.LiveBroadcastSnippet?
-        public var statistics: Google.YouTube.LiveBroadcastStatistics?
-        public var status: Google.YouTube.LiveBroadcastStatus?
+        @Named("visitorId")
+        public var visitorId: String?
 
-        public init(
-            contentDetails: Google.YouTube.LiveBroadcastContentDetails? = nil,
-            etag: String? = nil,
-            id: String? = nil,
-            kind: String? = nil,
-            monetizationDetails: Google.YouTube.LiveBroadcastMonetizationDetails? = nil,
-            snippet: Google.YouTube.LiveBroadcastSnippet? = nil,
-            statistics: Google.YouTube.LiveBroadcastStatistics? = nil,
-            status: Google.YouTube.LiveBroadcastStatus? = nil
-        ) {
-            self.contentDetails = contentDetails
+        public init(etag: String? = nil, eventId: String? = nil, items: [Google.YouTube.ThumbnailDetails]? = nil, kind: String? = nil, visitorId: String? = nil) {
             self.etag = etag
-            self.id = id
+            self.eventId = eventId
+            self.items = items
             self.kind = kind
-            self.monetizationDetails = monetizationDetails
-            self.snippet = snippet
-            self.statistics = statistics
-            self.status = status
+            self.visitorId = visitorId
         }
     }
 }

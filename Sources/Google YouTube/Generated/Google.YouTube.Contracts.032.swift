@@ -1,231 +1,132 @@
+public import Byte
 import Coder_Macros
 public import Form
 public import Form_Macros
 public import Google_YouTube_Types
 public import HTTP
-import HTTP_Router_Form
+public import HTTP_Router
+public import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
+public import HTTP_Router_Reply
+public import IETF_RFC_3986
+public import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
 
-extension GoogleYouTubeContracts.API {
+extension GoogleYouTubeContracts.API.Resumable.Watermarks {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Playlists: Playlists.Interface, Sendable {
+    public struct Set: GoogleYouTubeContracts.API.Resumable.Watermarks.Set.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: GoogleYouTubeContracts.API.Playlists.Request.ListQuery) async throws(Google.YouTube.Failure) -> Google.YouTube.PlaylistListResponse
-            func create(
-                _ query: GoogleYouTubeContracts.API.Playlists.Request.CreateQuery,
-                _ request: GoogleYouTubeContracts.API.Playlists.Request.Create
-            ) async throws(Google.YouTube.Failure) -> Google.YouTube.Playlist
-            func replace(
-                _ query: GoogleYouTubeContracts.API.Playlists.Request.ReplaceQuery,
-                _ request: GoogleYouTubeContracts.API.Playlists.Request.Replace
-            ) async throws(Google.YouTube.Failure) -> Google.YouTube.Playlist
-            func delete(_ query: GoogleYouTubeContracts.API.Playlists.Request.DeleteQuery) async throws(Google.YouTube.Failure)
+            func send(
+                url: IETF.RFC.`3986`.URI,
+                _ headers: GoogleYouTubeContracts.API.Resumable.Watermarks.Set.Request.SendHeaders,
+                _ request: [Byte]
+            ) async throws(Google.YouTube.Failure) -> HTTP.Reply.Message<GoogleYouTubeContracts.API.Resumable.Watermarks.Set.Reply.SendHeaders, HTTP.Reply.Nothing>
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.Playlists: HTTP.Interface {}
+extension GoogleYouTubeContracts.API.Resumable.Watermarks.Set: HTTP.Interface {}
 
-extension GoogleYouTubeContracts.API.Playlists.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "youtube/v3/playlists"
-        HTTP.Query.form(GoogleYouTubeContracts.API.Playlists.Request.ListQuery.self)
-    }
-}
-
-extension GoogleYouTubeContracts.API.Playlists.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "youtube/v3/playlists"
-        HTTP.Query.form(GoogleYouTubeContracts.API.Playlists.Request.CreateQuery.self)
-        HTTP.Body.json(GoogleYouTubeContracts.API.Playlists.Request.Create.self)
-    }
-}
-
-extension GoogleYouTubeContracts.API.Playlists.Replace: HTTP.Operation {
+extension GoogleYouTubeContracts.API.Resumable.Watermarks.Set.Send: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "youtube/v3/playlists"
-        HTTP.Query.form(GoogleYouTubeContracts.API.Playlists.Request.ReplaceQuery.self)
-        HTTP.Body.json(GoogleYouTubeContracts.API.Playlists.Request.Replace.self)
+        HTTP.Target.Address()
+        HTTP.Header.record(GoogleYouTubeContracts.API.Resumable.Watermarks.Set.Request.SendHeaders.self)
+        HTTP.Body.Coded(HTTP.Body.Octets())
+    }
+
+    public static var isAddressed: Bool { true }
+
+    public static var reply:
+        HTTP.Reply.Answer<
+            HTTP.Reply.Parts<HTTP.Header.Form<HTTP.Router.Response, GoogleYouTubeContracts.API.Resumable.Watermarks.Set.Reply.SendHeaders>, HTTP.Reply.Nothing>,
+            Google.YouTube.Failure.Refusal
+        >
+    {
+        .init(
+            HTTP.Reply.Parts(HTTP.Header.reply(GoogleYouTubeContracts.API.Resumable.Watermarks.Set.Reply.SendHeaders.self), HTTP.Reply.Nothing(), redirects: true),
+            or: Google.YouTube.Failure.refusal
+        )
     }
 }
 
-extension GoogleYouTubeContracts.API.Playlists.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "youtube/v3/playlists"
-        HTTP.Query.form(GoogleYouTubeContracts.API.Playlists.Request.DeleteQuery.self)
-    }
-}
-
-extension GoogleYouTubeContracts.API.Playlists {
+extension GoogleYouTubeContracts.API.Resumable.Watermarks.Set {
     public enum Request {}
 }
 
-extension GoogleYouTubeContracts.API.Playlists.Request {
+extension GoogleYouTubeContracts.API.Resumable.Watermarks.Set.Request {
+    public struct SendHeaders: Hashable, HTTP.Header.Record {
+        public var contentRange: String?
+
+        public init(contentRange: String? = nil) {
+            self.contentRange = contentRange
+        }
+    }
+}
+
+extension GoogleYouTubeContracts.API.Resumable.Watermarks.Set {
+    public enum Reply {}
+}
+
+extension GoogleYouTubeContracts.API.Resumable.Watermarks.Set.Reply {
+    public struct SendHeaders: Hashable, HTTP.Header.Record {
+        public var range: String?
+
+        public init(range: String? = nil) {
+            self.range = range
+        }
+    }
+}
+
+extension GoogleYouTubeContracts.API.Resumable.Watermarks.Set.Request.SendHeaders {
+    public static var names: [String] { ["Content-Range"] }
+    public static var lists: [String] { [] }
+    public static var prefixes: [String] { [] }
+
+    public init(values: Values, prefixed: [String: [String: String]]) {
+        self.init(contentRange: values.contentRange)
+    }
+
+    public var values: Values { .init(contentRange: contentRange) }
+
+    public var prefixed: [String: [String: String]] { [:] }
+}
+
+extension GoogleYouTubeContracts.API.Resumable.Watermarks.Set.Request.SendHeaders {
     @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var part: [String]
-        @Named("channelId")
-        public var channelId: String?
-        public var hl: String?
-        public var id: [String]?
-        @Named("maxResults")
-        public var maxResults: UInt32?
-        public var mine: Bool?
-        @Named("onBehalfOfContentOwner")
-        public var onBehalfOfContentOwner: String?
-        @Named("onBehalfOfContentOwnerChannel")
-        public var onBehalfOfContentOwnerChannel: String?
-        @Named("pageToken")
-        public var pageToken: String?
+    public struct Values: Hashable, Sendable, Form.Coded {
+        @Named("Content-Range")
+        public var contentRange: String?
 
-        public init(
-            part: [String],
-            channelId: String? = nil,
-            hl: String? = nil,
-            id: [String]? = nil,
-            maxResults: UInt32? = nil,
-            mine: Bool? = nil,
-            onBehalfOfContentOwner: String? = nil,
-            onBehalfOfContentOwnerChannel: String? = nil,
-            pageToken: String? = nil
-        ) {
-            self.part = part
-            self.channelId = channelId
-            self.hl = hl
-            self.id = id
-            self.maxResults = maxResults
-            self.mine = mine
-            self.onBehalfOfContentOwner = onBehalfOfContentOwner
-            self.onBehalfOfContentOwnerChannel = onBehalfOfContentOwnerChannel
-            self.pageToken = pageToken
+        public init(contentRange: String? = nil) {
+            self.contentRange = contentRange
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.Playlists.Request {
+extension GoogleYouTubeContracts.API.Resumable.Watermarks.Set.Reply.SendHeaders {
+    public static var names: [String] { ["Range"] }
+    public static var lists: [String] { [] }
+    public static var prefixes: [String] { [] }
+
+    public init(values: Values, prefixed: [String: [String: String]]) {
+        self.init(range: values.range)
+    }
+
+    public var values: Values { .init(range: range) }
+
+    public var prefixed: [String: [String: String]] { [:] }
+}
+
+extension GoogleYouTubeContracts.API.Resumable.Watermarks.Set.Reply.SendHeaders {
     @Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        public var part: [String]
-        @Named("onBehalfOfContentOwner")
-        public var onBehalfOfContentOwner: String?
-        @Named("onBehalfOfContentOwnerChannel")
-        public var onBehalfOfContentOwnerChannel: String?
+    public struct Values: Hashable, Sendable, Form.Coded {
+        @Named("Range")
+        public var range: String?
 
-        public init(part: [String], onBehalfOfContentOwner: String? = nil, onBehalfOfContentOwnerChannel: String? = nil) {
-            self.part = part
-            self.onBehalfOfContentOwner = onBehalfOfContentOwner
-            self.onBehalfOfContentOwnerChannel = onBehalfOfContentOwnerChannel
-        }
-    }
-}
-
-extension GoogleYouTubeContracts.API.Playlists.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        @Named("contentDetails")
-        public var contentDetails: Google.YouTube.PlaylistContentDetails?
-        public var etag: String?
-        public var id: String?
-        public var kind: String?
-        public var localizations: [String: Google.YouTube.PlaylistLocalization]?
-        public var player: Google.YouTube.PlaylistPlayer?
-        public var snippet: Google.YouTube.PlaylistSnippet?
-        public var status: Google.YouTube.PlaylistStatus?
-
-        public init(
-            contentDetails: Google.YouTube.PlaylistContentDetails? = nil,
-            etag: String? = nil,
-            id: String? = nil,
-            kind: String? = nil,
-            localizations: [String: Google.YouTube.PlaylistLocalization]? = nil,
-            player: Google.YouTube.PlaylistPlayer? = nil,
-            snippet: Google.YouTube.PlaylistSnippet? = nil,
-            status: Google.YouTube.PlaylistStatus? = nil
-        ) {
-            self.contentDetails = contentDetails
-            self.etag = etag
-            self.id = id
-            self.kind = kind
-            self.localizations = localizations
-            self.player = player
-            self.snippet = snippet
-            self.status = status
-        }
-    }
-}
-
-extension GoogleYouTubeContracts.API.Playlists.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
-        public var part: [String]
-        @Named("onBehalfOfContentOwner")
-        public var onBehalfOfContentOwner: String?
-
-        public init(part: [String], onBehalfOfContentOwner: String? = nil) {
-            self.part = part
-            self.onBehalfOfContentOwner = onBehalfOfContentOwner
-        }
-    }
-}
-
-extension GoogleYouTubeContracts.API.Playlists.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        @Named("contentDetails")
-        public var contentDetails: Google.YouTube.PlaylistContentDetails?
-        public var etag: String?
-        public var id: String?
-        public var kind: String?
-        public var localizations: [String: Google.YouTube.PlaylistLocalization]?
-        public var player: Google.YouTube.PlaylistPlayer?
-        public var snippet: Google.YouTube.PlaylistSnippet?
-        public var status: Google.YouTube.PlaylistStatus?
-
-        public init(
-            contentDetails: Google.YouTube.PlaylistContentDetails? = nil,
-            etag: String? = nil,
-            id: String? = nil,
-            kind: String? = nil,
-            localizations: [String: Google.YouTube.PlaylistLocalization]? = nil,
-            player: Google.YouTube.PlaylistPlayer? = nil,
-            snippet: Google.YouTube.PlaylistSnippet? = nil,
-            status: Google.YouTube.PlaylistStatus? = nil
-        ) {
-            self.contentDetails = contentDetails
-            self.etag = etag
-            self.id = id
-            self.kind = kind
-            self.localizations = localizations
-            self.player = player
-            self.snippet = snippet
-            self.status = status
-        }
-    }
-}
-
-extension GoogleYouTubeContracts.API.Playlists.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var id: String
-        @Named("onBehalfOfContentOwner")
-        public var onBehalfOfContentOwner: String?
-
-        public init(id: String, onBehalfOfContentOwner: String? = nil) {
-            self.id = id
-            self.onBehalfOfContentOwner = onBehalfOfContentOwner
+        public init(range: String? = nil) {
+            self.range = range
         }
     }
 }

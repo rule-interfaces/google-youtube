@@ -4,49 +4,43 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InvideoPosition: Hashable, Sendable, JSON.Coded {
-        @Named("cornerPosition")
-        public var cornerPosition: Google.YouTube.InvideoPosition.CornerPosition?
-        public var type: String?
+    public struct VideoCategoryListResponse: Hashable, Sendable, JSON.Coded {
+        public var etag: String?
+        @Named("eventId")
+        public var eventId: String?
+        public var items: [Google.YouTube.VideoCategory]?
+        public var kind: String?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
+        @Named("pageInfo")
+        public var pageInfo: Google.YouTube.PageInfo?
+        @Named("prevPageToken")
+        public var prevPageToken: String?
+        @Named("tokenPagination")
+        public var tokenPagination: JSON?
+        @Named("visitorId")
+        public var visitorId: String?
 
-        public init(cornerPosition: Google.YouTube.InvideoPosition.CornerPosition? = nil, type: String? = nil) {
-            self.cornerPosition = cornerPosition
-            self.type = type
+        public init(
+            etag: String? = nil,
+            eventId: String? = nil,
+            items: [Google.YouTube.VideoCategory]? = nil,
+            kind: String? = nil,
+            nextPageToken: String? = nil,
+            pageInfo: Google.YouTube.PageInfo? = nil,
+            prevPageToken: String? = nil,
+            tokenPagination: JSON? = nil,
+            visitorId: String? = nil
+        ) {
+            self.etag = etag
+            self.eventId = eventId
+            self.items = items
+            self.kind = kind
+            self.nextPageToken = nextPageToken
+            self.pageInfo = pageInfo
+            self.prevPageToken = prevPageToken
+            self.tokenPagination = tokenPagination
+            self.visitorId = visitorId
         }
-    }
-}
-
-extension Google.YouTube.InvideoPosition.CornerPosition {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "topLeft": .topLeft
-            case "topRight": .topRight
-            case "bottomLeft": .bottomLeft
-            case "bottomRight": .bottomRight
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .topLeft: "topLeft"
-        case .topRight: "topRight"
-        case .bottomLeft: "bottomLeft"
-        case .bottomRight: "bottomRight"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.YouTube.InvideoPosition {
-    public enum CornerPosition: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case topLeft
-        case topRight
-        case bottomLeft
-        case bottomRight
-        case other(String)
     }
 }

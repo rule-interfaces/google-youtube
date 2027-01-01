@@ -1,23 +1,19 @@
-public import Coder
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoFileDetailsAudioStream: Hashable, Sendable, JSON.Coded {
-        @Named("bitrateBps")
-        public var bitrateBps: Coder::Coder.Text<UInt64>?
-        @Named("channelCount")
-        public var channelCount: UInt32?
-        public var codec: String?
-        public var vendor: String?
+    public struct SuperChatEvent: Hashable, Sendable, JSON.Coded {
+        public var etag: String?
+        public var id: String?
+        public var kind: String?
+        public var snippet: Google.YouTube.SuperChatEventSnippet?
 
-        public init(bitrateBps: Coder::Coder.Text<UInt64>? = nil, channelCount: UInt32? = nil, codec: String? = nil, vendor: String? = nil) {
-            self.bitrateBps = bitrateBps
-            self.channelCount = channelCount
-            self.codec = codec
-            self.vendor = vendor
+        public init(etag: String? = nil, id: String? = nil, kind: String? = nil, snippet: Google.YouTube.SuperChatEventSnippet? = nil) {
+            self.etag = etag
+            self.id = id
+            self.kind = kind
+            self.snippet = snippet
         }
     }
 }

@@ -13,156 +13,178 @@ public import JSON_Macros
 
 extension GoogleYouTubeContracts.API {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CommentThreads: CommentThreads.Interface, Sendable {
+    public struct PlaylistImages: PlaylistImages.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery) async throws(Google.YouTube.Failure) -> Google.YouTube.CommentThreadListResponse
+            var upload: GoogleYouTubeContracts.API.PlaylistImages.Upload { get }
+            var resumable: GoogleYouTubeContracts.API.PlaylistImages.Resumable { get }
+            func list(_ query: GoogleYouTubeContracts.API.PlaylistImages.Request.ListQuery) async throws(Google.YouTube.Failure) -> Google.YouTube.PlaylistImageListResponse
             func create(
-                _ query: GoogleYouTubeContracts.API.CommentThreads.Request.CreateQuery,
-                _ request: GoogleYouTubeContracts.API.CommentThreads.Request.Create
-            ) async throws(Google.YouTube.Failure) -> Google.YouTube.CommentThread
+                _ query: GoogleYouTubeContracts.API.PlaylistImages.Request.CreateQuery,
+                _ request: GoogleYouTubeContracts.API.PlaylistImages.Request.Create
+            ) async throws(Google.YouTube.Failure) -> Google.YouTube.PlaylistImage
+            func replace(
+                _ query: GoogleYouTubeContracts.API.PlaylistImages.Request.ReplaceQuery,
+                _ request: GoogleYouTubeContracts.API.PlaylistImages.Request.Replace
+            ) async throws(Google.YouTube.Failure) -> Google.YouTube.PlaylistImage
+            func delete(_ query: GoogleYouTubeContracts.API.PlaylistImages.Request.DeleteQuery) async throws(Google.YouTube.Failure)
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.CommentThreads: HTTP.Interface {}
+extension GoogleYouTubeContracts.API.PlaylistImages: HTTP.Interface {}
 
-extension GoogleYouTubeContracts.API.CommentThreads.List: HTTP.Operation {
+extension GoogleYouTubeContracts.API.PlaylistImages.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "youtube/v3/commentThreads"
-        HTTP.Query.form(GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery.self)
+        "youtube/v3/playlistImages"
+        HTTP.Query.form(GoogleYouTubeContracts.API.PlaylistImages.Request.ListQuery.self)
     }
 }
 
-extension GoogleYouTubeContracts.API.CommentThreads.Create: HTTP.Operation {
+extension GoogleYouTubeContracts.API.PlaylistImages.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "youtube/v3/commentThreads"
-        HTTP.Query.form(GoogleYouTubeContracts.API.CommentThreads.Request.CreateQuery.self)
-        HTTP.Body.json(GoogleYouTubeContracts.API.CommentThreads.Request.Create.self)
+        "youtube/v3/playlistImages"
+        HTTP.Query.form(GoogleYouTubeContracts.API.PlaylistImages.Request.CreateQuery.self)
+        HTTP.Body.json(GoogleYouTubeContracts.API.PlaylistImages.Request.Create.self)
     }
 }
 
-extension GoogleYouTubeContracts.API.CommentThreads {
+extension GoogleYouTubeContracts.API.PlaylistImages.Replace: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .put
+        "youtube/v3/playlistImages"
+        HTTP.Query.form(GoogleYouTubeContracts.API.PlaylistImages.Request.ReplaceQuery.self)
+        HTTP.Body.json(GoogleYouTubeContracts.API.PlaylistImages.Request.Replace.self)
+    }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "youtube/v3/playlistImages"
+        HTTP.Query.form(GoogleYouTubeContracts.API.PlaylistImages.Request.DeleteQuery.self)
+    }
+}
+
+extension GoogleYouTubeContracts.API.PlaylistImages {
     public enum Request {}
 }
 
-extension GoogleYouTubeContracts.API.CommentThreads.Request {
+extension GoogleYouTubeContracts.API.PlaylistImages.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var part: [String]
-        @Named("allThreadsRelatedToChannelId")
-        public var allThreadsRelatedToChannelId: String?
-        @Named("channelId")
-        public var channelId: String?
-        public var id: [String]?
         @Named("maxResults")
         public var maxResults: UInt32?
-        @Named("moderationStatus")
-        public var moderationStatus: GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery.ModerationStatus?
-        public var order: GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery.Order?
+        @Named("onBehalfOfContentOwner")
+        public var onBehalfOfContentOwner: String?
+        @Named("onBehalfOfContentOwnerChannel")
+        public var onBehalfOfContentOwnerChannel: String?
         @Named("pageToken")
         public var pageToken: String?
-        @Named("searchTerms")
-        public var searchTerms: String?
-        @Named("textFormat")
-        public var textFormat: GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery.TextFormat?
-        @Named("videoId")
-        public var videoId: String?
+        public var parent: String?
+        public var part: [String]?
+        public var fields: String?
 
         public init(
-            part: [String],
-            allThreadsRelatedToChannelId: String? = nil,
-            channelId: String? = nil,
-            id: [String]? = nil,
             maxResults: UInt32? = nil,
-            moderationStatus: GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery.ModerationStatus? = nil,
-            order: GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery.Order? = nil,
+            onBehalfOfContentOwner: String? = nil,
+            onBehalfOfContentOwnerChannel: String? = nil,
             pageToken: String? = nil,
-            searchTerms: String? = nil,
-            textFormat: GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery.TextFormat? = nil,
-            videoId: String? = nil
+            parent: String? = nil,
+            part: [String]? = nil,
+            fields: String? = nil
         ) {
-            self.part = part
-            self.allThreadsRelatedToChannelId = allThreadsRelatedToChannelId
-            self.channelId = channelId
-            self.id = id
             self.maxResults = maxResults
-            self.moderationStatus = moderationStatus
-            self.order = order
+            self.onBehalfOfContentOwner = onBehalfOfContentOwner
+            self.onBehalfOfContentOwnerChannel = onBehalfOfContentOwnerChannel
             self.pageToken = pageToken
-            self.searchTerms = searchTerms
-            self.textFormat = textFormat
-            self.videoId = videoId
+            self.parent = parent
+            self.part = part
+            self.fields = fields
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.CommentThreads.Request {
+extension GoogleYouTubeContracts.API.PlaylistImages.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        public var part: [String]
+        @Named("onBehalfOfContentOwner")
+        public var onBehalfOfContentOwner: String?
+        @Named("onBehalfOfContentOwnerChannel")
+        public var onBehalfOfContentOwnerChannel: String?
+        public var part: [String]?
+        public var fields: String?
 
-        public init(part: [String]) {
+        public init(onBehalfOfContentOwner: String? = nil, onBehalfOfContentOwnerChannel: String? = nil, part: [String]? = nil, fields: String? = nil) {
+            self.onBehalfOfContentOwner = onBehalfOfContentOwner
+            self.onBehalfOfContentOwnerChannel = onBehalfOfContentOwnerChannel
             self.part = part
+            self.fields = fields
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.CommentThreads.Request {
+extension GoogleYouTubeContracts.API.PlaylistImages.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var etag: String?
         public var id: String?
         public var kind: String?
-        public var replies: Google.YouTube.CommentThreadReplies?
-        public var snippet: Google.YouTube.CommentThreadSnippet?
+        public var snippet: Google.YouTube.PlaylistImageSnippet?
 
-        public init(etag: String? = nil, id: String? = nil, kind: String? = nil, replies: Google.YouTube.CommentThreadReplies? = nil, snippet: Google.YouTube.CommentThreadSnippet? = nil) {
-            self.etag = etag
+        public init(id: String? = nil, kind: String? = nil, snippet: Google.YouTube.PlaylistImageSnippet? = nil) {
             self.id = id
             self.kind = kind
-            self.replies = replies
             self.snippet = snippet
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery.ModerationStatus {
-    public var description: String { rawValue }
-}
+extension GoogleYouTubeContracts.API.PlaylistImages.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        @Named("onBehalfOfContentOwner")
+        public var onBehalfOfContentOwner: String?
+        public var part: [String]?
+        public var fields: String?
 
-extension GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery.Order {
-    public var description: String { rawValue }
-}
-
-extension GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery.TextFormat {
-    public var description: String { rawValue }
-}
-
-extension GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery {
-    public enum ModerationStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case published
-        case heldForReview
-        case likelySpam
-        case rejected
+        public init(onBehalfOfContentOwner: String? = nil, part: [String]? = nil, fields: String? = nil) {
+            self.onBehalfOfContentOwner = onBehalfOfContentOwner
+            self.part = part
+            self.fields = fields
+        }
     }
 }
 
-extension GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery {
-    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case orderUnspecified
-        case time
-        case relevance
+extension GoogleYouTubeContracts.API.PlaylistImages.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var kind: String?
+        public var snippet: Google.YouTube.PlaylistImageSnippet?
+
+        public init(id: String? = nil, kind: String? = nil, snippet: Google.YouTube.PlaylistImageSnippet? = nil) {
+            self.id = id
+            self.kind = kind
+            self.snippet = snippet
+        }
     }
 }
 
-extension GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery {
-    public enum TextFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case textFormatUnspecified
-        case html
-        case plainText
+extension GoogleYouTubeContracts.API.PlaylistImages.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var id: String?
+        @Named("onBehalfOfContentOwner")
+        public var onBehalfOfContentOwner: String?
+
+        public init(id: String? = nil, onBehalfOfContentOwner: String? = nil) {
+            self.id = id
+            self.onBehalfOfContentOwner = onBehalfOfContentOwner
+        }
     }
 }

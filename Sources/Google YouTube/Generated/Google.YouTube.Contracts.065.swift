@@ -1,50 +1,54 @@
+import Coder_Macros
+public import Form
+public import Form_Macros
 public import Google_YouTube_Types
+public import HTTP
+import HTTP_Router_Form
+public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
+public import Interface
+import JSON
 
-extension Google.YouTube.Path {
-    public struct CommentThreads: Sendable {
-        package let contract: GoogleYouTubeContracts.API
+extension GoogleYouTubeContracts.API.Thumbnails {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct Set: GoogleYouTubeContracts.API.Thumbnails.Set.Interface, Sendable {
+        public protocol Interface {
+            var upload: GoogleYouTubeContracts.API.Thumbnails.Set.Upload { get }
+            var resumable: GoogleYouTubeContracts.API.Thumbnails.Set.Resumable { get }
+            func create(_ query: GoogleYouTubeContracts.API.Thumbnails.Set.Request.CreateQuery) async throws(Google.YouTube.Failure) -> Google.YouTube.ThumbnailSetResponse
+        }
     }
 }
 
-extension Google.YouTube.Path {
-    public var commentThreads: Google.YouTube.Path.CommentThreads { .init(contract: contract) }
+extension GoogleYouTubeContracts.API.Thumbnails.Set: HTTP.Interface {}
+
+extension GoogleYouTubeContracts.API.Thumbnails.Set.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "youtube/v3/thumbnails/set"
+        HTTP.Query.form(GoogleYouTubeContracts.API.Thumbnails.Set.Request.CreateQuery.self)
+    }
 }
 
-extension Google.YouTube.Path.CommentThreads {
-    public func list(
-        part: [String],
-        allThreadsRelatedToChannelId: String? = nil,
-        channelId: String? = nil,
-        id: [String]? = nil,
-        maxResults: UInt32? = nil,
-        moderationStatus: GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery.ModerationStatus? = nil,
-        order: GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery.Order? = nil,
-        pageToken: String? = nil,
-        searchTerms: String? = nil,
-        textFormat: GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery.TextFormat? = nil,
-        videoId: String? = nil
-    ) async throws(Google.YouTube.Failure) -> Google.YouTube.CommentThreadListResponse {
-        try await self.contract.commentThreads.list(
-            GoogleYouTubeContracts.API.CommentThreads.Request.ListQuery(
-                part: part,
-                allThreadsRelatedToChannelId: allThreadsRelatedToChannelId,
-                channelId: channelId,
-                id: id,
-                maxResults: maxResults,
-                moderationStatus: moderationStatus,
-                order: order,
-                pageToken: pageToken,
-                searchTerms: searchTerms,
-                textFormat: textFormat,
-                videoId: videoId
-            )
-        )
-    }
+extension GoogleYouTubeContracts.API.Thumbnails.Set {
+    public enum Request {}
+}
 
-    public func create(
-        _ query: GoogleYouTubeContracts.API.CommentThreads.Request.CreateQuery,
-        _ request: GoogleYouTubeContracts.API.CommentThreads.Request.Create
-    ) async throws(Google.YouTube.Failure) -> Google.YouTube.CommentThread {
-        try await self.contract.commentThreads.create(query, request)
+extension GoogleYouTubeContracts.API.Thumbnails.Set.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        @Named("videoId")
+        public var videoId: String
+        @Named("onBehalfOfContentOwner")
+        public var onBehalfOfContentOwner: String?
+        public var fields: String?
+
+        public init(videoId: String, onBehalfOfContentOwner: String? = nil, fields: String? = nil) {
+            self.videoId = videoId
+            self.onBehalfOfContentOwner = onBehalfOfContentOwner
+            self.fields = fields
+        }
     }
 }

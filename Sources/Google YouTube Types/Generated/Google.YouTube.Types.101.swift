@@ -4,12 +4,18 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoPaidProductPlacementDetails: Hashable, Sendable, JSON.Coded {
-        @Named("hasPaidProductPlacement")
-        public var hasPaidProductPlacement: Bool?
+    public struct SubscriptionSubscriberSnippet: Hashable, Sendable, JSON.Coded {
+        @Named("channelId")
+        public var channelId: String?
+        public var description: String?
+        public var thumbnails: Google.YouTube.ThumbnailDetails?
+        public var title: String?
 
-        public init(hasPaidProductPlacement: Bool? = nil) {
-            self.hasPaidProductPlacement = hasPaidProductPlacement
+        public init(channelId: String? = nil, description: String? = nil, thumbnails: Google.YouTube.ThumbnailDetails? = nil, title: String? = nil) {
+            self.channelId = channelId
+            self.description = description
+            self.thumbnails = thumbnails
+            self.title = title
         }
     }
 }

@@ -4,20 +4,43 @@ public import JSON_Macros
 
 extension Google.YouTube {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ThirdPartyLink: Hashable, Sendable, JSON.Coded {
+    public struct PlaylistItemListResponse: Hashable, Sendable, JSON.Coded {
         public var etag: String?
+        @Named("eventId")
+        public var eventId: String?
+        public var items: [Google.YouTube.PlaylistItem]?
         public var kind: String?
-        @Named("linkingToken")
-        public var linkingToken: String?
-        public var snippet: Google.YouTube.ThirdPartyLinkSnippet?
-        public var status: Google.YouTube.ThirdPartyLinkStatus?
+        @Named("nextPageToken")
+        public var nextPageToken: String?
+        @Named("pageInfo")
+        public var pageInfo: Google.YouTube.PageInfo?
+        @Named("prevPageToken")
+        public var prevPageToken: String?
+        @Named("tokenPagination")
+        public var tokenPagination: JSON?
+        @Named("visitorId")
+        public var visitorId: String?
 
-        public init(etag: String? = nil, kind: String? = nil, linkingToken: String? = nil, snippet: Google.YouTube.ThirdPartyLinkSnippet? = nil, status: Google.YouTube.ThirdPartyLinkStatus? = nil) {
+        public init(
+            etag: String? = nil,
+            eventId: String? = nil,
+            items: [Google.YouTube.PlaylistItem]? = nil,
+            kind: String? = nil,
+            nextPageToken: String? = nil,
+            pageInfo: Google.YouTube.PageInfo? = nil,
+            prevPageToken: String? = nil,
+            tokenPagination: JSON? = nil,
+            visitorId: String? = nil
+        ) {
             self.etag = etag
+            self.eventId = eventId
+            self.items = items
             self.kind = kind
-            self.linkingToken = linkingToken
-            self.snippet = snippet
-            self.status = status
+            self.nextPageToken = nextPageToken
+            self.pageInfo = pageInfo
+            self.prevPageToken = prevPageToken
+            self.tokenPagination = tokenPagination
+            self.visitorId = visitorId
         }
     }
 }

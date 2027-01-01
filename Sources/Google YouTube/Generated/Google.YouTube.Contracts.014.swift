@@ -4,44 +4,54 @@ public import Google_YouTube_Types
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
 
-extension GoogleYouTubeContracts.API {
+extension GoogleYouTubeContracts.API.Videos {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct I18nLanguages: I18nLanguages.Interface, Sendable {
+    public struct Rate: Rate.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: GoogleYouTubeContracts.API.I18nLanguages.Request.ListQuery) async throws(Google.YouTube.Failure) -> Google.YouTube.I18nLanguageListResponse
+            func create(_ query: GoogleYouTubeContracts.API.Videos.Rate.Request.CreateQuery) async throws(Google.YouTube.Failure)
         }
     }
 }
 
-extension GoogleYouTubeContracts.API.I18nLanguages: HTTP.Interface {}
+extension GoogleYouTubeContracts.API.Videos.Rate: HTTP.Interface {}
 
-extension GoogleYouTubeContracts.API.I18nLanguages.List: HTTP.Operation {
+extension GoogleYouTubeContracts.API.Videos.Rate.Create: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "youtube/v3/i18nLanguages"
-        HTTP.Query.form(GoogleYouTubeContracts.API.I18nLanguages.Request.ListQuery.self)
+        .post
+        "youtube/v3/videos/rate"
+        HTTP.Query.form(GoogleYouTubeContracts.API.Videos.Rate.Request.CreateQuery.self)
     }
 }
 
-extension GoogleYouTubeContracts.API.I18nLanguages {
+extension GoogleYouTubeContracts.API.Videos.Rate {
     public enum Request {}
 }
 
-extension GoogleYouTubeContracts.API.I18nLanguages.Request {
+extension GoogleYouTubeContracts.API.Videos.Rate.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var part: [String]
-        public var hl: String?
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var id: String
+        public var rating: GoogleYouTubeContracts.API.Videos.Rate.Request.CreateQuery.Rating
 
-        public init(part: [String], hl: String? = nil) {
-            self.part = part
-            self.hl = hl
+        public init(id: String, rating: GoogleYouTubeContracts.API.Videos.Rate.Request.CreateQuery.Rating) {
+            self.id = id
+            self.rating = rating
         }
+    }
+}
+
+extension GoogleYouTubeContracts.API.Videos.Rate.Request.CreateQuery.Rating {
+    public var description: String { rawValue }
+}
+
+extension GoogleYouTubeContracts.API.Videos.Rate.Request.CreateQuery {
+    public enum Rating: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case none
+        case like
+        case dislike
     }
 }

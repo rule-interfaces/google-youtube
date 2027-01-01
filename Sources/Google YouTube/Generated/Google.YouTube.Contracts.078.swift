@@ -1,20 +1,31 @@
+public import Byte
 public import Google_YouTube_Types
+public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Multipart
 
-extension Google.YouTube.Path.LiveChat.Messages {
-    public struct Transition: Sendable {
+extension Google.YouTube.Path.ChannelBanners.Insert {
+    public struct Upload: Sendable {
         package let contract: GoogleYouTubeContracts.API
     }
 }
 
-extension Google.YouTube.Path.LiveChat.Messages {
-    public var transition: Google.YouTube.Path.LiveChat.Messages.Transition { .init(contract: contract) }
+extension Google.YouTube.Path.ChannelBanners.Insert {
+    public var upload: Google.YouTube.Path.ChannelBanners.Insert.Upload { .init(contract: contract) }
 }
 
-extension Google.YouTube.Path.LiveChat.Messages.Transition {
+extension Google.YouTube.Path.ChannelBanners.Insert.Upload {
+    public func multipart(
+        _ query: GoogleYouTubeContracts.API.ChannelBanners.Insert.Upload.Request.MultipartQuery,
+        _ request: HTTP.Body.Multipart.Related<Google.YouTube.ChannelBannerResource>
+    ) async throws(Google.YouTube.Failure) -> Google.YouTube.ChannelBannerResource {
+        try await self.contract.channelBanners.insert.upload.multipart(query, request)
+    }
+
     public func create(
-        id: String? = nil,
-        status: GoogleYouTubeContracts.API.LiveChat.Messages.Transition.Request.CreateQuery.Status? = nil
-    ) async throws(Google.YouTube.Failure) -> Google.YouTube.LiveChatMessage {
-        try await self.contract.liveChat.messages.transition.create(GoogleYouTubeContracts.API.LiveChat.Messages.Transition.Request.CreateQuery(id: id, status: status))
+        _ query: GoogleYouTubeContracts.API.ChannelBanners.Insert.Upload.Request.CreateQuery,
+        _ request: [Byte]
+    ) async throws(Google.YouTube.Failure) -> Google.YouTube.ChannelBannerResource {
+        try await self.contract.channelBanners.insert.upload.create(query, request)
     }
 }
