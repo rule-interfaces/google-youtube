@@ -59,16 +59,16 @@ extension Google.YouTube.Upload.Progress.Reply: Coding {
             if count > 0 { buffer.headers.append(HTTP.Field(name: Self.range, value: .init(unchecked: "bytes=0-\(count - 1)"))) }
 
         case .done(let video):
-            var text: [UInt8] = []
+            let text: [Byte]
             do throws(JSON.Error) {
-                try Google.YouTube.Video.coder.serialize(video, into: &text)
+                text = try Google.YouTube.Video.coder.serialize(video)
             } catch {
                 throw .unprintable
             }
             buffer.status = .ok
             buffer.headers.remove(.contentType)
             buffer.headers.append(HTTP.Field(name: .contentType, value: .init(unchecked: "application/json")))
-            buffer.content = text.map(Byte.init(bitPattern:))
+            buffer.content = text
         }
     }
 }
