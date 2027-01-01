@@ -12,7 +12,7 @@ extension Google.YouTube.Upload.Progress: HTTP.Reply.Coded {
 }
 
 extension Google.YouTube.Upload.Progress {
-    @frozen public struct Reply: Sendable {
+    @frozen public struct Reply {
         public init() {}
     }
 }

@@ -2,7 +2,7 @@ public import Cardinal
 public import IETF_RFC_9110
 
 extension Google.YouTube.Upload {
-    @frozen public enum Range: Sendable, Hashable {
+    @frozen public enum Range: Hashable {
         case bytes(first: Int, last: Int, size: Int)
         case status(size: Int)
     }

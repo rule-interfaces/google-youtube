@@ -1,6 +1,6 @@
 extension Google.YouTube.Comment {
     @frozen
-    public enum Channel: Sendable, Hashable {
+    public enum Channel: Hashable {
         case owner
         case other
     }

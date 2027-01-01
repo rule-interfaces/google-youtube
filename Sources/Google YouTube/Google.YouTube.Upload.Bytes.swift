@@ -5,7 +5,7 @@ public import HTTP_Router
 public import IETF_RFC_9110
 
 extension Google.YouTube.Upload {
-    @frozen public struct Bytes: Sendable, Hashable {
+    @frozen public struct Bytes: Hashable {
         public init() {}
     }
 }

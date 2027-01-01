@@ -6,7 +6,7 @@ import IETF_RFC_8259
 public import IETF_RFC_9110
 
 extension Google.YouTube.Failure {
-    @frozen public struct Refusal: Sendable {
+    @frozen public struct Refusal {
         public init() {}
     }
 }

@@ -12,7 +12,7 @@ extension Google.YouTube.Upload: HTTP.Reply.Coded {
 }
 
 extension Google.YouTube.Upload {
-    @frozen public struct Reply: Sendable {
+    @frozen public struct Reply {
         public init() {}
     }
 }
