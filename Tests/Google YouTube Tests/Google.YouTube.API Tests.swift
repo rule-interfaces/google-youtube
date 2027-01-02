@@ -187,12 +187,12 @@ extension `Google.YouTube.API Tests` {
         let oauth = HTTP.Router.Response(
             status: .badRequest,
             headers: [],
-            content: Array(#"{"error":"invalid_grant","error_description":"Token has been expired or revoked."}"#.utf8).map(Byte.init(bitPattern:))
+            content: [Byte](utf8: #"{"error":"invalid_grant","error_description":"Token has been expired or revoked."}"#)
         )
         let data = HTTP.Router.Response(
             status: .forbidden,
             headers: [],
-            content: Array(#"{"error":{"code":403,"message":"Quota.","errors":[{"reason":"quotaExceeded"}]}}"#.utf8).map(Byte.init(bitPattern:))
+            content: [Byte](utf8: #"{"error":{"code":403,"message":"Quota.","errors":[{"reason":"quotaExceeded"}]}}"#)
         )
         var first = oauth
         var second = data
@@ -323,6 +323,17 @@ extension `Google.YouTube.API Tests` {
 
         #expect(await Google.YouTube.API.Laws.answers(Google.YouTube.API.Videos.List.self, .init(.init(part: ["status"], id: [Test.video])), at: videos, as: youtube))
         #expect(await Google.YouTube.API.Laws.answers(Google.YouTube.API.Videos.Replace.self, .init(.init(part: ["status"]), .public("gone")), at: videos, as: youtube))
+    }
+
+    @Test
+    func `a part of an upload sent through the answer equals the implementation called directly`() async throws {
+        let uploads = Google.YouTube.Uploads.holding(Test.holding())
+        let started = try await uploads.start(.init(title: "T", description: "D"), size: 5, type: "video/mp4", access: Test.access)
+        let unknown = Google.YouTube.Upload(address: IETF.RFC.`3986`.URI(unchecked: "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=unknown"))
+
+        for upload in [started, unknown] {
+            #expect(await Google.YouTube.Uploads.Laws.answers(Google.YouTube.Uploads.Send.self, .init(upload, range: .status(size: 5), bytes: []), as: uploads))
+        }
     }
 
     @Test
